@@ -6510,3 +6510,8 @@ section.trust-strip{background:linear-gradient(180deg,#F6E7D6,#F9EEE2);border-to
   .trust-text b{font-size:.86rem;line-height:1.25}
   .trust-text small{font-size:.72rem;line-height:1.25;display:block}
 }
+
+.checkout-discount-row { gap: 14px; align-items: flex-start; }
+.checkout-discount-row > span:first-child { flex: 1; min-width: 0; }
+.checkout-discount-row > span:last-child { white-space: nowrap; flex: none; }
+.checkout-discount-note { display: block; font-size: 0.72rem; font-weight: 400; line-height: 1.35; margin-top: 2px; opacity: 0.85; }

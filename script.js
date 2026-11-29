@@ -5679,7 +5679,17 @@ function updateCheckoutSummary() {
 
   if (checkoutAppliedDiscount > 0 && discountRow) {
     var discountAmount = checkoutDiscountAmount();
-    discountLabel.textContent = checkoutAppliedCode + ' (' + checkoutDiscountText() + ')';
+    if (checkoutAppliedMax > 0) {
+      // Offer codes: code on its own line, the explanation smaller underneath.
+      discountLabel.textContent = '';
+      discountLabel.appendChild(document.createTextNode(checkoutAppliedCode));
+      var note = document.createElement('small');
+      note.className = 'checkout-discount-note';
+      note.textContent = checkoutDiscountText();
+      discountLabel.appendChild(note);
+    } else {
+      discountLabel.textContent = checkoutAppliedCode + ' (' + checkoutDiscountText() + ')';
+    }
     discountAmountEl.textContent = '-AED ' + formatAED(discountAmount);
     discountRow.style.display = 'flex';
   } else if (discountRow) {
