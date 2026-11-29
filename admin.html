@@ -141,11 +141,12 @@
     font-family: var(--body); font-size: 0.82rem; background: var(--ivory);
   }
   #admin-orders-status-filter, #admin-shop-status-filter { width: 190px; }
-  #admin-customers-search, #admin-customers-sort, #ac-idle {
+  #admin-customers-search, #admin-customers-sort, #ac-idle, #ac-sort {
     padding: 8px 10px; border: 1px solid var(--stone); border-radius: 3px;
     font-family: var(--body); font-size: 0.8rem; background: var(--ivory);
   }
   #ac-idle { width: 215px; flex-shrink: 0; }
+  #ac-sort { width: 300px; max-width: 100%; flex-shrink: 0; }
   #admin-customers-sort { width: 185px; flex-shrink: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   #admin-review-search, #admin-review-rating-filter {
     padding: 8px 10px; border: 1px solid var(--stone); border-radius: 3px;
@@ -1158,6 +1159,39 @@
 .ac-mail .h{background:#3B0F20;color:#fff;text-align:center;padding:14px}.ac-mail .h img{height:44px}.ac-mail .b{padding:16px;font-size:.84rem;line-height:1.5}
 .ac-code{border:1px dashed #9C6B47;border-radius:8px;text-align:center;padding:10px;margin:12px 0}.ac-code b{font-size:1.1rem;letter-spacing:.1em}
 @media(max-width:760px){.ac-card{grid-template-columns:1fr}}
+
+.ac-card{display:block;padding:0}
+.ac-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:12px 14px;border-bottom:1px solid var(--stone);cursor:default;position:relative}
+.ac-h1{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}.ac-h1 b{font-size:.92rem;word-break:break-all}
+.ac-h2{display:flex;gap:14px;flex-wrap:wrap;font-size:.78rem;opacity:.8;margin-left:auto;padding-right:0}
+.ac-chev{display:none}
+.ac-chip{font-size:.64rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.ac-chip.live{background:#EAF3DE;color:#3B6D11}.ac-chip.exp{background:#F1EFE8;color:#5F5E5A}.ac-chip.off{background:#FDECEC;color:#B8142A}.ac-chip.none{background:#F6EBDD;color:#8a6f62}
+.ac-code-mini{font-family:ui-monospace,monospace;letter-spacing:.06em;opacity:1}
+.ac-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1.1fr);gap:18px;padding:14px;align-items:start}
+.ac-lbl{font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;opacity:.5!important}
+.ac-sent{border:1px solid #CFE3B8;background:#F6FAF0;border-radius:10px;padding:12px}.ac-sent.past{border-color:var(--stone);background:#FAF6F1}
+.ac-sent-t{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px;color:#3B6D11}.ac-sent.past .ac-sent-t{color:#6b5a4f}
+.ac-codebox{display:flex;align-items:center;justify-content:space-between;border:1px dashed #9C6B47;border-radius:8px;padding:8px 10px;background:#fff;margin-bottom:8px}
+.ac-codebox span{font-family:ui-monospace,monospace;font-weight:700;letter-spacing:.1em}.ac-sent.past .ac-codebox span{text-decoration:line-through;opacity:.6}
+.ac-copy{border:1px solid #9C6B47;background:#fff;color:#7a4f33;border-radius:6px;font-size:.72rem;padding:3px 10px;cursor:pointer}
+.ac-kv{display:flex;justify-content:space-between;gap:10px;font-size:.8rem;padding:2px 0}.ac-kv.t{font-weight:700;border-top:1px solid #dfe9d2;margin-top:4px;padding-top:6px}
+.ac-deact{width:100%;margin-top:10px;border:1px solid #B8142A;color:#B8142A;background:#fff}
+.ac-confirm{margin-top:10px;flex-wrap:wrap;gap:8px;font-size:.78rem;align-items:center}.ac-confirm span{flex-basis:100%}.ac-confirm .btn{flex:1}.ac-yes{background:#B8142A;color:#fff;border:1px solid #B8142A}
+.ac-note{font-size:.76rem;color:#B8142A;margin:8px 0 0}
+@media(max-width:760px){
+  .ac-head{cursor:pointer;padding:12px 40px 12px 12px;border-bottom:0}
+  .ac-h2{margin-left:0;width:100%}
+  .ac-chev{display:block;position:absolute;right:14px;top:50%;width:8px;height:8px;border-right:2px solid #7a4f33;border-bottom:2px solid #7a4f33;transform:translateY(-70%) rotate(45deg);transition:transform .25s}
+  .ac-card.open .ac-chev{transform:translateY(-30%) rotate(-135deg)}
+  .ac-body{display:grid;grid-template-columns:1fr;grid-template-rows:0fr;gap:0;padding:0 12px;overflow:hidden;max-height:0;opacity:0;transition:max-height .35s ease,opacity .25s ease,padding .25s ease}
+  .ac-card.open .ac-body{max-height:1400px;opacity:1;padding:4px 12px 14px;gap:14px;border-top:1px solid var(--stone)}
+}
+
+.ac-type{display:flex;border:1px solid var(--stone);border-radius:5px;overflow:hidden;width:fit-content;margin:4px 0 8px}
+.ac-valrow{display:flex;align-items:center;gap:8px}.ac-val{flex:1;min-width:0;padding:8px 12px;border:1px solid var(--stone);border-radius:3px;font-family:var(--body);font-size:.9rem;background:var(--ivory)}
+.ac-unit{font-size:.85rem;opacity:.7;min-width:30px}
+.ac-hint{font-size:.74rem;opacity:.7;margin:6px 0 12px}.ac-hint.bad{color:#B8142A;opacity:1}
 </style>
 </head>
 <body class="admin-body login-page">
@@ -2463,6 +2497,7 @@
       <div class="admin-metric-grid" id="ac-summary"></div>
       <div class="ac-bar">
         <select id="ac-idle" class="admin-pill-input"><option value="7" selected>Idle 7 days or more</option><option value="14">Idle 14 days or more</option><option value="30">Idle 30 days or more</option><option value="0">Show all (any idle time)</option></select>
+        <select id="ac-sort" class="admin-pill-input"><option value="offers" selected>Sort: Offers sent first, then most inactive</option><option value="idle">Sort: Most inactive</option><option value="value">Sort: Highest cart value</option></select>
         <span style="font-size:.8rem;opacity:.65">Only customers who opted in to offers are listed.</span>
       </div>
       <div id="ac-rows"></div>
@@ -2672,7 +2707,7 @@
     }).catch(function () {});
   }
 </script>
-<script src="admin.js?v=232"></script>
+<script src="admin.js?v=233"></script>
 <!-- Barcode scanner overlay, for scanning a customer receipt's barcode
      from the Orders search bar (see admin-orders-scan-btn). Same
      scanning engine as the /scan.html saree lookup app. -->

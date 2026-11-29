@@ -72,7 +72,11 @@ exports.handler = async function (event) {
 
     return {
       statusCode: 200,
-      body: JSON.stringify({ valid: true, discountPercent: promo.discount_percent, code: promo.code })
+      body: JSON.stringify({
+        valid: true, discountPercent: Number(promo.discount_percent), code: promo.code,
+        discountType: promo.discount_type === 'amount' ? 'amount' : 'percent',
+        maxDiscount: promo.max_discount != null ? Number(promo.max_discount) : null
+      })
     };
   } catch (err) {
     console.error(err);

@@ -8295,16 +8295,45 @@ function initAbandonedCartsView(token) {
   }
 
   var shown = [];
+  var openIdx = -1;
+  function pctText(n) { return (Math.round(Number(n) * 100) / 100) + '%'; }
+  // The server decides the state (active / used / deactivated / expired).
+  function offerStatus(c) {
+    var o = c.lastOffer; if (!o) return null;
+    if (o.status === 'active' && new Date(o.expires_at).getTime() < Date.now()) return 'expired';
+    return o.status || 'active';
+  }
+  function offerLabel(o) {
+    return o.discount_type === 'amount' ? aed(o.max_discount != null ? o.max_discount : o.discount_amount) + ' off' : pctText(o.discount_percent) + ' off';
+  }
+  function sortList(list) {
+    var mode = (document.getElementById('ac-sort') || {}).value || 'offers';
+    var rank = { active: 0, used: 1, expired: 2, deactivated: 2 };
+    return list.slice().sort(function (a, b) {
+      if (mode === 'value') return cartTotal(priceLines(b)) - cartTotal(priceLines(a));
+      if (mode === 'idle') return b.idleDays - a.idleDays;
+      // default: customers who were sent an offer first (live ones at the very top), then by most inactive days
+      var ra = a.lastOffer ? rank[offerStatus(a)] : 9, rb = b.lastOffer ? rank[offerStatus(b)] : 9;
+      if (ra !== rb) return ra - rb;
+      return b.idleDays - a.idleDays;
+    });
+  }
+  function daysLeft(iso) {
+    var ms = new Date(iso).getTime() - Date.now();
+    if (ms <= 0) return 'expired';
+    var h = Math.round(ms / 36e5);
+    return h < 48 ? h + ' hour' + (h === 1 ? '' : 's') + ' left' : Math.round(h / 24) + ' days left';
+  }
   function render() {
     var minIdle = Number(idleSel.value) || 0;
-    shown = data.customers.filter(function (c) { return c.idleDays >= minIdle; });
+    shown = sortList(data.customers.filter(function (c) { return c.idleDays >= minIdle; }));
     var value = 0;
     if (!loadedOnce) {
       summaryEl.innerHTML =
-        buildStatCardHtml('Customers Waiting', '\u2026', 'users', 'gold') +
-        buildStatCardHtml('Cart Value Waiting (AED)', '\u2026', 'wallet', 'green') +
-        buildStatCardHtml('Offers Sent (30 days)', '\u2026', 'box', 'orange');
-      rowsEl.innerHTML = '<p style="font-size:0.85rem; opacity:0.6;">Loading\u2026</p>';
+        buildStatCardHtml('Customers Waiting', '…', 'users', 'gold') +
+        buildStatCardHtml('Cart Value Waiting (AED)', '…', 'wallet', 'green') +
+        buildStatCardHtml('Offers Sent (30 days)', '…', 'box', 'orange');
+      rowsEl.innerHTML = '<p style="font-size:0.85rem; opacity:0.6;">Loading…</p>';
       return;
     }
     shown.forEach(function (c) { value += cartTotal(priceLines(c)); });
@@ -8318,59 +8347,138 @@ function initAbandonedCartsView(token) {
     }
     rowsEl.innerHTML = shown.map(function (c, i) {
       var lines = priceLines(c);
-      var blocked = !!c.offerBlockedUntil;
-      var nothing = cartTotal(lines) <= 0;
+      var total = cartTotal(lines);
+      var st = offerStatus(c), o = c.lastOffer;
+      var blocked = !!c.offerBlockedUntil;   // only a live or redeemed offer holds back the next one
+      var nothing = total <= 0;
       var items = lines.map(function (l) {
         var p = l.product;
         return '<div class="ac-it"><img src="' + esc((p && p.image) || '') + '" alt=""><div>' + esc(p ? (p.material || p.type || l.id) : l.id) +
           (l.qty > 1 ? ' × ' + l.qty : '') + '<small>' + esc(l.id) + ' &middot; ' + (l.sold ? 'No longer available' : aed(l.unit)) + '</small></div></div>';
       }).join('');
-      var offerLine = c.lastOffer
-        ? '<span>Last offer: ' + esc(c.lastOffer.discount_percent) + '% on ' + esc(fmtDate(c.lastOffer.sent_at)) + '</span>'
-        : '<span>No offer sent yet</span>';
-      var orderLine = c.orderCount ? '<span>' + c.orderCount + ' online order' + (c.orderCount === 1 ? '' : 's') + ', last ' + esc(fmtDate(c.lastOrderAt)) + '</span>' : '<span>Never ordered online</span>';
-      var note = blocked ? '<p style="font-size:.76rem;color:#B8142A;margin:8px 0 0;">An offer was sent recently. Next offer allowed after ' + esc(fmtDate(c.offerBlockedUntil)) + '.</p>'
-        : (nothing ? '<p style="font-size:.76rem;color:#B8142A;margin:8px 0 0;">Nothing in this cart is available any more.</p>' : '');
-      return '<div class="ac-card" data-i="' + i + '">' +
-        '<div class="ac-who"><b>' + esc(c.email) + '</b><span>Cart last changed ' + (c.idleDays === 0 ? 'today' : c.idleDays + ' day' + (c.idleDays === 1 ? '' : 's') + ' ago') + '</span>' + orderLine + offerLine + '<em class="ac-tag" style="font-style:normal">Opted in to offers</em></div>' +
-        '<div>' + items + '</div>' +
-        '<div><div class="admin-field"><label>Discount for this customer</label><select class="ac-pct"><option value="5">5%</option><option value="10" selected>10%</option><option value="15">15%</option><option value="20">20%</option><option value="25">25%</option></select></div>' +
-        '<div class="admin-field"><label>Code valid for</label><select class="ac-valid"><option value="24h">24 hours</option><option value="3d" selected>3 days</option><option value="7d">7 days</option></select></div>' +
-        '<div class="ac-sum"><div><span>Cart total</span><span class="ac-t0"></span></div><div><span>Discount</span><span class="ac-td"></span></div><div class="t"><span>Total after discount</span><span class="ac-t1"></span></div></div>' +
-        '<button type="button" class="btn btn-primary ac-send" style="width:100%"' + ((blocked || nothing) ? ' disabled' : '') + '>Email this offer</button>' + note + '</div></div>';
+      var orderLine = c.orderCount ? c.orderCount + ' online order' + (c.orderCount === 1 ? '' : 's') + ', last ' + esc(fmtDate(c.lastOrderAt)) : 'Never ordered online';
+      var chip = !st ? '<span class="ac-chip none">No offer yet</span>'
+        : st === 'active' ? '<span class="ac-chip live">Offer sent &middot; ' + (o.discount_type === 'amount' ? esc(aed(o.max_discount)) : esc(pctText(o.discount_percent))) + '</span>'
+        : st === 'used' ? '<span class="ac-chip live">Offer used</span>'
+        : st === 'deactivated' ? '<span class="ac-chip off">Offer deactivated</span>'
+        : '<span class="ac-chip exp">Offer expired</span>';
+      var idleTxt = c.idleDays === 0 ? 'Cart changed today' : 'Idle ' + c.idleDays + ' day' + (c.idleDays === 1 ? '' : 's');
+      var head = '<div class="ac-head" role="button" tabindex="0"><div class="ac-h1"><b>' + esc(c.email) + '</b>' + chip + '</div>' +
+        '<div class="ac-h2"><span>' + idleTxt + '</span><span>Cart ' + aed(total) + '</span>' + (st === 'active' ? '<span class="ac-code-mini">' + esc(o.code) + '</span>' : '') + '</div><i class="ac-chev"></i></div>';
+
+      var sentPanel = '';
+      if (o) {
+        sentPanel = '<div class="ac-sent' + (st === 'active' || st === 'used' ? '' : ' past') + '">' +
+          '<div class="ac-sent-t">' + (st === 'active' ? 'Offer sent' : st === 'used' ? 'Offer used' : st === 'deactivated' ? 'Previous offer (deactivated)' : 'Previous offer (expired)') + '</div>' +
+          '<div class="ac-codebox"><span>' + esc(o.code) + '</span><button type="button" class="ac-copy">Copy</button></div>' +
+          '<div class="ac-kv"><span>Sent</span><span>' + esc(fmtDate(o.sent_at)) + '</span></div>' +
+          '<div class="ac-kv"><span>Offer</span><span>' + (o.discount_type === 'amount' ? 'Fixed ' + esc(aed(o.max_discount)) : esc(pctText(o.discount_percent)) + ', up to ' + esc(aed(o.max_discount != null ? o.max_discount : o.discount_amount))) + '</span></div>' +
+          '<div class="ac-kv"><span>Cart total when sent</span><span>' + aed(o.cart_total) + '</span></div>' +
+          '<div class="ac-kv"><span>Discount offered</span><span>− ' + aed(o.discount_amount) + '</span></div>' +
+          '<div class="ac-kv t"><span>Customer would pay</span><span>' + aed(Number(o.cart_total) - Number(o.discount_amount)) + '</span></div>' +
+          (st === 'active' ? '<div class="ac-kv"><span>Valid until</span><span>' + esc(fmtDate(o.expires_at)) + ' (' + daysLeft(o.expires_at) + ')</span></div>' +
+            '<button type="button" class="btn ac-deact">Deactivate this offer</button>' +
+            '<div class="ac-confirm" style="display:none"><span>The customer will no longer be able to use this code.</span><button type="button" class="btn ac-yes">Yes, deactivate</button><button type="button" class="btn ac-no">Keep it</button></div>' : '') +
+          '</div>';
+      }
+      var controls = '';
+      if (st !== 'active') {
+        var note = blocked ? '<p class="ac-note">An offer was sent recently. Next offer allowed after ' + esc(fmtDate(c.offerBlockedUntil)) + '.</p>'
+          : (nothing ? '<p class="ac-note">Nothing in this cart is available any more.</p>' : '');
+        controls = '<div class="ac-new">' + (o ? '<div class="ac-sent-t" style="margin-top:12px">Send a new offer</div>' : '') +
+          '<div class="admin-field"><label>Discount for this customer</label><div class="ac-type"><span class="pc-type-btn active" data-t="percent">%</span><span class="pc-type-btn" data-t="amount">AED</span></div>' +
+          '<div class="ac-valrow"><input type="number" class="ac-val" min="0" step="any" value="10" inputmode="decimal"><span class="ac-unit">%</span></div><p class="ac-hint"></p></div>' +
+          '<div class="admin-field"><label>Code valid for</label><select class="ac-valid"><option value="24h">24 hours</option><option value="3d" selected>3 days</option><option value="7d">7 days</option></select></div>' +
+          '<div class="ac-sum"><div><span>Cart total</span><span class="ac-t0"></span></div><div><span>Discount</span><span class="ac-td"></span></div><div class="t"><span>Total after discount</span><span class="ac-t1"></span></div></div>' +
+          '<button type="button" class="btn btn-primary ac-send" style="width:100%"' + ((blocked || nothing) ? ' disabled' : '') + '>Email this offer</button>' + note + '</div>';
+      }
+      return '<div class="ac-card' + (i === openIdx ? ' open' : '') + '" data-i="' + i + '">' + head +
+        '<div class="ac-body"><div class="ac-who"><span class="ac-lbl">Customer</span><span>' + esc(orderLine) + '</span><span>Cart last changed ' + (c.idleDays === 0 ? 'today' : c.idleDays + ' day' + (c.idleDays === 1 ? '' : 's') + ' ago') + '</span><em class="ac-tag" style="font-style:normal">Opted in to offers</em></div>' +
+        '<div>' + items + '</div><div>' + sentPanel + controls + '</div></div></div>';
     }).join('');
     rowsEl.querySelectorAll('.ac-card').forEach(function (card) {
       var c = shown[Number(card.getAttribute('data-i'))];
       var total = cartTotal(priceLines(c));
-      var sel = card.querySelector('.ac-pct');
-      function upd() {
-        var pct = Number(sel.value), d = Math.round(total * pct) / 100;
-        card.querySelector('.ac-t0').textContent = aed(total);
-        card.querySelector('.ac-td').textContent = '− ' + aed(d) + ' (' + pct + '%)';
-        card.querySelector('.ac-t1').textContent = aed(total - d);
+      card.querySelector('.ac-head').addEventListener('click', function () {
+        var was = card.classList.contains('open');
+        rowsEl.querySelectorAll('.ac-card.open').forEach(function (x) { x.classList.remove('open'); });
+        openIdx = was ? -1 : Number(card.getAttribute('data-i'));
+        if (!was) card.classList.add('open');
+      });
+      var valEl = card.querySelector('.ac-val');
+      if (valEl) {
+        var mode = 'percent';
+        var hint = card.querySelector('.ac-hint'), sendBtn = card.querySelector('.ac-send');
+        var calc = function () {
+          var v = Number(valEl.value), d = 0, err = '';
+          if (!(v > 0)) err = 'Enter a discount.';
+          else if (mode === 'percent') { if (v > 50) err = 'A percentage can be 50% at most.'; else d = Math.round(total * v) / 100; }
+          else { if (v >= total || v > total * 0.5) err = 'The amount must be no more than half of the cart (' + aed(total / 2) + ').'; else d = Math.round(v * 100) / 100; }
+          card.querySelector('.ac-t0').textContent = aed(total);
+          card.querySelector('.ac-td').textContent = err ? '\u2013' : '\u2212 ' + aed(d) + (mode === 'percent' ? ' (' + pctText(v) + ')' : '');
+          card.querySelector('.ac-t1').textContent = err ? '\u2013' : aed(total - d);
+          hint.textContent = err || (mode === 'percent' ? 'Capped at ' + aed(d) + ' at checkout, even if they add more.' : 'About ' + (Math.round(v / total * 10000) / 100) + '% of this cart. Never more than that % of what they buy.');
+          hint.className = 'ac-hint' + (err ? ' bad' : '');
+          sendBtn.disabled = !!err || blockedNow;
+          card._ok = !err;
+        };
+        var blockedNow = sendBtn.hasAttribute('disabled');
+        card.querySelectorAll('.pc-type-btn').forEach(function (b) {
+          b.addEventListener('click', function () {
+            mode = b.getAttribute('data-t');
+            card.querySelectorAll('.pc-type-btn').forEach(function (x) { x.classList.toggle('active', x === b); });
+            card.querySelector('.ac-unit').textContent = mode === 'percent' ? '%' : 'AED';
+            valEl.value = mode === 'percent' ? '10' : String(Math.max(1, Math.round(total * 0.05)));
+            calc();
+          });
+        });
+        valEl.addEventListener('input', calc); calc();
+        sendBtn.addEventListener('click', function () { openPreview(c, mode, Number(valEl.value), card.querySelector('.ac-valid').value); });
       }
-      sel.addEventListener('change', upd); upd();
-      card.querySelector('.ac-send').addEventListener('click', function () { openPreview(c, Number(sel.value), card.querySelector('.ac-valid').value); });
+      var cp = card.querySelector('.ac-copy');
+      if (cp) cp.addEventListener('click', function () { try { navigator.clipboard.writeText(c.lastOffer.code); } catch (e) {} cp.textContent = 'Copied'; setTimeout(function () { cp.textContent = 'Copy'; }, 1500); });
+      var dz = card.querySelector('.ac-deact');
+      if (dz) {
+        var cf = card.querySelector('.ac-confirm');
+        dz.addEventListener('click', function () { dz.style.display = 'none'; cf.style.display = 'flex'; });
+        card.querySelector('.ac-no').addEventListener('click', function () { cf.style.display = 'none'; dz.style.display = ''; });
+        card.querySelector('.ac-yes').addEventListener('click', function () {
+          var yes = card.querySelector('.ac-yes'); yes.disabled = true; yes.textContent = 'Deactivating\u2026';
+          fetch('/.netlify/functions/admin-deactivate-promo', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ adminToken: token, code: c.lastOffer.code })
+          }).then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+            .then(function (res) {
+              if (!res.ok) throw new Error((res.d && res.d.error) || 'Could not deactivate.');
+              c.lastOffer.status = 'deactivated'; c.offerBlockedUntil = null; render();
+            })
+            .catch(function (e) { yes.disabled = false; yes.textContent = 'Yes, deactivate'; msgEl.textContent = 'Error: ' + e.message; msgEl.className = 'admin-status-msg admin-status-error'; });
+        });
+      }
     });
   }
 
   var pending = null;
   var goBtn = document.getElementById('ac-go');
-  function openPreview(c, pct, valid) {
-    pending = { email: c.email, pct: pct, valid: valid };
+  function openPreview(c, mode, val, valid) {
+    pending = { email: c.email, mode: mode, val: val, valid: valid };
     goBtn.style.display = ''; goBtn.disabled = false; goBtn.textContent = 'Send email now';
     backBtn.textContent = 'Back to edit';
     var lines = priceLines(c).filter(function (l) { return !l.sold; });
-    var total = cartTotal(lines), d = Math.round(total * pct) / 100;
+    var total = cartTotal(lines);
+    var d = mode === 'percent' ? Math.round(total * val) / 100 : Math.round(val * 100) / 100;
+    var headline = mode === 'percent' ? pctText(val) + ' offer' : aed(val) + ' offer';
+    var limitText = mode === 'percent' ? 'Your saving is capped at ' + aed(d) + ', even if you add more to your cart.' : 'This is a fixed ' + aed(val) + ' off, even if you add more to your cart.';
     var validText = valid === '24h' ? '24 hours' : (valid === '7d' ? '7 days' : '3 days');
     var rowsHtml = lines.map(function (l) {
-      return '<tr><td style="padding:4px 0;">' + esc(l.product ? (l.product.material || l.id) : l.id) + (l.qty > 1 ? ' × ' + l.qty : '') + '</td><td style="text-align:right;">' + aed(l.line) + '</td></tr>';
+      return '<tr><td style="padding:4px 0;">' + esc(l.product ? (l.product.material || l.id) : l.id) + (l.qty > 1 ? ' \u00d7 ' + l.qty : '') + '</td><td style="text-align:right;">' + aed(l.line) + '</td></tr>';
     }).join('');
-    pbody.innerHTML = '<dl class="ac-meta"><dt>From</dt><dd>Pavnika by Saranya &lt;offers@pavnika.ae&gt;</dd><dt>To</dt><dd>' + esc(c.email) + '</dd><dt>Subject</dt><dd>Your curated selection awaits: ' + pct + '% off, just for you</dd></dl>' +
+    pbody.innerHTML = '<dl class="ac-meta"><dt>From</dt><dd>Pavnika by Saranya &lt;offers@pavnika.ae&gt;</dd><dt>To</dt><dd>' + esc(c.email) + '</dd><dt>Subject</dt><dd>Your curated selection awaits: ' + (mode === 'percent' ? pctText(val) : aed(val)) + ' off, just for you</dd></dl>' +
       '<div class="ac-mail"><div class="m"><div class="h"><img src="' + LOGO + '" alt="" style="height:60px"></div><div class="b"><b style="font-size:1.1rem">Your curated selection awaits</b>' +
-      '<p>The pieces you chose are still available. Here is a <b>' + pct + '% offer</b> on everything in your cart, valid for ' + validText + '.</p>' +
-      '<table style="width:100%;font-size:.82rem;border-collapse:collapse;">' + rowsHtml + '<tr><td style="padding-top:8px;border-top:1px solid #eee;">Cart total</td><td style="text-align:right;padding-top:8px;border-top:1px solid #eee;">' + aed(total) + '</td></tr><tr><td>Your discount</td><td style="text-align:right;">− ' + aed(d) + '</td></tr><tr><td><b>You pay</b></td><td style="text-align:right;"><b>' + aed(total - d) + '</b></td></tr></table>' +
-      '<div class="ac-code"><small>Your personal code</small><br><b>SAVE' + pct + '-XXXX</b><br><small>(the real code is generated when the email is sent)</small></div>' +
+      '<p>The pieces you chose are still available. Here is a <b>' + headline + '</b> on everything in your cart, valid for ' + validText + '.</p>' +
+      '<table style="width:100%;font-size:.82rem;border-collapse:collapse;">' + rowsHtml + '<tr><td style="padding-top:8px;border-top:1px solid #eee;">Cart total</td><td style="text-align:right;padding-top:8px;border-top:1px solid #eee;">' + aed(total) + '</td></tr><tr><td>Your discount' + (mode === 'percent' ? ' (' + pctText(val) + ')' : '') + '</td><td style="text-align:right;">\u2212 ' + aed(d) + '</td></tr><tr><td><b>You pay</b></td><td style="text-align:right;"><b>' + aed(total - d) + '</b></td></tr></table>' +
+      '<p style="font-size:.76rem;opacity:.7;margin:10px 0 0;">' + limitText + '</p>' +
+      '<div class="ac-code"><small>Your personal code</small><br><b>' + (mode === 'percent' ? 'SAVE' + String(Math.round(val * 100) / 100).replace('.', 'P') : 'SAVEAED' + String(Math.round(val * 100) / 100).replace('.', 'P')) + '-XXXX</b><br><small>(the real code is generated when the email is sent)</small></div>' +
       '<p style="text-align:center;font-size:.76rem;opacity:.7">Unsubscribe &middot; pavnika.ae</p></div></div></div>';
     pop.classList.add('on');
   }
@@ -8382,12 +8490,12 @@ function initAbandonedCartsView(token) {
     goBtn.disabled = true; goBtn.textContent = 'Sending\u2026';
     fetch('/.netlify/functions/admin-send-cart-offer', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ adminToken: token, email: job.email, discountPercent: job.pct, validFor: job.valid })
+      body: JSON.stringify({ adminToken: token, email: job.email, discountType: job.mode, discountValue: job.val, validFor: job.valid })
     }).then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
       .then(function (res) {
         if (!res.ok) throw new Error((res.d && res.d.error) || 'Could not send.');
         pending = null;
-        pbody.innerHTML = '<p style="padding:26px 10px;text-align:center;font-size:.95rem;line-height:1.6;"><b>Email sent to ' + esc(job.email) + '.</b><br>Code <b>' + esc(res.d.code) + '</b> (' + job.pct + '% off) is tied to their email.' + (res.d.logged === false ? '<br><span style="color:#B8142A;">The send was not logged (run the latest SQL), so the 30-day pause will not apply.</span>' : '') + '</p>';
+        pbody.innerHTML = '<p style="padding:26px 10px;text-align:center;font-size:.95rem;line-height:1.6;"><b>Email sent to ' + esc(job.email) + '.</b><br>Code <b>' + esc(res.d.code) + '</b> (' + (job.mode === 'percent' ? pctText(job.val) : aed(job.val)) + ' off) is tied to their email.' + (res.d.logged === false ? '<br><span style="color:#B8142A;">The send was not logged (run the latest SQL), so the 30-day pause will not apply.</span>' : '') + '</p>';
         goBtn.style.display = 'none'; backBtn.textContent = 'Close';
         load();
       })
@@ -8398,6 +8506,7 @@ function initAbandonedCartsView(token) {
   });
   pop.addEventListener('click', function (e) { if (e.target === pop) pop.classList.remove('on'); });
   idleSel.addEventListener('change', render);
+  var sortSel = document.getElementById('ac-sort'); if (sortSel) sortSel.addEventListener('change', render);
   var nav = document.querySelector('.admin-nav-item[data-view="abandoned-carts"]');
   if (nav) nav.addEventListener('click', function () { render(); load(); });
   render(); // tiles show straight away (with dots) before any data arrives

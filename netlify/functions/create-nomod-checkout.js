@@ -106,6 +106,7 @@ exports.handler = async function (event) {
   // was trusted as sent.) A code tied to one customer's email must be
   // redeemed by that signed-in customer.
   let discountPercent = 0;
+  let maxDiscountCents = 0; // set for % / AED offers that carry a limit
   if (body.promoCode) {
     try {
       const pcode = String(body.promoCode).trim().toUpperCase();
@@ -124,6 +125,7 @@ exports.handler = async function (event) {
         }
       }
       discountPercent = Number(prow.discount_percent) || 0;
+      if (prow.max_discount != null && Number(prow.max_discount) > 0) maxDiscountCents = Math.round(Number(prow.max_discount) * 100);
     } catch (e) {
       console.error('Promo code check failed at checkout:', e);
       return { statusCode: 500, body: JSON.stringify({ error: 'We could not verify your promo code just now. Please try again.' }) };
@@ -206,7 +208,9 @@ exports.handler = async function (event) {
     var qty = resolveQty(catalogItem, it.qty);
     var unitPriceCents = toCents(effectivePrice(catalogItem));
     var lineTotalCents = unitPriceCents * qty;
-    var itemDiscountCents = Math.round(lineTotalCents * discountPercent / 100);
+    // Codes with a limit (cart-offer codes) are split across the lines
+    // after this loop; older codes keep the per-line percentage.
+    var itemDiscountCents = maxDiscountCents ? 0 : Math.round(lineTotalCents * discountPercent / 100);
 
     subtotalCents += lineTotalCents;
     totalDiscountCents += itemDiscountCents;
@@ -231,6 +235,27 @@ exports.handler = async function (event) {
     }
     return item;
   });
+
+  // Offer codes with a limit: the discount is the smaller of the fixed AED
+  // limit and the code's percentage of what is actually being bought, then
+  // shared across the lines in whole cents (any odd cent goes to the last
+  // line) so the line discounts add up exactly.
+  if (maxDiscountCents && subtotalCents > 0) {
+    var pctCents = Math.round(subtotalCents * discountPercent / 100);
+    totalDiscountCents = Math.min(maxDiscountCents, pctCents, subtotalCents);
+    var allocated = 0;
+    nomodItems.forEach(function (item, idx) {
+      var lineCents = toCents(item.unit_amount) * item.quantity;
+      var share = (idx === nomodItems.length - 1)
+        ? totalDiscountCents - allocated
+        : Math.floor(totalDiscountCents * lineCents / subtotalCents);
+      share = Math.max(0, Math.min(share, lineCents));
+      allocated += share;
+      if (share > 0) { item.discount_type = 'flat'; item.discount_amount = centsToStr(share); }
+    });
+    // A last line too small to absorb the remainder would leave cents unallocated.
+    totalDiscountCents = allocated;
+  }
 
   const finalAmountCents = subtotalCents - totalDiscountCents;
 

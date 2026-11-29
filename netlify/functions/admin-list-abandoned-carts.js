@@ -20,6 +20,7 @@ const SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
 const NOT_A_SALE = ['pending', 'cod_pending', 'cancelled', 'payment_error', 'refunded'];
 const PAUSE_DAYS = 30;
 const DAY = 24 * 60 * 60 * 1000;
+const { offerStatus, blockedUntil } = require('./_offer-status');
 
 function headers() {
   return { 'apikey': SUPABASE_SERVICE_ROLE_KEY, 'Authorization': `Bearer ${SUPABASE_SERVICE_ROLE_KEY}` };
@@ -50,7 +51,7 @@ exports.handler = async function (event) {
   try {
     const [visitors, recentOffers] = await Promise.all([
       get('verified_visitors?marketing_opt_in=eq.true&select=email,cart_updated_at'),
-      get('cart_offers?select=email,discount_percent,code,expires_at,sent_at&order=sent_at.desc&limit=2000', true)
+      get('cart_offers?select=email,discount_percent,discount_type,max_discount,cart_total,discount_amount,code,expires_at,sent_at&order=sent_at.desc&limit=2000', true)
     ]);
     const optedIn = {};
     visitors.forEach(function (v) { optedIn[String(v.email).toLowerCase()] = v; });
@@ -86,6 +87,13 @@ exports.handler = async function (event) {
       const e = String(o.email).toLowerCase();
       if (!lastOfferBy[e]) lastOfferBy[e] = o; // list is newest-first
     });
+    // Current state of each customer's latest code (live / used / deactivated / expired).
+    const codes = Object.keys(lastOfferBy).map(function (e) { return lastOfferBy[e].code; });
+    const promoBy = {};
+    if (codes.length) {
+      const prs = await get('promo_codes?code=in.' + inList(codes) + '&select=code,used,active', true);
+      prs.forEach(function (r) { promoBy[r.code] = r; });
+    }
 
     const customers = [];
     Object.keys(carts).forEach(function (e) {
@@ -101,7 +109,11 @@ exports.handler = async function (event) {
       const myPaid = paid[e] || [];
       if (myPaid.some(function (t) { return t >= last; })) return;
       const lo = lastOfferBy[e] || null;
-      const blockedUntil = lo ? new Date(lo.sent_at).getTime() + PAUSE_DAYS * DAY : 0;
+      let blocked = 0;
+      if (lo) {
+        lo.status = offerStatus(lo, promoBy[lo.code] || null, now);
+        blocked = blockedUntil(lo, lo.status, now);
+      }
       customers.push({
         email: e,
         cartUpdatedAt: new Date(last).toISOString(),
@@ -110,7 +122,7 @@ exports.handler = async function (event) {
         orderCount: myPaid.length,
         lastOrderAt: myPaid.length ? new Date(Math.max.apply(null, myPaid)).toISOString() : null,
         lastOffer: lo,
-        offerBlockedUntil: blockedUntil > now ? new Date(blockedUntil).toISOString() : null
+        offerBlockedUntil: blocked > now ? new Date(blocked).toISOString() : null
       });
     });
     customers.sort(function (a, b) { return b.idleDays - a.idleDays; });

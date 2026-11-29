@@ -34,7 +34,7 @@ exports.handler = async function (event) {
     const [vis, items, offers] = await Promise.all([
       get(`verified_visitors?email=eq.${e}&select=cart_updated_at`, true),
       get(`cart_items?email=eq.${e}&select=added_at`, true),
-      get(`cart_offers?email=eq.${e}&order=sent_at.desc&limit=1&select=code,discount_percent,expires_at`, true)
+      get(`cart_offers?email=eq.${e}&order=sent_at.desc&limit=1&select=code,discount_percent,discount_type,max_discount,expires_at`, true)
     ]);
     let last = vis[0] && vis[0].cart_updated_at ? new Date(vis[0].cart_updated_at).getTime() : 0;
     if (!last) items.forEach(function (i) { last = Math.max(last, new Date(i.added_at).getTime() || 0); });
@@ -45,7 +45,7 @@ exports.handler = async function (event) {
       // Only show it if the code can still actually be used.
       const pr = await get(`promo_codes?code=eq.${encodeURIComponent(o.code)}&select=used,active,expires_at`, true);
       if (pr[0] && pr[0].active && !pr[0].used && new Date(pr[0].expires_at).getTime() > Date.now()) {
-        offer = { code: o.code, percent: o.discount_percent, expiresAt: o.expires_at };
+        offer = { code: o.code, percent: Number(o.discount_percent), type: o.discount_type === 'amount' ? 'amount' : 'percent', maxDiscount: o.max_discount != null ? Number(o.max_discount) : null, expiresAt: o.expires_at };
       }
     }
     return { statusCode: 200, body: JSON.stringify({ cartUpdatedAt: last ? new Date(last).toISOString() : null, offer: offer }) };

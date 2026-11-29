@@ -5599,6 +5599,25 @@ function installmentChargeFor(target) {
 var checkoutSubtotal = 0;
 var checkoutAppliedDiscount = 0;
 var checkoutAppliedCode = '';
+var checkoutAppliedMax = 0;      // AED limit on offer codes (0 = none)
+var checkoutAppliedType = 'percent';
+
+// Order value after the applied code. Offer codes with an AED limit give
+// the smaller of that limit and their percentage of the current cart;
+// older codes are a plain percentage rounded to whole dirhams.
+function checkoutDiscountAmount() {
+  if (!(checkoutAppliedDiscount > 0)) return 0;
+  if (checkoutAppliedMax > 0) {
+    return Math.min(checkoutAppliedMax, Math.round(checkoutSubtotal * checkoutAppliedDiscount) / 100, checkoutSubtotal);
+  }
+  return checkoutSubtotal - Math.round(checkoutSubtotal * (1 - checkoutAppliedDiscount / 100));
+}
+function checkoutAfterDiscount() { return checkoutSubtotal - checkoutDiscountAmount(); }
+function checkoutDiscountText() {
+  if (checkoutAppliedMax > 0 && checkoutAppliedType === 'amount') return 'AED ' + formatAED(checkoutAppliedMax) + ' off';
+  if (checkoutAppliedMax > 0) return (Math.round(checkoutAppliedDiscount * 100) / 100) + '% off, up to AED ' + formatAED(checkoutAppliedMax);
+  return checkoutAppliedDiscount + '% off';
+}
 var checkoutGiftCardBalance = 0;
 
 // Step 5: AED 25 flat shipping fee, charged only on UAE orders whose
@@ -5623,12 +5642,12 @@ function checkoutCurrentShippingFee() {
   // checkUAEShipping/the Pay Online handler), so there's no fee to show
   // for them either -- an unset country also means no fee yet.
   if (!effectiveCountry || effectiveCountry !== 'United Arab Emirates') return 0;
-  var afterDiscount = Math.round(checkoutSubtotal * (1 - checkoutAppliedDiscount / 100));
+  var afterDiscount = checkoutAfterDiscount();
   return afterDiscount < SHIPPING_FEE_THRESHOLD_AED ? SHIPPING_FEE_AED : 0;
 }
 
 function checkoutCurrentTotal() {
-  var afterDiscount = Math.round(checkoutSubtotal * (1 - checkoutAppliedDiscount / 100));
+  var afterDiscount = checkoutAfterDiscount();
   var chargeable = afterDiscount + checkoutCurrentShippingFee();
   var giftCardCheckbox = document.getElementById('checkout-apply-giftcard');
   var giftCardEstimate = (giftCardCheckbox && giftCardCheckbox.checked) ? Math.min(checkoutGiftCardBalance, chargeable) : 0;
@@ -5650,9 +5669,8 @@ function updateCheckoutSummary() {
   if (!totalEl) return;
 
   if (checkoutAppliedDiscount > 0 && discountRow) {
-    var afterDiscount = Math.round(checkoutSubtotal * (1 - checkoutAppliedDiscount / 100));
-    var discountAmount = checkoutSubtotal - afterDiscount;
-    discountLabel.textContent = checkoutAppliedCode + ' (' + checkoutAppliedDiscount + '% off)';
+    var discountAmount = checkoutDiscountAmount();
+    discountLabel.textContent = checkoutAppliedCode + ' (' + checkoutDiscountText() + ')';
     discountAmountEl.textContent = '-AED ' + formatAED(discountAmount);
     discountRow.style.display = 'flex';
   } else if (discountRow) {
@@ -5668,7 +5686,7 @@ function updateCheckoutSummary() {
   var giftCardCheckbox = document.getElementById('checkout-apply-giftcard');
   if (giftCardRow) {
     if (giftCardCheckbox && giftCardCheckbox.checked) {
-      var afterDiscountForGC = Math.round(checkoutSubtotal * (1 - checkoutAppliedDiscount / 100));
+      var afterDiscountForGC = checkoutAfterDiscount();
       var giftCardEstimate = Math.min(checkoutGiftCardBalance, afterDiscountForGC + shippingFee);
       document.getElementById('checkout-giftcard-amount').textContent = '-AED ' + formatAED(giftCardEstimate);
       giftCardRow.style.display = 'flex';
@@ -5995,8 +6013,10 @@ function initCheckoutPage() {
         }
         checkoutAppliedDiscount = result.discountPercent;
         checkoutAppliedCode = result.code;
+        checkoutAppliedMax = Number(result.maxDiscount) > 0 ? Number(result.maxDiscount) : 0;
+        checkoutAppliedType = result.discountType === 'amount' ? 'amount' : 'percent';
         msg.className = 'checkout-promo-msg success';
-        msg.textContent = checkoutAppliedCode + ' applied — ' + checkoutAppliedDiscount + '% off.';
+        msg.textContent = checkoutAppliedCode + ' applied — ' + checkoutDiscountText() + '.';
         updateCheckoutSummary();
         input.disabled = true;
         applyBtn.style.display = 'none';
@@ -6267,7 +6287,7 @@ function initCheckoutPage() {
     });
     var msg = 'Hi Pavnika by Saranya, I would like to purchase the following items:\n' + lines.join('\n');
     if (checkoutAppliedCode) {
-      msg += '\n\nPromo code applied: ' + checkoutAppliedCode + ' (' + checkoutAppliedDiscount + '% off)';
+      msg += '\n\nPromo code applied: ' + checkoutAppliedCode + ' (' + checkoutDiscountText() + ')';
     }
     msg += '\n\nTotal: AED ' + formatAED(checkoutCurrentTotal());
     return 'https://wa.me/971526630307?text=' + encodeURIComponent(msg);
@@ -7822,7 +7842,7 @@ function initPinnedHero() {
     if (offer) {
       var until = '';
       try { until = new Date(offer.expiresAt).toLocaleString('en-GB', { timeZone: 'Asia/Dubai', weekday: 'long', day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit', hour12: true }); } catch (e) { /* ignore */ }
-      offerHtml = '<div class="crp-offer"><div class="crp-offer-top"><b>' + esc(offer.code) + '</b><button type="button" class="crp-copy" aria-label="Copy code">Copy</button></div><div class="crp-offer-bottom"><small>Valid until ' + esc(until) + '</small><span class="crp-pct">' + esc(offer.percent) + '% off</span></div></div>';
+      offerHtml = '<div class="crp-offer"><div class="crp-offer-top"><b>' + esc(offer.code) + '</b><button type="button" class="crp-copy" aria-label="Copy code">Copy</button></div><div class="crp-offer-bottom"><small>Valid until ' + esc(until) + '</small><span class="crp-pct">' + esc(offer.type === 'amount' ? 'AED ' + offer.maxDiscount + ' off' : (Math.round(offer.percent * 100) / 100) + '% off') + '</span></div></div>';
     }
     var el = document.createElement('div');
     el.id = 'crp-pop';
