@@ -150,7 +150,7 @@ exports.handler = async function (event) {
     const headline = type === 'percent' ? numLabel(pct) + '% offer' : aed(val) + ' offer';
     const limitText = type === 'percent'
       ? 'Your saving is capped at ' + aed(maxDisc) + ', even if you add more to your cart.'
-      : 'This is a fixed ' + aed(val) + ' off, even if you add more to your cart.';
+      : 'This is a fixed ' + aed(val) + ' off, even if you add more to your cart. If you remove items, your saving is limited to ' + numLabel(pct) + '% of your order.';
 
     // 3. Promo code tied to this customer
     const expiresAt = new Date(Date.now() + TTL[validFor]);

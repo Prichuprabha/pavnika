@@ -5614,8 +5614,17 @@ function checkoutDiscountAmount() {
 }
 function checkoutAfterDiscount() { return checkoutSubtotal - checkoutDiscountAmount(); }
 function checkoutDiscountText() {
-  if (checkoutAppliedMax > 0 && checkoutAppliedType === 'amount') return 'AED ' + formatAED(checkoutAppliedMax) + ' off';
-  if (checkoutAppliedMax > 0) return (Math.round(checkoutAppliedDiscount * 100) / 100) + '% off, up to AED ' + formatAED(checkoutAppliedMax);
+  if (checkoutAppliedMax > 0) {
+    var pctShown = (Math.round(checkoutAppliedDiscount * 100) / 100) + '%';
+    var actual = checkoutDiscountAmount();
+    // True when the order is smaller than the one the offer was made for,
+    // so the percentage limit (not the AED figure) decides the saving.
+    var limitedByPct = actual < checkoutAppliedMax - 0.005;
+    if (checkoutAppliedType === 'amount') {
+      return 'AED ' + formatAED(actual) + ' off' + (limitedByPct ? ', limited to ' + pctShown + ' of your order' : '');
+    }
+    return pctShown + ' off' + (limitedByPct ? '' : ', up to AED ' + formatAED(checkoutAppliedMax));
+  }
   return checkoutAppliedDiscount + '% off';
 }
 var checkoutGiftCardBalance = 0;

@@ -8468,7 +8468,7 @@ function initAbandonedCartsView(token) {
     var total = cartTotal(lines);
     var d = mode === 'percent' ? Math.round(total * val) / 100 : Math.round(val * 100) / 100;
     var headline = mode === 'percent' ? pctText(val) + ' offer' : aed(val) + ' offer';
-    var limitText = mode === 'percent' ? 'Your saving is capped at ' + aed(d) + ', even if you add more to your cart.' : 'This is a fixed ' + aed(val) + ' off, even if you add more to your cart.';
+    var limitText = mode === 'percent' ? 'Your saving is capped at ' + aed(d) + ', even if you add more to your cart.' : 'This is a fixed ' + aed(val) + ' off, even if you add more to your cart. If you remove items, your saving is limited to ' + (Math.round(val / total * 10000) / 100) + '% of your order.';
     var validText = valid === '24h' ? '24 hours' : (valid === '7d' ? '7 days' : '3 days');
     var rowsHtml = lines.map(function (l) {
       return '<tr><td style="padding:4px 0;">' + esc(l.product ? (l.product.material || l.id) : l.id) + (l.qty > 1 ? ' \u00d7 ' + l.qty : '') + '</td><td style="text-align:right;">' + aed(l.line) + '</td></tr>';
