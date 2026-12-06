@@ -127,6 +127,7 @@ document.addEventListener('DOMContentLoaded', function () {
   // lot of other work first, which is what looked "sluggish."
   // Collections is now public — no gating, no deferred rendering, just
   // like Home's curated showcase or any other public page's content.
+  initCardQuickActions();
   initCollectionsPage();
   initJewelleryAccessoriesPage();
   if (document.getElementById('checkout-content') && !gateGetCookie('pavnika_verified')) {
@@ -496,6 +497,80 @@ function seriesTitleCase(s) {
   return String(s).toLowerCase().replace(/\b\w/g, function (c) { return c.toUpperCase(); });
 }
 
+// ---- Hover quick actions on catalogue cards (desktop with a mouse) ----
+// A pair of pill buttons slides up over the bottom of the photo on hover:
+// Add to Cart + Wishlist. Phones/tablets never see them (CSS hides the
+// bar when there is no hover). The click handler (initCardQuickActions
+// below) runs in the capture phase so a click on these buttons never
+// also opens the product pop-up underneath.
+var QA_ICON_CART = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 7h12l-1 12H7L6 7z"/><path d="M9 7a3 3 0 016 0"/></svg>';
+var QA_ICON_HEART = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 017-2.5A4 4 0 0119 10c0 5.5-7 10-7 10z"/></svg>';
+
+function quickActionsHTML(soldOut) {
+  return '<div class="qa-bar">' +
+    (soldOut ? '' : '<button type="button" class="qa-btn qa-cart" data-qa="cart">' + QA_ICON_CART + '<span class="qa-label">Add to Cart</span></button>') +
+    '<button type="button" class="qa-btn qa-wish" data-qa="wish">' + QA_ICON_HEART + '<span class="qa-label">Wishlist</span></button>' +
+  '</div>';
+}
+
+function initCardQuickActions() {
+  if (window.__qaInit) return;
+  window.__qaInit = true;
+
+  function productFor(card) {
+    var id = card.getAttribute('data-id');
+    return (window.PRODUCTS || []).find(function (p) { return p.id === id; });
+  }
+  // Items that need a choice (several sizes, or a quantity to pick) go
+  // through the pop-up instead of being added blindly.
+  function needsPopup(card, p) {
+    if (card.querySelector('.p-size-pills-row')) return true;
+    var hasQty = p.quantity !== null && p.quantity !== undefined && !isNaN(Number(p.quantity));
+    return hasQty && Number(p.quantity) > 1;
+  }
+  function syncLabels(card) {
+    var p = productFor(card);
+    if (!p) return;
+    var cartBtn = card.querySelector('.qa-cart');
+    var wishBtn = card.querySelector('.qa-wish');
+    if (cartBtn) {
+      var inCart = cartGetItems().indexOf(p.id) !== -1;
+      cartBtn.querySelector('.qa-label').textContent = inCart ? 'View Cart' : 'Add to Cart';
+    }
+    if (wishBtn) {
+      var inWish = wishlistGetItems().indexOf(p.id) !== -1;
+      wishBtn.classList.toggle('is-active', inWish);
+      wishBtn.querySelector('.qa-label').textContent = inWish ? 'Remove' : 'Wishlist';
+      wishBtn.querySelector('svg').setAttribute('fill', inWish ? 'currentColor' : 'none');
+    }
+  }
+
+  // Keep the labels truthful: refresh whenever the mouse enters a card.
+  document.addEventListener('mouseover', function (e) {
+    var card = e.target.closest && e.target.closest('.product-card');
+    if (card && card.querySelector('.qa-bar')) syncLabels(card);
+  });
+
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest && e.target.closest('.qa-btn');
+    if (!btn) return;
+    e.stopPropagation(); // never also open the pop-up
+    e.preventDefault();
+    var card = btn.closest('.product-card');
+    var p = card && productFor(card);
+    if (!p) return;
+    if (btn.getAttribute('data-qa') === 'cart') {
+      if (cartGetItems().indexOf(p.id) !== -1) { openCartDrawer(); return; }
+      if (needsPopup(card, p)) { window.openLightbox(p); return; }
+      cartAddItem(p, 1);
+    } else {
+      if (wishlistGetItems().indexOf(p.id) !== -1) wishlistRemoveItem(p.id);
+      else wishlistAddItem(p);
+    }
+    syncLabels(card);
+  }, true);
+}
+
 function productCardHTML(p) {
   if (p.department === 'jewellery' || p.department === 'accessory') return nonSareeCardHTML(p);
 
@@ -519,6 +594,7 @@ function productCardHTML(p) {
         saleBadge +
         '<img src="' + p.image + '" alt="' + (p.material || p.design) + ' — ' + seriesTitleCase(p.series) + ' saree" loading="lazy" decoding="async">' +
         soldRibbon +
+        quickActionsHTML(soldOut) +
       '</div>' +
       '<div class="product-info">' +
         '<span class="p-design">' + (p.material || p.design) + '</span>' +
@@ -596,6 +672,7 @@ function nonSareeCardHTML(p) {
         saleBadge +
         '<img src="' + p.image + '" alt="' + namePart + '" loading="lazy" decoding="async">' +
         soldRibbon +
+        quickActionsHTML(allSoldInGroup) +
       '</div>' +
       '<div class="product-info">' +
         '<span class="p-design">' + namePart + '</span>' +
@@ -6488,6 +6565,16 @@ function initRevealAnimations() {
     items.forEach(function (el, i) {
       el.classList.add('reveal');
       el.style.transitionDelay = (Math.min(i % 8, 8) * 0.05) + 's';
+      if (el.classList.contains('product-card')) {
+        // The stagger delay is only for the entrance; once the card has
+        // faded in, drop it so the hover lift reacts instantly.
+        el.addEventListener('transitionend', function clearDelay(ev) {
+          if (ev.target === el && ev.propertyName === 'opacity') {
+            el.style.transitionDelay = '';
+            el.removeEventListener('transitionend', clearDelay);
+          }
+        });
+      }
     });
     observeAll(container);
   };
