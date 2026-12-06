@@ -1943,6 +1943,29 @@
         <h1>Banners</h1>
       </div>
       <p class="admin-status-msg" id="admin-banner-status-msg"></p>
+      <div class="admin-card" id="admin-bcomp" style="border:1px solid var(--stone); border-radius:10px; padding:18px 18px 16px; margin-bottom:26px; background:#fff;">
+        <h2 style="font-size:1.05rem; margin:0 0 6px;">Compress Banner</h2>
+        <p style="font-size:0.82rem; opacity:0.72; margin:0 0 14px; max-width:62ch;">
+          Do this <strong>before</strong> uploading a new banner to GitHub: big banner files are the main reason the home page feels slow on phones.
+          Choose the image, click Compress, download the lighter file, then upload that file to <code>assets/banners/</code> on GitHub as usual.
+        </p>
+        <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:flex-end; margin-bottom:12px;">
+          <div class="admin-field" style="margin:0; min-width:200px;">
+            <label>Banner type</label>
+            <select id="admin-bcomp-type">
+              <option value="desktop">Desktop (wide) &mdash; up to 1900px wide</option>
+              <option value="mobile">Mobile (portrait) &mdash; up to 1080px wide</option>
+            </select>
+          </div>
+          <div class="admin-field" style="margin:0; min-width:220px;">
+            <label>Image file(s)</label>
+            <input type="file" id="admin-bcomp-file" accept="image/*" multiple>
+          </div>
+          <button type="button" class="btn btn-primary" id="admin-bcomp-btn">Compress</button>
+        </div>
+        <div id="admin-bcomp-results"></div>
+      </div>
+
       <p style="font-size:0.85rem; color:var(--ink); opacity:0.7; margin-bottom:20px; max-width:60ch;">
         The homepage top banner has 5 slots. Reorder, edit the link, or clear any slot below. To assign an image to an empty slot (or replace one), upload the image file to <code>assets/banners/</code> on GitHub first, then click "Refresh from GitHub" and enter its filename. A slot left empty is simply skipped on the live site — no blank banner is shown.
       </p>
@@ -2707,7 +2730,7 @@
     }).catch(function () {});
   }
 </script>
-<script src="admin.js?v=234"></script>
+<script src="admin.js?v=235"></script>
 <!-- Barcode scanner overlay, for scanning a customer receipt's barcode
      from the Orders search bar (see admin-orders-scan-btn). Same
      scanning engine as the /scan.html saree lookup app. -->

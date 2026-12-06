@@ -1,0 +1,50 @@
+# Browser caching for images and videos (speeds up repeat visits).
+# 1 day fresh, then the browser shows its saved copy instantly while it
+# quietly checks for a newer one for up to 7 more days -- so a replaced
+# photo still shows up within a day. JSON files (banners.json, video
+# lists) are deliberately NOT matched, so admin edits appear immediately.
+
+/assets/products/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/assets/decor/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/assets/occasions/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/assets/banners/*.jpg
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/assets/banners/*.png
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/assets/videos/*.mp4
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/assets/videos/*.jpg
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/assets/hero-video.mp4
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/assets/hero-video-poster.jpg
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/assets/maroonlogo.png
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/assets/whitelogo.png
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/assets/circle-logo.png
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/assets/footerlogoV2.jpg
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/assets/logo.png
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/assets/favicon.png
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800

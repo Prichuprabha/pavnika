@@ -39,8 +39,45 @@
 <meta name="description" content="Elegance that Defines You. Pavnika by Saranya: handwoven Kanchipuram (Kanjivaram) silk sarees, sourced directly from master weavers in Tamil Nadu, curated for Dubai and the UAE.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Fonts load without blocking the first paint (swap in when ready) -->
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="style.css?v=271">
+<script>
+/* Start the banner list download right now (script.js picks up the same
+   request later) and tell the browser to fetch the FIRST banner image
+   with top priority -- phone vs desktop artwork matches the 880px
+   switch used by the <picture> in script.js. */
+(function () {
+  try {
+    var p = fetch('assets/banners/banners.json').then(function (r) { return r.ok ? r.json() : []; });
+    window.__bannersP = p;
+    p.then(function (list) {
+      var b = (list || []).filter(function (x) { return x && x.image; })[0];
+      if (!b) return;
+      var mobile = window.matchMedia('(max-width: 880px)').matches;
+      var l = document.createElement('link');
+      l.rel = 'preload'; l.as = 'image';
+      l.href = 'assets/banners/' + ((mobile && b.mobileImage) ? b.mobileImage : b.image);
+      l.setAttribute('fetchpriority', 'high');
+      document.head.appendChild(l);
+      // Also draw the first slide straight away (same markup script.js
+      // builds later, so when script.js takes over the swap is invisible).
+      var mobileSrc = b.mobileImage ? '<source media="(max-width: 880px)" srcset="assets/banners/' + b.mobileImage + '">' : '';
+      var html = '<div class="hero-banner-slide is-active"><picture>' + mobileSrc +
+        '<img src="assets/banners/' + b.image + '"' + (b.mobileImage ? ' class="has-mobile-art"' : '') +
+        ' alt="Pavnika by Saranya featured banner" fetchpriority="high" decoding="async"></picture></div>';
+      function draw() {
+        var w = document.getElementById('hero-banner');
+        if (w && !w.children.length) w.innerHTML = html;
+      }
+      if (document.getElementById('hero-banner')) draw();
+      else document.addEventListener('DOMContentLoaded', draw);
+    }).catch(function () {});
+  } catch (e) {}
+})();
+</script>
 </head>
 <body class="home-page">
 <header class="site-header">
@@ -126,29 +163,29 @@
 
 <div class="home-content-after-hero">
 <section class="occ-section">
-  <img class="occ-decor decor-l" src="assets/decor/leftborder.jpg" alt="">
-  <img class="occ-decor decor-r" src="assets/decor/rightborder.jpg" alt="">
+  <img class="occ-decor decor-l" src="assets/decor/leftborder.jpg" alt="" loading="lazy" decoding="async">
+  <img class="occ-decor decor-r" src="assets/decor/rightborder.jpg" alt="" loading="lazy" decoding="async">
   <div class="container occ-inner">
     <div class="section-head">
       <span class="eyebrow">Find your saree</span>
       <h2>Shop by occasion</h2>
-      <img class="head-flourish" src="assets/decor/text_underline.png" alt="">
+      <img class="head-flourish" src="assets/decor/text_underline.png" alt="" loading="lazy" decoding="async">
     </div>
     <div class="occ-grid" id="occasion-showcase">
       <a href="collections.html?occasion=Bridal" class="occ-tile" data-occasion="Bridal">
-        <div class="occ-photo"><img src="assets/occasions/bridal.jpg" alt="Bridal"><div class="occ-tile-gradient"></div><div class="occ-tile-cta"><span class="cta-text"></span></div></div>
+        <div class="occ-photo"><img src="assets/occasions/bridal.jpg" alt="Bridal" loading="lazy" decoding="async"><div class="occ-tile-gradient"></div><div class="occ-tile-cta"><span class="cta-text"></span></div></div>
       </a>
       <a href="collections.html?occasion=Wedding%20Guest" class="occ-tile" data-occasion="Wedding Guest">
-        <div class="occ-photo"><img src="assets/occasions/wedding-guest.jpg" alt="Wedding Guest"><div class="occ-tile-gradient"></div><div class="occ-tile-cta"><span class="cta-text"></span></div></div>
+        <div class="occ-photo"><img src="assets/occasions/wedding-guest.jpg" alt="Wedding Guest" loading="lazy" decoding="async"><div class="occ-tile-gradient"></div><div class="occ-tile-cta"><span class="cta-text"></span></div></div>
       </a>
       <a href="collections.html?occasion=Festive" class="occ-tile" data-occasion="Festive">
-        <div class="occ-photo"><img src="assets/occasions/festive.jpg" alt="Festive"><div class="occ-tile-gradient"></div><div class="occ-tile-cta"><span class="cta-text"></span></div></div>
+        <div class="occ-photo"><img src="assets/occasions/festive.jpg" alt="Festive" loading="lazy" decoding="async"><div class="occ-tile-gradient"></div><div class="occ-tile-cta"><span class="cta-text"></span></div></div>
       </a>
       <a href="collections.html?occasion=Reception" class="occ-tile" data-occasion="Reception">
-        <div class="occ-photo"><img src="assets/occasions/reception.jpg" alt="Reception"><div class="occ-tile-gradient"></div><div class="occ-tile-cta"><span class="cta-text"></span></div></div>
+        <div class="occ-photo"><img src="assets/occasions/reception.jpg" alt="Reception" loading="lazy" decoding="async"><div class="occ-tile-gradient"></div><div class="occ-tile-cta"><span class="cta-text"></span></div></div>
       </a>
       <a href="collections.html?occasion=Everyday" class="occ-tile" data-occasion="Everyday">
-        <div class="occ-photo"><img src="assets/occasions/everyday.jpg" alt="Everyday"><div class="occ-tile-gradient"></div><div class="occ-tile-cta"><span class="cta-text"></span></div></div>
+        <div class="occ-photo"><img src="assets/occasions/everyday.jpg" alt="Everyday" loading="lazy" decoding="async"><div class="occ-tile-gradient"></div><div class="occ-tile-cta"><span class="cta-text"></span></div></div>
       </a>
     </div>
   </div>
@@ -171,7 +208,7 @@
     <div class="section-head">
       <span class="eyebrow">Loved by our customers</span>
       <h2>Customer Favorites</h2>
-      <img class="head-flourish" src="assets/decor/text_underline.png" alt="">
+      <img class="head-flourish" src="assets/decor/text_underline.png" alt="" loading="lazy" decoding="async">
     </div>
   </div>
   <div class="container">
@@ -213,7 +250,7 @@
 </section>
 
 <section class="drape-section">
-  <img class="drape-decor" src="assets/decor/followdrape.jpg" alt="">
+  <img class="drape-decor" src="assets/decor/followdrape.jpg" alt="" loading="lazy" decoding="async">
   <div class="container drape-band">
     <div class="drape-copy">
       <h2>Follow the Drape</h2>
@@ -236,7 +273,7 @@
     <div class="section-head">
       <span class="eyebrow">Where tradition meets elegance</span>
       <h2>Our signature series</h2>
-      <img class="head-flourish" src="assets/decor/text_underline.png" alt="">
+      <img class="head-flourish" src="assets/decor/text_underline.png" alt="" loading="lazy" decoding="async">
     </div>
   </div>
   <div class="category-marquee">
@@ -263,8 +300,8 @@
       <p style="text-align:center; font-size:0.85rem; color:var(--ivory); opacity:0.7; margin-top:8px;">Genuine reviews from our Google Business listing.</p>
     </div>
   </div>
-  <img class="wom-decor wom-lamp" src="assets/decor/reviewleftimage.jpg" alt="">
-  <img class="wom-decor wom-flower" src="assets/decor/flower.jpg" alt="">
+  <img class="wom-decor wom-lamp" src="assets/decor/reviewleftimage.jpg" alt="" loading="lazy" decoding="async">
+  <img class="wom-decor wom-flower" src="assets/decor/flower.jpg" alt="" loading="lazy" decoding="async">
   <div class="reviews-marquee">
     <div class="reviews-track" id="reviews-track">
       <!-- populated by script.js from assets/reviews/reviews.json -->
@@ -316,7 +353,7 @@
     <div class="footer-grid">
       <div>
         <div class="footer-brand">
-          <img class="footer-lockup" src="assets/footerlogoV2.jpg" alt="Pavnika by Saranya">
+          <img class="footer-lockup" src="assets/footerlogoV2.jpg" alt="Pavnika by Saranya" loading="lazy" decoding="async">
         </div>
         <p class="brand-tagline footer-tagline">Elegance that Defines You</p>
         <p>Authentic Kancheepuram silk sarees, curated for Dubai and the UAE. Sourced directly from weaving families in Tamil Nadu.</p>
@@ -370,7 +407,7 @@
 </div>
 
 <script src="products-data.js"></script>
-<script src="script.js?v=281"></script>
+<script src="script.js?v=282"></script>
 <script src="chat-widget.js?v=3" defer></script>
 </body>
 </html>

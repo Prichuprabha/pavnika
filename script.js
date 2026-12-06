@@ -4278,8 +4278,12 @@ function initHeroBannerCarousel() {
   // .hero-banner-text in style.css for why that reveal is needed at all.
   var pinnedEl = document.getElementById('hero-banner-pinned');
 
-  fetch(FOLDER + 'banners.json')
-    .then(function (res) { return res.ok ? res.json() : []; })
+  // home.html starts this download in <head> (window.__bannersP) so the
+  // first banner image can be preloaded long before this script runs;
+  // fall back to a normal fetch if that early request isn't there.
+  var bannersReq = window.__bannersP ||
+    fetch(FOLDER + 'banners.json').then(function (res) { return res.ok ? res.json() : []; });
+  bannersReq
     .then(function (allSlots) {
       var banners = (allSlots || []).filter(function (b) { return b && b.image; });
       if (!banners.length) {
@@ -4291,18 +4295,22 @@ function initHeroBannerCarousel() {
       }
 
       var slidesHTML = banners.map(function (b, i) {
-        var loading = i === 0 ? 'eager' : 'lazy';
         var imgClass = b.mobileImage ? ' class="has-mobile-art"' : '';
         // <picture> lets the browser swap automatically: the portrait
         // mobile artwork below 880px, the wide desktop artwork above —
         // including live on window resize / rotation.
+        // Only the FIRST banner is fetched straight away (high priority).
+        // The others carry data-* attributes and are switched on by
+        // loadRestOfBanners() below once the first one has arrived, so
+        // they never compete with it for bandwidth on a slow phone.
+        var first = i === 0;
         var mobileSource = b.mobileImage
-          ? '<source media="(max-width: 880px)" srcset="' + FOLDER + b.mobileImage + '">'
+          ? '<source media="(max-width: 880px)" ' + (first ? 'srcset' : 'data-srcset') + '="' + FOLDER + b.mobileImage + '">'
           : '';
         return (
-          '<div class="hero-banner-slide' + (i === 0 ? ' is-active' : '') + '">' +
+          '<div class="hero-banner-slide' + (first ? ' is-active' : '') + '">' +
             '<picture>' + mobileSource +
-              '<img src="' + FOLDER + b.image + '"' + imgClass + ' alt="Pavnika by Saranya featured banner" loading="' + loading + '">' +
+              '<img ' + (first ? 'src="' + FOLDER + b.image + '" fetchpriority="high" decoding="async"' : 'data-src="' + FOLDER + b.image + '"') + imgClass + ' alt="Pavnika by Saranya featured banner">' +
             '</picture>' +
           '</div>'
         );
@@ -4322,6 +4330,30 @@ function initHeroBannerCarousel() {
         : '';
 
       wrap.innerHTML = slidesHTML + dotsHTML + navHTML;
+
+      // Start the remaining banners downloading (see comment above) --
+      // right after the first one finishes, or after 2.5s at most.
+      var restLoaded = false;
+      function loadRestOfBanners() {
+        if (restLoaded) return;
+        restLoaded = true;
+        wrap.querySelectorAll('source[data-srcset]').forEach(function (el) {
+          el.setAttribute('srcset', el.getAttribute('data-srcset'));
+          el.removeAttribute('data-srcset');
+        });
+        wrap.querySelectorAll('img[data-src]').forEach(function (el) {
+          el.setAttribute('src', el.getAttribute('data-src'));
+          el.removeAttribute('data-src');
+        });
+      }
+      var firstImg = wrap.querySelector('.hero-banner-slide img');
+      if (firstImg && !firstImg.complete) {
+        firstImg.addEventListener('load', function () { setTimeout(loadRestOfBanners, 300); });
+        firstImg.addEventListener('error', loadRestOfBanners);
+        setTimeout(loadRestOfBanners, 2500);
+      } else {
+        setTimeout(loadRestOfBanners, 300);
+      }
 
       // Desktop-only clickable layer over the right half of the banner
       // (the image area beyond the text column). Its href always points
@@ -4415,6 +4447,7 @@ function initHeroBannerCarousel() {
         }
 
         function showSlide(newIdx) {
+          loadRestOfBanners(); // a manual click before the timer must never land on an unloaded slide
           slides[idx].classList.remove('is-active');
           dots[idx].classList.remove('is-active');
           idx = (newIdx + slides.length) % slides.length;

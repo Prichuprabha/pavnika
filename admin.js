@@ -1750,7 +1750,7 @@ function initSareeEditor(token) {
         var img = new Image();
         img.onerror = function () { reject(new Error(file.name + ' is not a readable image.')); };
         img.onload = function () {
-          var MAX_DIM = 1600;
+          var MAX_DIM = 900; // 900px is plenty for the grids and the pop-up, and keeps each photo ~150-250 KB
           var w = img.naturalWidth, h = img.naturalHeight;
           var longest = Math.max(w, h);
           if (longest > MAX_DIM) {
@@ -1762,7 +1762,7 @@ function initSareeEditor(token) {
           canvas.width = w;
           canvas.height = h;
           canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-          resolve(canvas.toDataURL('image/jpeg', 0.82));
+          resolve(canvas.toDataURL('image/jpeg', 0.76));
         };
         img.src = reader.result;
       };
@@ -3220,8 +3220,92 @@ function initSidebarAdsEditor(token) {
   });
 }
 
+/* ---------- Compress Banner (top of the Banners page) ----------
+   Shrinks a banner image in the browser (nothing is uploaded anywhere)
+   so the file you then put on GitHub is light enough for phones.
+   Desktop: up to 1900px wide, aim <= 150 KB. Mobile: up to 1080px wide,
+   aim <= 160 KB. Quality steps down only as far as needed to hit the aim. */
+function initBannerCompressor() {
+  var typeEl = document.getElementById('admin-bcomp-type');
+  var fileEl = document.getElementById('admin-bcomp-file');
+  var btn = document.getElementById('admin-bcomp-btn');
+  var out = document.getElementById('admin-bcomp-results');
+  if (!btn || btn.getAttribute('data-ready')) return;
+  btn.setAttribute('data-ready', '1');
+
+  function kb(n) { return Math.round(n / 1024) + ' KB'; }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+  function loadImage(file) {
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function () { URL.revokeObjectURL(url); resolve(img); };
+      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error('not a readable image')); };
+      img.src = url;
+    });
+  }
+
+  function toBlob(canvas, q) {
+    return new Promise(function (resolve) { canvas.toBlob(resolve, 'image/jpeg', q); });
+  }
+
+  async function compressOne(file, type) {
+    var maxW = type === 'mobile' ? 1080 : 1900;
+    var target = (type === 'mobile' ? 160 : 150) * 1024;
+    var img = await loadImage(file);
+    var w = img.naturalWidth, h = img.naturalHeight;
+    if (w > maxW) { h = Math.round(h * maxW / w); w = maxW; }
+    var canvas = document.createElement('canvas');
+    canvas.width = w; canvas.height = h;
+    var ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h); // PNGs with transparency
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(img, 0, 0, w, h);
+    var q = 0.82, blob = await toBlob(canvas, q);
+    while (blob.size > target && q > 0.58) {
+      q = Math.round((q - 0.04) * 100) / 100;
+      blob = await toBlob(canvas, q);
+    }
+    return { blob: blob, w: w, h: h, q: q, origW: img.naturalWidth, origH: img.naturalHeight };
+  }
+
+  btn.addEventListener('click', async function () {
+    var files = Array.prototype.slice.call(fileEl.files || []);
+    if (!files.length) { out.innerHTML = '<p style="color:#B8142A; font-size:0.85rem;">Choose an image first.</p>'; return; }
+    var type = typeEl.value;
+    btn.disabled = true; btn.textContent = 'Compressing...';
+    out.innerHTML = '';
+    for (var i = 0; i < files.length; i++) {
+      var f = files[i];
+      var row = document.createElement('div');
+      row.style.cssText = 'display:flex; gap:14px; align-items:center; flex-wrap:wrap; padding:10px 0; border-top:1px solid var(--stone);';
+      try {
+        var r = await compressOne(f, type);
+        var base = f.name.replace(/\.[^.]+$/, '');
+        var name = base + '.jpg';
+        var url = URL.createObjectURL(r.blob);
+        var saved = f.size > r.blob.size ? Math.round((1 - r.blob.size / f.size) * 100) : 0;
+        row.innerHTML =
+          '<img src="' + url + '" alt="" style="height:90px; border-radius:6px; border:1px solid var(--stone);">' +
+          '<div style="flex:1; min-width:200px; font-size:0.84rem; line-height:1.5;">' +
+            '<strong>' + esc(name) + '</strong><br>' +
+            kb(f.size) + ' &rarr; <strong>' + kb(r.blob.size) + '</strong>' + (saved ? ' (' + saved + '% smaller)' : '') + '<br>' +
+            '<span style="opacity:0.65;">' + r.origW + '&times;' + r.origH + ' &rarr; ' + r.w + '&times;' + r.h + '</span>' +
+          '</div>' +
+          '<a class="btn btn-ghost" download="' + esc(name) + '" href="' + url + '">Download</a>';
+      } catch (e) {
+        row.innerHTML = '<span style="color:#B8142A; font-size:0.85rem;">' + esc(f.name) + ': could not be compressed (' + esc(e.message) + ').</span>';
+      }
+      out.appendChild(row);
+    }
+    btn.disabled = false; btn.textContent = 'Compress';
+  });
+}
+
 /* ---------- Banners editor ---------- */
 function initBannersEditor(token) {
+  initBannerCompressor();
   var listEl = document.getElementById('admin-banner-list');
   var statusMsg = document.getElementById('admin-banner-status-msg');
   var SLOT_COUNT = 5;
