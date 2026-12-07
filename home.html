@@ -43,7 +43,7 @@
 <!-- Fonts load without blocking the first paint (swap in when ready) -->
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="style.css?v=275">
+<link rel="stylesheet" href="style.css?v=276">
 <script>
 /* Start the banner list download right now (script.js picks up the same
    request later) and tell the browser to fetch the FIRST banner image
@@ -347,6 +347,17 @@
     </div>
   </div>
 </section>
+
+<!-- Journal + Brides home sections: hidden until go-live. Add ?journal=1 to the home page address to preview. -->
+<div id="journal-home" hidden>
+<section class="jx"><div class="container"><div class="jx-head"><div class="jx-eyebrow">The Pavnika Saree Journal</div><h2>Stories Woven in Silk</h2><p>The art, heritage and timeless elegance of Indian sarees</p><div class="jx-flourish">&#10086;</div></div><a href="/journal/how-we-source-our-sarees" class="jx-feature"><div class="im"><img src="/assets/products/VW006-2.jpg" alt=""></div><div class="tx"><span class="jx-link" style="border:0;padding:0">Behind the scenes</span><h3>How we choose every saree in Kancheepuram</h3><p>We buy directly from weavers, visit every few months and check each saree ourselves before it is shipped to Dubai.</p><span class="jx-link">Read the story &rarr;</span></div></a><div class="jx-tiles">
+<a href="/journal#guides" class="jx-tile"><div class="im"><img src="/assets/products/VW006-3.jpg" alt=""></div><h4>The Heritage</h4><p>Stories behind India's timeless weaves</p></a>
+<a href="/journal#brides" class="jx-tile"><div class="im"><img src="/assets/products/VW016-1.jpg" alt=""></div><h4>Pavnika Brides</h4><p>Real weddings, real sarees</p></a>
+<a href="/journal#guides" class="jx-tile"><div class="im"><img src="/assets/products/VW012-1.jpg" alt=""></div><h4>The Saree Guide</h4><p>Understand silk, zari and craftsmanship</p></a></div><div class="jx-cta"><a href="/journal" class="jx-btn">Explore the Journal &rarr;</a></div></div></section>
+<section class="brides"><div class="container"><div class="brides-wrap"><div class="brides-collage"><div class="tall ph">Bride's wedding photo</div><div class="ph">Wedding photo</div><div><img src="/assets/products/VW006-1.jpg" alt=""></div></div>
+<div><span class="eyebrow">Pavnika Brides</span><h2>Your day, in a Pavnika saree</h2><p>Real brides, real weddings. See the sarees they chose and the moments they wore them, and share your own story with us.</p><a href="/journal#brides" class="btn btn-gold" style="margin-top:14px">Meet our brides</a></div></div></div></section>
+</div>
+<script>try{if(/[?&]journal=1/.test(location.search)){var j=document.getElementById('journal-home');if(j)j.hidden=false;}}catch(e){}</script>
 
 <footer class="site-footer">
   <div class="container">
