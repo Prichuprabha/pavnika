@@ -7011,9 +7011,15 @@ function initJewelPromoSection() {
         idx++;
         setTimeout(function () {
           paint(front, at(idx + 2));
+          // Recycle the exited card to the back of the stack, but start it
+          // invisible and fade it in (instead of popping in at once).
           front.classList.add('no-anim');
+          front.style.opacity = '0';
           front.classList.remove('pos-exit'); front.classList.add('pos-back');
-          void front.offsetWidth; front.classList.remove('no-anim');
+          void front.offsetWidth;
+          front.classList.remove('no-anim');
+          void front.offsetWidth;
+          front.style.opacity = '';
           transitioning = false;
         }, TRANSITION_MS);
         order = [mid, back, front];
