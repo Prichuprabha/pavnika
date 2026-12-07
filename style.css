@@ -6564,3 +6564,14 @@ section.trust-strip{background:linear-gradient(180deg,#F6E7D6,#F9EEE2);border-to
   .qa-wish { background: var(--ivory); color: var(--green); border-color: var(--gold-light); }
   .qa-wish:hover { background: #fff; border-color: var(--gold); }
 }
+
+
+/* ---------- Product pages (/p/ID): the popup layout shown as a normal page ---------- */
+.lightbox-overlay.lightbox-page {
+  position: static; top: auto; bottom: auto;
+  opacity: 1; visibility: visible; pointer-events: auto;
+  overflow: visible; transform: none; will-change: auto;
+  padding: 96px 20px 60px; min-height: 100vh; z-index: 1;
+}
+.lightbox-page .lightbox-close-x { display: none; }
+@media (max-width: 880px) { .lightbox-overlay.lightbox-page { padding: 70px 16px 40px; } }

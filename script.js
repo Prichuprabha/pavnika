@@ -128,6 +128,7 @@ document.addEventListener('DOMContentLoaded', function () {
   // Collections is now public — no gating, no deferred rendering, just
   // like Home's curated showcase or any other public page's content.
   initCardQuickActions();
+  initProductPage();
   initCollectionsPage();
   initJewelleryAccessoriesPage();
   if (document.getElementById('checkout-content') && !gateGetCookie('pavnika_verified')) {
@@ -511,6 +512,18 @@ function quickActionsHTML(soldOut) {
     (soldOut ? '' : '<button type="button" class="qa-btn qa-cart" data-qa="cart">' + QA_ICON_CART + '<span class="qa-label">Add to Cart</span></button>') +
     '<button type="button" class="qa-btn qa-wish" data-qa="wish">' + QA_ICON_HEART + '<span class="qa-label">Wishlist</span></button>' +
   '</div>';
+}
+
+// /p/ID product pages: the server delivers the popup layout as plain
+// page content (so Google can read it); this wires it up and fills it
+// from the live catalogue so every popup feature works the same.
+function initProductPage() {
+  var el = document.querySelector('.lightbox-overlay.lightbox-page');
+  if (!el) return;
+  buildLightbox();
+  var id = el.getAttribute('data-product-id');
+  var p = (window.PRODUCTS || []).find(function (x) { return x.id === id; });
+  if (p && window.openLightbox) window.openLightbox(p, true);
 }
 
 function initCardQuickActions() {
@@ -2694,7 +2707,14 @@ document.addEventListener('click', function (e) {
 });
 
 function buildLightbox() {
-  if (document.querySelector('.lightbox-overlay')) return;
+  // Product page (/p/ID): the server already put a ready-made popup
+  // body on the page (.lightbox-page). Adopt it instead of building a
+  // second one, and wire it exactly like the normal popup.
+  var pagePre = document.querySelector('.lightbox-overlay.lightbox-page');
+  var pageMode = !!pagePre;
+  if (pageMode && pagePre.getAttribute('data-wired')) return;
+  if (!pageMode && document.querySelector('.lightbox-overlay')) return;
+  if (pageMode) pagePre.setAttribute('data-wired', '1');
 
   // Tracks whether THIS lightbox session has pushed a history entry.
   // Only true while a lightbox is genuinely open — lets closeLightbox()
@@ -2702,9 +2722,9 @@ function buildLightbox() {
   // guessing at browser history state.
   var lightboxHistoryActive = false;
 
-  var overlay = document.createElement('div');
-  overlay.className = 'lightbox-overlay';
-  overlay.innerHTML =
+  var overlay = pageMode ? pagePre : document.createElement('div');
+  if (!pageMode) overlay.className = 'lightbox-overlay';
+  if (!pageMode) overlay.innerHTML =
     '<div class="lightbox-body">' +
       '<button type="button" class="lightbox-close-x" id="lightbox-close" aria-label="Close">' +
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>' +
@@ -2800,7 +2820,7 @@ function buildLightbox() {
             '</div>' +
             '<div class="trust-delivery-row">' +
               '<svg class="truck-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#B68A69" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="6" width="14" height="11"/><path d="M15 10h4l4 4v3h-8z"/><circle cx="6" cy="19.5" r="1.8"/><circle cx="17.5" cy="19.5" r="1.8"/></svg>' +
-              '<span>Free UAE delivery &middot; Within 3 days</span>' +
+              '<span>Free UAE delivery over AED 150 &middot; Within 3 days</span>' +
             '</div>' +
           '</div>' +
           '<p class="interest-badge" id="lightbox-interest" style="display:none;"></p>' +
@@ -2827,7 +2847,7 @@ function buildLightbox() {
         '</div>' +
       '</div>' +
     '</div>';
-  document.body.appendChild(overlay);
+  if (!pageMode) document.body.appendChild(overlay);
 
   var stage = document.getElementById('lightbox-stage');
   var thumbTrack = document.getElementById('lightbox-thumb-track');
@@ -2939,6 +2959,12 @@ function buildLightbox() {
 }
 
 window.openLightbox = function (product, sizeAlreadyConfirmed) {
+    // On a product page, opening a DIFFERENT product (related items,
+    // size chips, search, wishlist...) goes to that product's own page.
+    if (pageMode && product.id !== overlay.getAttribute('data-product-id')) {
+      window.location.href = '/p/' + encodeURIComponent(product.id);
+      return;
+    }
     state.images = (product.images && product.images.length) ? product.images : [product.image];
     state.index = 0;
     var lightboxSideEl = document.querySelector('.lightbox-side');
@@ -3202,7 +3228,7 @@ window.openLightbox = function (product, sizeAlreadyConfirmed) {
 
       document.getElementById('lightbox-add-cart').addEventListener('click', function () {
         if (inCart) {
-          closeLightbox();
+          if (!pageMode) closeLightbox();
           openCartDrawer();
           return;
         }
@@ -3219,7 +3245,7 @@ window.openLightbox = function (product, sizeAlreadyConfirmed) {
           return;
         }
         cartAddItem(product, selectedQty);
-        closeLightbox();
+        if (!pageMode) closeLightbox();
         openCartDrawer();
       });
     }
@@ -3272,9 +3298,9 @@ window.openLightbox = function (product, sizeAlreadyConfirmed) {
     zoomEnabled = false;
     stage.classList.remove('is-zoomed', 'show-zoom-hint');
     renderStage();
-    overlay.classList.add('is-visible');
-    updateBodyScrollLock();
-    if (!lightboxHistoryActive) {
+    if (!pageMode) overlay.classList.add('is-visible');
+    if (!pageMode) updateBodyScrollLock();
+    if (!lightboxHistoryActive && !pageMode) {
       // Doesn't navigate anywhere or change the visible URL — just adds
       // an invisible checkpoint the phone's back gesture can land on,
       // so it closes the lightbox instead of leaving the page.
@@ -3284,6 +3310,7 @@ window.openLightbox = function (product, sizeAlreadyConfirmed) {
   };
 
   function closeLightbox() {
+    if (pageMode) { window.location.href = overlay.getAttribute('data-back') || '/collections'; return; }
     overlay.classList.remove('is-visible');
     updateBodyScrollLock();
     if (lightboxHistoryActive) {
@@ -3320,7 +3347,7 @@ window.openLightbox = function (product, sizeAlreadyConfirmed) {
     var btn = e.target.closest('.thumb-item');
     if (btn) goToIndex(Number(btn.getAttribute('data-index')));
   });
-  overlay.addEventListener('click', function (e) { if (e.target === overlay) closeLightbox(); });
+  overlay.addEventListener('click', function (e) { if (!pageMode && e.target === overlay) closeLightbox(); });
 
   // Hover-zoom: the first time the mouse hovers the image for this
   // saree, nothing zooms yet — a small "Click to zoom" label follows
