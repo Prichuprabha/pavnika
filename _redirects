@@ -1,5 +1,5 @@
 https://pavnika.com/*      https://pavnika.ae/:splat  301!
 https://www.pavnika.com/*  https://pavnika.ae/:splat  301!
 
-/p/:id                       /.netlify/functions/product-page?id=:id  200
+/p/:id                       /.netlify/functions/product-page  200
 /feeds/google-products.xml   /.netlify/functions/google-feed         200

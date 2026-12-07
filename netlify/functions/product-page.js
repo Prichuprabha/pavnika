@@ -89,7 +89,15 @@ function notFound() {
 }
 
 exports.handler = async function (event) {
-  const raw = ((event.queryStringParameters || {}).id || '').trim();
+  // The ID normally arrives from the _redirects rule (?id=...), but also
+  // read it from the address that was actually requested (/p/ID), so the
+  // page still works if the redirect doesn't pass the parameter along.
+  let raw = ((event.queryStringParameters || {}).id || '').trim();
+  if (!raw || raw === ':id') {
+    const src = String(event.rawUrl || event.path || '');
+    const m = src.match(/\/p\/([^/?#]+)/);
+    raw = m ? decodeURIComponent(m[1]).trim() : '';
+  }
   if (!raw || raw.length > 40 || !/^[A-Za-z0-9_-]+$/.test(raw)) return notFound();
 
   let all;
