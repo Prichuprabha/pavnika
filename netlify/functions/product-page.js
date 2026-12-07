@@ -150,6 +150,7 @@ exports.handler = async function (event) {
     ? '<button type="button" disabled>Sold Out</button>'
     : '<button type="button" class="btn-add-cart" id="lightbox-add-cart">Add to Cart</button><button type="button" class="btn-buy-now" id="lightbox-buy-now">Buy Now</button>';
 
+  const backUrl = saree ? '/collections' : '/jewellery-accessories';
   const popup = fill(T.POPUP, {
     TITLE: P.esc(title), CODE: 'Code: ' + P.esc(P.codeOf(p)), META: P.esc(meta),
     TAGS: P.buildTags(p).map(function (t) { return '<span>' + P.esc(t) + '</span>'; }).join(''),
@@ -158,8 +159,9 @@ exports.handler = async function (event) {
     THUMBS: thumbs, STAGE: stage, ACTIONS: actions, RELATED: relHtml, CARE: careHtml
   });
 
+  const popupWithLink = popup.replace('&larr; Back</button>', '&larr; Back</button><a class="page-collection-link" href="' + backUrl + '">' + (saree ? 'Go to Collection' : 'Go to Jewellery') + ' &rarr;</a>');
   const wrapper = '<div class="lightbox-overlay lightbox-page lightbox-theme-light' + (saree ? ' lightbox-saree-colors' : '') +
-    '" data-product-id="' + P.esc(p.id) + '" data-back="' + (saree ? '/collections' : '/jewellery-accessories') + '">' + popup + '</div>';
+    '" data-product-id="' + P.esc(p.id) + '" data-back="' + backUrl + '">' + popupWithLink + '</div>';
 
   const ld = {
     '@context': 'https://schema.org',

@@ -6575,3 +6575,20 @@ section.trust-strip{background:linear-gradient(180deg,#F6E7D6,#F9EEE2);border-to
 }
 .lightbox-page .lightbox-close-x { display: none; }
 @media (max-width: 880px) { .lightbox-overlay.lightbox-page { padding: 70px 16px 40px; } }
+/* Product page on PC: "Go to Collection" button at the top right of the card
+   (mobile keeps its own "<- Back" button on the left) */
+.page-collection-link { display: none; }
+@media (min-width: 881px) {
+  .lightbox-page .page-collection-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    position: absolute; top: 18px; right: 22px; z-index: 10;
+    background: transparent; color: var(--gold); border: 1px solid var(--gold);
+    font-family: var(--body); font-size: 0.7rem; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.06em; text-decoration: none;
+    padding: 8px 18px; border-radius: 999px;
+    transition: background .25s ease, color .25s ease;
+  }
+  .lightbox-page .page-collection-link:hover { background: var(--gold); color: var(--green-deep); }
+  .lightbox-page.lightbox-theme-light:not(.lightbox-saree-colors) .page-collection-link { color: #2b0d1a; border-color: #2b0d1a; }
+  .lightbox-page.lightbox-theme-light:not(.lightbox-saree-colors) .page-collection-link:hover { background: #2b0d1a; color: #fff; }
+}
