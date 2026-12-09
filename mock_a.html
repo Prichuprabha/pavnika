@@ -1,0 +1,1223 @@
+<!doctype html><html><head><meta charset=utf-8><link rel="stylesheet" href="style.css?v=253"><style>
+  body.admin-body { background: var(--ivory-deep); min-height: 100vh; }
+  .admin-shell { display: flex; min-height: 100vh; }
+  .admin-sidebar {
+    width: 210px;
+    background: var(--green-deep);
+    padding: 22px 16px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .admin-shell .btn {
+    padding: 10px 22px;
+    font-size: 0.72rem;
+    letter-spacing: 0.05em;
+    border-radius: 999px;
+  }
+  /* Pill inputs: a tinted fill (one notch deeper than whatever card/
+     page background they sit on) is what reads as "a field" once the
+     border-radius goes full pill -- a plain white/ivory pill on an
+     ivory card nearly disappears. */
+  .admin-field input, .admin-field select, .admin-field textarea,
+  #admin-orders-status-filter, #admin-shop-status-filter, #admin-orders-search,
+  #admin-customers-search, #admin-customers-sort,
+  #admin-review-search, #admin-review-rating-filter,
+  #admin-clear-days, .admin-order-payment-select,
+  .admin-pill-input {
+    border-radius: 999px !important;
+    background: var(--ivory-deep) !important;
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+  .admin-field textarea { border-radius: 18px !important; }
+  /* The generic pill-input rule above also catches the two <input type="range">
+     elements of the Price Range slider (they live inside .admin-field too),
+     giving each one an opaque ivory-deep fill. The later element in the DOM
+     (the max handle) then paints that solid pill over the full slider width,
+     visually burying the min handle underneath it -- only the max handle's
+     own thumb showed through. Range inputs don't need a pill background or
+     text padding at all, so this undoes it for just this control. */
+  .admin-field input.price-range-input {
+    border-radius: 0 !important;
+    background: none !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+  /* A plain <select> keeps its native OS widget chrome (which ignores
+     border-radius) unless appearance is turned off -- that's why,
+     without this, every dropdown on the page looked like the one
+     un-pilled control left on an otherwise all-pill page. Turning
+     appearance off also drops the native arrow, so it's redrawn here
+     as a background image instead. */
+  .admin-field select, #admin-orders-status-filter, #admin-shop-status-filter, select.admin-pill-input, .admin-order-payment-select, .admin-order-delivery-select {
+    appearance: none !important; -webkit-appearance: none !important; -moz-appearance: none !important;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233B2528' stroke-width='2'><polyline points='6 9 12 15 18 9'/></svg>") !important;
+    background-repeat: no-repeat !important; background-position: right 14px center !important; background-size: 11px !important;
+    padding-right: 36px !important;
+  }
+  /* A handful of fields are genuinely better as a soft rounded-rect
+     than a true pill -- multi-line textareas (above) and anything
+     wrapping a prefixed icon/affix where a full pill would clip the
+     icon circle. */
+  .admin-date-range-btn, .admin-date-preset-btn { border-radius: 999px; }
+  .admin-brand-row { display: flex; align-items: center; gap: 10px; margin-bottom: 22px; }
+  .admin-brand-mark {
+    width: 32px; height: 32px; border-radius: 50%; object-fit: cover; flex-shrink: 0;
+    background: var(--gold-light);
+  }
+  .admin-sidebar .brand-text {
+    font-family: var(--display);
+    color: var(--ivory);
+    font-size: 14px;
+    display: block;
+    line-height: 1.2;
+    letter-spacing: 0.03em;
+  }
+  .admin-sidebar .brand-sub { color: var(--gold-light); font-size: 12px; font-style: italic; }
+  .admin-nav-section-label {
+    color: var(--gold); font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em;
+    margin: 16px 4px 6px; opacity: 0.85; font-weight: 600;
+  }
+  .admin-nav-section-label:first-of-type { margin-top: 4px; }
+  .admin-nav-item {
+    padding: 9px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    color: var(--ivory);
+    opacity: 0.75;
+    margin-bottom: 3px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .admin-nav-icon { width: 16px; height: 16px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; opacity: 0.9; }
+  .admin-nav-icon svg { width: 15px; height: 15px; }
+  .admin-nav-item.active { background: var(--gold-light); color: var(--green-deep); opacity: 1; font-weight: 600; }
+  .admin-nav-item { cursor: pointer; }
+  .admin-nav-item:hover:not(.active) { background: rgba(250,247,239,0.08); opacity: 0.95; }
+
+  .admin-topbar { display: flex; justify-content: flex-end; margin-bottom: 18px; }
+  .admin-topbar-avatar { display: flex; align-items: center; gap: 8px; font-size: 0.82rem; color: var(--ink); font-weight: 600; }
+  .admin-avatar-circle {
+    width: 30px; height: 30px; border-radius: 50%; background: var(--green); color: var(--ivory);
+    display: flex; align-items: center; justify-content: center; font-size: 0.68rem; font-weight: 700; flex-shrink: 0;
+  }
+  .admin-mobile-page-title { display: none; }
+
+  .admin-mobile-toggle { display: none; }
+  .admin-mobile-overlay { display: none; }
+
+  .admin-promo-item {
+    display: flex; justify-content: space-between; align-items: center;
+    background: #FFFFFF; border: 1px solid var(--stone); border-radius: 6px;
+    padding: 14px 16px; margin-bottom: 10px;
+  }
+  .admin-promo-item .code { font-family: monospace; font-size: 0.9rem; font-weight: 700; color: var(--green-deep); margin: 0; }
+  .admin-promo-item .meta { font-size: 0.72rem; color: var(--ink); opacity: 0.65; margin: 3px 0 0; }
+  .admin-promo-item .deactivate-link { font-size: 0.72rem; color: #B8142A; cursor: pointer; text-decoration: underline; }
+  .admin-promo-item .copy-link { font-size: 0.72rem; color: var(--green); cursor: pointer; text-decoration: underline; }
+
+  .admin-sortable { cursor: pointer; user-select: none; }
+  .admin-sortable:hover { color: var(--green); }
+  .admin-sortable::after { content: ' \2195'; opacity: 0.4; font-size: 0.65rem; }
+
+  #admin-orders-status-filter, #admin-shop-status-filter, #admin-orders-search {
+    padding: 8px 12px; border: 1px solid var(--stone); border-radius: 3px;
+    font-family: var(--body); font-size: 0.82rem; background: var(--ivory);
+  }
+  #admin-orders-status-filter, #admin-shop-status-filter { width: 190px; }
+  #admin-customers-search, #admin-customers-sort, #ac-idle, #ac-sort {
+    padding: 8px 10px; border: 1px solid var(--stone); border-radius: 3px;
+    font-family: var(--body); font-size: 0.8rem; background: var(--ivory);
+  }
+  #ac-idle { width: 215px; flex-shrink: 0; }
+  #ac-sort { width: 300px; max-width: 100%; flex-shrink: 0; }
+  #admin-customers-sort { width: 185px; flex-shrink: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #admin-review-search, #admin-review-rating-filter {
+    padding: 8px 10px; border: 1px solid var(--stone); border-radius: 3px;
+    font-family: var(--body); font-size: 0.8rem; background: var(--ivory);
+  }
+  #admin-review-search { flex: 1; min-width: 160px; }
+  #admin-review-rating-filter { width: 140px; flex-shrink: 0; }
+  @media (max-width: 480px) {
+    #admin-customers-sort { width: 130px; font-size: 0.72rem; }
+  }
+
+  .admin-search-row-with-scan { display: flex; gap: 8px; align-items: stretch; }
+  .admin-search-row-with-scan #admin-orders-search { flex: 1; min-width: 180px; }
+  #admin-orders-scan-btn {
+    flex-shrink: 0; width: 38px; border-radius: 3px; border: 1px solid var(--gold);
+    background: var(--gold-light); color: var(--green-deep); cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+  #admin-orders-scan-btn:hover { background: var(--gold); color: var(--ivory); }
+
+  .admin-scan-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.82); z-index: 500;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+  }
+  .admin-scan-frame {
+    width: min(320px, 80vw); height: 200px; border: 2px solid var(--gold); border-radius: 8px;
+    position: relative; overflow: hidden; background: #111;
+  }
+  .admin-scan-frame video { width: 100%; height: 100%; object-fit: cover; }
+  .admin-scan-line {
+    position: absolute; left: 8%; right: 8%; height: 2px; background: #B8142A; top: 50%;
+    box-shadow: 0 0 8px rgba(184,20,42,0.7);
+  }
+  .admin-scan-caption { color: #fff; font-size: 0.86rem; font-family: var(--body); }
+  .admin-scan-error { color: #ff9b9b; font-size: 0.8rem; font-family: var(--body); max-width: 320px; text-align: center; }
+  .admin-scan-close {
+    background: none; border: 1px solid #fff; color: #fff; padding: 8px 20px;
+    border-radius: 999px; font-size: 0.82rem; cursor: pointer; font-family: var(--body);
+  }
+
+  .admin-tag-row {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 14px; border-bottom: 1px solid var(--stone);
+    cursor: pointer; font-size: 0.82rem;
+  }
+  .admin-tag-row:last-child { border-bottom: none; }
+  .admin-tag-row:hover { background: var(--ivory); }
+  .admin-tag-row.selected { background: #F8ECE2; }
+  .admin-tag-row input[type="checkbox"] { flex-shrink: 0; cursor: pointer; }
+  .admin-tag-row img { width: 34px; height: 44px; object-fit: cover; border-radius: 3px; flex-shrink: 0; }
+  .admin-tag-row .tag-code { font-weight: 700; color: var(--ink); }
+  .admin-tag-row .tag-meta { opacity: 0.65; font-size: 0.76rem; }
+  .admin-tag-row .tag-sold { font-size: 0.68rem; font-weight: 700; color: #B8142A; background: #FBEAEA; padding: 2px 7px; border-radius: 4px; margin-left: auto; flex-shrink: 0; }
+  #admin-orders-search { flex: 1; min-width: 180px; }
+
+  .admin-order-status-select {
+    padding: 5px 8px; border: 1px solid var(--stone); border-radius: 3px;
+    font-family: var(--body); font-size: 0.76rem; background: var(--ivory);
+  }
+  .admin-order-payment-select { font-size: 0.76rem; padding-top: 5px; padding-bottom: 5px; }
+  .admin-order-delivery-select { font-size: 0.76rem; padding-top: 5px; padding-bottom: 5px; }
+  /* Delivery Method is a button, not a <select> -- it opens a popup
+     rather than offering an inline dropdown, so it can't use the
+     select-specific appearance/arrow-icon rules above. It's styled to
+     match the Payment Method pill as closely as a <button> can. */
+  .admin-order-delivery-btn {
+    font-family: inherit; font-size: 0.76rem; font-weight: 500; text-align: left;
+    border: none; cursor: pointer; width: 100%;
+    border-radius: 999px; background: var(--ivory-deep); color: var(--ink);
+    padding: 5px 16px;
+  }
+  .admin-order-delivery-btn:hover { background: var(--gold-light); }
+
+  .admin-pending-card {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    background: #F8ECE2; border: 1px solid #B68A69; border-radius: 6px;
+    padding: 10px 14px; margin-bottom: 8px; font-size: 0.82rem;
+  }
+  /* The label (order # + customer name) is the one that should wrap/
+     shrink when it runs long — the elapsed time next to it must never
+     be squeezed into wrapping too. */
+  .admin-pending-card > span:first-child { flex: 1; min-width: 0; }
+  .admin-pending-card .elapsed { font-weight: 600; color: var(--gold); white-space: nowrap; flex-shrink: 0; }
+
+  .admin-toggle-label { display: flex; align-items: center; gap: 8px; font-size: 0.82rem; cursor: pointer; }
+  .admin-toggle-switch { position: relative; display: inline-block; width: 36px; height: 20px; flex-shrink: 0; }
+  .admin-toggle-switch input { opacity: 0; width: 0; height: 0; }
+  .admin-toggle-slider { position: absolute; inset: 0; background: var(--stone); border-radius: 999px; transition: background 0.2s ease; }
+  .admin-toggle-slider::before { content: ''; position: absolute; width: 16px; height: 16px; left: 2px; top: 2px; background: #fff; border-radius: 50%; transition: transform 0.2s ease; }
+  .admin-toggle-switch input:checked + .admin-toggle-slider { background: var(--green); }
+  .admin-toggle-switch input:checked + .admin-toggle-slider::before { transform: translateX(16px); }
+
+  .admin-banner-item {
+    display: flex; align-items: flex-start; gap: 16px; padding: 16px; border: 1px solid var(--stone);
+    border-radius: 8px; background: #fff; margin-bottom: 12px;
+  }
+  .admin-banner-item .admin-field { flex: 1; margin-bottom: 0; }
+  .admin-banner-item .admin-banner-controls { display: flex; gap: 6px; flex-shrink: 0; align-items: flex-start; }
+  .admin-banner-item .admin-banner-controls button {
+    background: var(--ivory-deep); border: 1px solid var(--stone); border-radius: 5px;
+    width: 28px; height: 28px; cursor: pointer; font-size: 0.8rem;
+  }
+  .admin-banner-item .admin-banner-remove { color: #B8142A; }
+  .admin-banner-slot-badge {
+    display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 0.64rem; font-weight: 700;
+    background: #eaf3de; color: #3B6D11; margin-left: 8px;
+  }
+  .admin-banner-slot-badge.is-empty { background: var(--ivory-deep); color: var(--ink); opacity: 0.65; }
+
+  .admin-video-item {
+    display: flex; align-items: center; gap: 14px; padding: 12px; border: 1px solid var(--stone);
+    border-radius: 6px; background: var(--ivory); margin-bottom: 10px;
+  }
+  .admin-video-item .video-thumb {
+    width: 34px; height: 46px; border-radius: 3px; flex-shrink: 0;
+    background: linear-gradient(160deg, var(--green), var(--green-deep));
+    display: flex; align-items: center; justify-content: center; color: var(--gold-light); font-size: 0.8rem;
+  }
+  .admin-video-item .video-info { flex: 1; font-size: 0.82rem; }
+  .admin-video-item .video-order { color: var(--ink); opacity: 0.55; font-size: 0.76rem; }
+  .admin-video-slot-input {
+    width: 100%; box-sizing: border-box; margin-top: 6px; padding: 7px 10px;
+    border: 1px solid var(--stone); border-radius: 3px; font-family: var(--body); font-size: 0.82rem;
+  }
+
+  .admin-rank-thumb { width: 26px; height: 34px; object-fit: cover; border-radius: 3px; flex-shrink: 0; }
+
+  .admin-recent-order-row { cursor: default; }
+
+  .admin-order-drawer-overlay {
+    position: fixed; inset: 0; z-index: 250; background: rgba(43,13,26,0.4);
+    opacity: 0; visibility: hidden; pointer-events: none;
+    transition: opacity 0.25s ease, visibility 0s linear 0.25s;
+  }
+  .admin-order-drawer-overlay.is-open {
+    opacity: 1; visibility: visible; pointer-events: auto;
+    transition: opacity 0.25s ease, visibility 0s linear 0s;
+  }
+  .admin-order-drawer {
+    position: fixed; top: 0; right: 0; bottom: 0; width: 100%; max-width: 380px;
+    background: #fff; box-shadow: -10px 0 30px rgba(0,0,0,0.15); z-index: 251;
+    transform: translateX(100%); transition: transform 0.3s ease;
+    display: flex; flex-direction: column;
+  }
+  .admin-order-drawer-overlay.is-open .admin-order-drawer { transform: translateX(0); }
+  .admin-order-drawer-header { display: flex; justify-content: space-between; align-items: flex-start; padding: 18px 20px 14px; border-bottom: 1px solid var(--stone); }
+  .admin-order-drawer-number { font-family: var(--display); color: var(--green); font-size: 1.15rem; margin: 0 0 6px; }
+  .admin-order-drawer-status { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.68rem; font-weight: 700; background: var(--ivory-deep); color: var(--green-deep); }
+  .admin-order-drawer-close { background: none; border: none; font-size: 1rem; cursor: pointer; color: var(--ink); opacity: 0.6; }
+  .admin-order-drawer-body { padding: 16px 20px; overflow-y: auto; flex: 1; font-size: 0.82rem; }
+  .admin-order-drawer-body h4 { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gold); margin: 16px 0 6px; }
+  .admin-order-drawer-body h4:first-child { margin-top: 0; }
+  .admin-order-drawer-item { display: flex; align-items: center; gap: 10px; padding: 6px 0; }
+  .admin-order-drawer-item img { width: 34px; height: 44px; object-fit: cover; border-radius: 3px; flex-shrink: 0; }
+  .admin-order-drawer-totals-row { display: flex; justify-content: space-between; padding: 3px 0; }
+  .admin-order-drawer-totals-row.total { font-weight: 700; color: var(--green-deep); border-top: 1px solid var(--stone); margin-top: 6px; padding-top: 8px; }
+  .admin-orders-clickable-row { cursor: pointer; }
+  .admin-orders-clickable-row:hover { background: var(--ivory-deep); }
+
+  .admin-saree-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 14px; margin-bottom: 20px; }
+  .admin-saree-drawer {
+    position: fixed; top: 0; right: 0; bottom: 0; width: 100%; max-width: 420px;
+    border-radius: 0; margin: 0; overflow-y: auto;
+    transform: translateX(100%); transition: transform 0.3s ease;
+  }
+  .admin-order-drawer-overlay.is-open .admin-saree-drawer { transform: translateX(0); }
+  .admin-saree-drawer .admin-order-drawer-close { position: absolute; top: 16px; right: 16px; }
+
+  /* Desktop: the Add/Edit item form opens as a centered popup instead
+     of a slide-in side drawer, and (per admin.js) can only be
+     dismissed via its own Close/Cancel button, not by an accidental
+     click outside it — losing a half-filled form that way was the
+     complaint this was built to fix. Mobile keeps the original
+     slide-in-from-the-right behavior, outside-click-to-close included,
+     since there's no room for a centered popup on a small screen. */
+  @media (min-width: 900px) {
+    .admin-saree-drawer {
+      top: 50%; left: 50%; right: auto; bottom: auto;
+      width: 640px; max-width: 92vw; max-height: 85vh;
+      border-radius: 12px; box-shadow: 0 20px 60px rgba(43,13,26,0.25);
+      transform: translate(-50%, -48%) scale(0.97); opacity: 0;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+      pointer-events: none;
+    }
+    .admin-order-drawer-overlay.is-open .admin-saree-drawer {
+      transform: translate(-50%, -50%) scale(1); opacity: 1;
+      pointer-events: auto;
+    }
+  }
+  .admin-saree-card { background: #fff; border: 1px solid var(--stone); border-radius: 8px; overflow: hidden; font-size: 0.74rem; display: flex; flex-direction: column; }
+  .admin-saree-card img { width: 100%; aspect-ratio: 3/4; object-fit: cover; display: block; }
+  .admin-saree-card-info { padding: 8px 10px; display: flex; flex-direction: column; flex: 1; }
+  .admin-saree-card-id { font-weight: 700; color: var(--green-deep); }
+  .admin-saree-card-series { color: #8a7266; font-size: 0.68rem; margin: 2px 0 4px; }
+  .admin-saree-card-bottom { margin-top: auto; padding-top: 4px; }
+  .admin-saree-card-actions { display: flex; justify-content: space-between; align-items: center; font-size: 0.68rem; }
+
+  .admin-review-card { background: #fff; border: 1px solid var(--stone); border-radius: 8px; padding: 14px 16px; margin-bottom: 10px; }
+  .admin-review-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .admin-review-card-stars { color: var(--gold); font-size: 0.85rem; letter-spacing: 1px; }
+  .admin-review-card-name { font-weight: 600; color: var(--green-deep); font-size: 0.86rem; margin: 3px 0; }
+  .admin-review-card-quote { font-size: 0.82rem; color: var(--ink); opacity: 0.85; margin: 4px 0 0; }
+  .admin-review-card-actions { font-size: 0.72rem; white-space: nowrap; }
+
+  .admin-mo-cols { display: grid; grid-template-columns: 1.5fr 1fr; gap: 20px; align-items: start; }
+  .admin-mo-col-side { position: sticky; top: 20px; }
+  @media (max-width: 1000px) {
+    .admin-mo-cols { grid-template-columns: 1fr; }
+    .admin-mo-col-side { position: static; }
+  }
+  .admin-mo-customer-results {
+    display: none; position: absolute; top: 100%; left: 0; right: 0; z-index: 15;
+    background: #fff; border: 1px solid var(--stone); border-radius: 6px; margin-top: 4px;
+    box-shadow: 0 10px 24px -12px rgba(43,13,26,0.3); max-height: 240px; overflow-y: auto;
+  }
+  .admin-mo-customer-results.is-open { display: block; }
+  .admin-mo-customer-result-item { padding: 9px 12px; font-size: 0.8rem; cursor: pointer; border-bottom: 1px solid var(--ivory-deep); }
+  .admin-mo-customer-result-item:last-child { border-bottom: none; }
+  .admin-mo-customer-result-item:hover { background: var(--ivory-deep); }
+  .admin-mo-customer-result-item .cname { font-weight: 600; color: var(--green-deep); }
+  .admin-mo-customer-result-item .cmeta { font-size: 0.7rem; opacity: 0.65; }
+  .admin-mo-saree-results {
+    display: none; position: absolute; top: 100%; left: 0; right: 0; z-index: 15;
+    background: #fff; border: 1px solid var(--stone); border-radius: 6px; margin-top: 4px;
+    box-shadow: 0 10px 24px -12px rgba(43,13,26,0.3); max-height: 320px; overflow-y: auto;
+  }
+  .admin-mo-saree-results.is-open { display: block; }
+  .admin-mo-saree-result-item {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 8px 12px; cursor: pointer;
+    border-bottom: 1px solid var(--ivory-deep);
+  }
+  .admin-mo-saree-result-item:last-child { border-bottom: none; }
+  .admin-mo-saree-result-item:hover { background: var(--ivory-deep); }
+  .admin-mo-saree-result-item img {
+    width: 38px; height: 50px; object-fit: cover; border-radius: 3px; flex-shrink: 0; background: var(--ivory-deep);
+  }
+  .admin-mo-saree-result-item .sinfo { flex: 1 1 140px; min-width: 0; }
+  .admin-mo-saree-result-item .sname { font-weight: 600; color: var(--green-deep); font-size: 0.8rem; }
+  .admin-mo-saree-result-item .smeta { font-size: 0.7rem; opacity: 0.65; }
+  .admin-mo-saree-result-item .sprice { font-size: 0.78rem; font-weight: 700; color: var(--gold); white-space: nowrap; margin-left: auto; padding-left: 8px; }
+  .admin-mo-item-row { display: flex; gap: 10px; align-items: flex-end; margin-bottom: 10px; }
+  @media (max-width: 640px) {
+    .admin-mo-item-row { flex-direction: column; align-items: stretch; }
+    .admin-mo-item-row .admin-field { max-width: none !important; }
+  }
+  .admin-mo-qty-stepper { display: flex; align-items: center; gap: 8px; }
+  .admin-mo-qty-stepper button {
+    width: 22px; height: 22px; border-radius: 4px; border: 1px solid var(--stone); background: #fff;
+    cursor: pointer; font-size: 0.78rem; line-height: 1; display: flex; align-items: center; justify-content: center;
+  }
+
+  .admin-dash-header-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 20px; flex-wrap: wrap; }
+  .admin-date-range-popover-right { left: auto; right: 0; }
+
+  .admin-date-range-wrap { position: relative; display: inline-block; }
+  .admin-date-range-btn {
+    display: flex; align-items: center; gap: 8px; background: #fff; border: 1px solid var(--stone);
+    border-radius: 6px; padding: 8px 14px; font-family: var(--body); font-size: 0.78rem; color: var(--ink);
+    cursor: pointer; min-width: 148px; justify-content: center;
+  }
+  .admin-date-range-popover {
+    position: absolute; top: calc(100% + 6px); left: 0; z-index: 20;
+    background: #fff; border: 1px solid var(--stone); border-radius: 8px; padding: 16px;
+    box-shadow: 0 10px 30px -12px rgba(43,13,26,0.3);
+    display: none; min-width: 320px; max-width: calc(100vw - 32px); box-sizing: border-box;
+  }
+  .admin-date-range-popover.is-open { display: block; }
+
+  .admin-simple-modal-overlay {
+    /* Must outrank every slide-in drawer (.admin-order-drawer-overlay,
+       z-index 251) and the mobile sidebar (z-index 200) -- this class
+       covers the confirm popup, session-expired popup, and a few
+       others that are always meant to sit on top of whatever triggered
+       them, drawer open or not. It was 100 before, which put it BEHIND
+       an open drawer: the popup technically opened but was hidden
+       under the drawer's dark overlay, and tapping outside the drawer
+       panel (which closes the drawer) was the only way to reveal it. */
+    position: fixed; inset: 0; z-index: 600; background: rgba(43,13,26,0.45);
+    display: none; align-items: center; justify-content: center; padding: 20px;
+  }
+  .admin-simple-modal-overlay.is-open { display: flex; }
+  .admin-simple-modal {
+    background: #fff; border-radius: 12px; padding: 24px; max-width: 380px; width: 100%;
+    box-shadow: 0 20px 50px -12px rgba(43,13,26,0.4);
+  }
+  .admin-date-preset-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .admin-date-preset-btn {
+    display: flex; align-items: center; gap: 8px; background: #fff; border: 1px solid var(--stone);
+    border-radius: 6px; padding: 8px 14px; font-family: var(--body); font-size: 0.78rem; color: var(--ink);
+    cursor: pointer; font-weight: 400; white-space: nowrap;
+  }
+  .admin-date-preset-btn.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+  .admin-metric-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin-bottom: 28px; }
+  .admin-channel-tabs { display: flex; gap: 8px; margin-bottom: 18px; }
+  .admin-channel-tab { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 12px; border-radius: 10px; border: 1.5px solid var(--stone, #DED0C7); background: #fff; font-weight: 700; font-size: 0.85rem; cursor: pointer; color: #8a7266; }
+  .admin-channel-tab svg { width: 18px; height: 18px; }
+  .admin-channel-tab.active { color: #B8142A; border-color: #F0997B; background: #FAECE7; }
+  .admin-channel-tab[data-channel="shop"].active { color: #B68A69; border-color: #B68A69; background: #F8ECE2; }
+  .admin-channel-hidden { display: none !important; }
+  .admin-orders-section-label { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: #8a7266; margin: 22px 0 10px; }
+  .admin-orders-section-label:first-child { margin-top: 0; }
+  .admin-metric-card {
+    background: var(--ivory); border: 1px solid var(--stone); border-radius: 8px;
+    padding: 16px 18px; border-left: 3px solid var(--green); overflow: hidden;
+  }
+  .admin-metric-card.accent-red { border-left-color: #B8142A; }
+  .admin-metric-card.accent-gold { border-left-color: var(--gold); }
+  .admin-metric-card .label { font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink); opacity: 0.6; margin: 0 0 8px; }
+  .admin-metric-card .value { font-size: 1.5rem; font-weight: 600; color: var(--green-deep); margin: 0; }
+  .admin-metric-card.accent-red .value { color: #B8142A; }
+  .admin-metric-card-icon { display: flex; align-items: center; gap: 12px; border-left: none; }
+  .admin-metric-icon-circle {
+    width: 42px; height: 42px; border-radius: 50%; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .admin-metric-icon-circle svg { width: 19px; height: 19px; }
+  .admin-metric-text { min-width: 0; flex: 1; }
+  .admin-metric-text .label { margin-bottom: 3px; }
+  .admin-metric-text .value { font-family: var(--body); font-weight: 700; font-size: clamp(1.15rem, 2.4vw, 1.55rem); }
+
+  .admin-dash-row { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  .admin-dash-row-2 { grid-template-columns: 1.2fr 1fr; }
+  .admin-metric-card .delta { font-size: 0.66rem; color: #3B6D11; font-weight: 600; margin: 4px 0 0; }
+  .admin-metric-card .admin-dept-breakdown { font-size: 0.66rem; color: var(--ink); opacity: 0.6; font-weight: 400; margin: 4px 0 0; }
+  .admin-metric-card .admin-split-value { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; min-width: 0; }
+  .admin-metric-card .admin-split-sep { color: var(--stone); font-weight: 400; font-size: 1.1rem; }
+  .admin-metric-card .admin-split-sublabels {
+    display: flex; gap: 10px; font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.04em;
+    color: var(--ink); opacity: 0.55; font-weight: 600; margin: 1px 0 0;
+  }
+  .admin-metric-card .admin-split-sublabels span:first-child { flex: 0 0 auto; }
+  .admin-metric-card .delta.negative { color: #B8142A; }
+  .admin-view-all-link { font-size: 0.72rem; color: var(--gold); cursor: pointer; font-weight: 600; }
+  .admin-view-all-link:hover { text-decoration: underline; }
+  @media (max-width: 1100px) {
+    .admin-dash-row { grid-template-columns: 1fr; }
+    .admin-dash-row-2 { grid-template-columns: 1fr; }
+    .admin-sl-row { grid-template-columns: 1fr; }
+  }
+  /* Send Filtered List -- desktop-only 2-column split (the inline
+     equivalent would beat the @media rules above, since an inline style
+     always outranks a class, so it's a real stylesheet class instead). */
+  .admin-sl-row { grid-template-columns: 1.1fr 0.9fr; align-items: start; }
+  /* Department buttons: always side by side, even on a phone -- the
+     label wraps onto a 2nd line inside the button instead of the whole
+     button dropping to its own row. */
+  .admin-sl-dept-row { display: flex; gap: 8px; margin-bottom: 14px; }
+  .admin-sl-dept-row .btn { flex: 1 1 0; white-space: normal; line-height: 1.25; }
+  /* Compact field rhythm scoped to this view only (doesn't touch any
+     other admin page's .admin-field/.admin-form-card sizing), so the
+     Filters card stays short enough that Preview is reachable with
+     little to no scrolling on a phone. */
+  .admin-sl-view .admin-field { margin-bottom: 10px; }
+  .admin-sl-view .admin-field label { font-size: 0.66rem; margin-bottom: 2px; }
+  .admin-sl-view .admin-field input, .admin-sl-view .admin-field select { padding-top: 6px; padding-bottom: 6px; font-size: 0.8rem; }
+  .admin-sl-view .admin-form-card { padding: 14px 16px; }
+  .admin-sl-view .admin-form-grid { margin-bottom: 0; }
+  .admin-sl-view #admin-sl-reset-btn { margin-top: 10px; }
+  .admin-sl-view .price-range-slider { padding-top: 4px; }
+  .admin-sl-view .price-range-display { margin-top: 6px; font-size: 0.74rem; }
+  /* Shade swatches, scaled down from the live site's sidebar size so a
+     full row of 11 colors + All fits compactly here. */
+  .admin-sl-swatches { display: flex; flex-wrap: wrap; gap: 6px 8px; }
+  .admin-sl-swatches .swatch-circle { width: 20px; height: 20px; }
+  .admin-sl-swatches .swatch-label { font-size: 0.56rem; max-width: 52px; }
+  .admin-sl-swatches .swatch-count { display: block; font-size: 0.56rem; opacity: 0.6; }
+  /* Tighter still on a phone -- every bit of vertical space here
+     brings the Preview card closer to being visible without having to
+     scroll through the whole Filters card first. */
+  @media (max-width: 480px) {
+    .admin-sl-view .admin-heading { margin-bottom: 4px; }
+    .admin-sl-view .admin-heading h1 { font-size: 1.2rem; }
+    .admin-sl-intro { display: none; }
+    .admin-sl-view .admin-form-card { padding: 12px 14px; margin-bottom: 12px; }
+    .admin-sl-view .admin-field { margin-bottom: 8px; }
+    .admin-sl-dept-row { margin-bottom: 10px; }
+    .admin-sl-swatches .swatch-label { max-width: 46px; }
+  }
+  .admin-stats-card {
+    background: var(--ivory); border: 1px solid var(--stone); border-radius: 8px; padding: 18px 20px;
+  }
+  .admin-stats-subheading { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gold); margin: 0 0 14px; font-weight: 600; }
+
+  /* ---- Sparklines inside stat cards ---- */
+  .admin-metric-card-icon { align-items: flex-start; }
+  .admin-stat-sparkline { width: 100%; height: 26px; margin-top: 6px; display: block; }
+
+  /* ---- Sales Overview chart tabs (Revenue / Orders / Visitors) ---- */
+  .admin-chart-tabs { display: inline-flex; background: var(--ivory-deep); border-radius: 999px; padding: 3px; gap: 2px; }
+  .admin-chart-tab {
+    border: none; background: none; padding: 6px 16px; border-radius: 999px; font-size: 0.72rem;
+    font-weight: 600; color: var(--ink); opacity: 0.6; cursor: pointer; font-family: var(--body);
+  }
+  .admin-chart-tab.active { background: var(--green-deep); color: var(--ivory); opacity: 1; }
+  .admin-stats-card-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+  .admin-stats-card-header .admin-stats-subheading { margin: 0; }
+
+  /* ---- Sales Overview bar/line chart (same mechanism as the offline
+     finance tool's Revenue & Profit Trend chart: axis/tick labels as
+     HTML divs rather than SVG <text> -- SVG text wasn't rendering
+     reliably -- a measured-width SVG so it fills the card exactly on
+     any screen size, and a hover/tap tooltip per bar or point). ---- */
+  .admin-dash-row > .admin-stats-card { min-width: 0; }
+  .admin-chart-type-toggle { display: inline-flex; gap: 4px; }
+  .admin-chart-axis-tick { position: absolute; font-size: 10px; color: #8a7266; line-height: 1; white-space: nowrap; }
+  .admin-chart-month-label { position: absolute; font-size: 10px; color: #8a7266; line-height: 1; white-space: nowrap; text-align: center; }
+  .admin-chart-mark { cursor: pointer; }
+  .admin-chart-mark:hover { opacity: 1 !important; }
+  .admin-chart-tooltip {
+    display: none; position: absolute; transform: translate(-50%, -100%);
+    background: var(--green-deep); color: var(--ivory); padding: 6px 10px; border-radius: 8px;
+    font-size: 11px; white-space: nowrap; pointer-events: none; box-shadow: 0 4px 12px rgba(43,13,26,0.2); z-index: 5;
+  }
+  @media (max-width: 560px) {
+    .admin-chart-axis-tick, .admin-chart-month-label { font-size: 9px; }
+    .admin-chart-tooltip { font-size: 10px; padding: 5px 8px; }
+  }
+
+  /* ---- Scrollable list panels (Most Viewed / Recent Logins / Recent
+     Orders) -- replaces the old "Show N more" that kept expanding the
+     page's height. Capped height + scroll keeps the dashboard a fixed,
+     predictable size no matter how many rows there are; "View All"
+     opens the full list in a modal instead. ---- */
+  .admin-scroll-list {
+    max-height: 258px; overflow-y: auto; padding-right: 4px;
+    -webkit-mask-image: linear-gradient(to bottom, black calc(100% - 22px), transparent);
+    mask-image: linear-gradient(to bottom, black calc(100% - 22px), transparent);
+    /* The browser's scroll-anchoring was nudging this list's scroll
+       position down on its own whenever the data above it re-rendered
+       (e.g. the stats finishing their async load right after the
+       placeholder paint) -- it looked like the panel opened already
+       scrolled partway down, hiding its first rows. This list is
+       small and always reset to the top in JS anyway, so anchoring
+       has nothing useful to do here. */
+    overflow-anchor: none;
+  }
+  /* Once scrolled to the very bottom there's nothing left to fade out
+     -- the last row would otherwise look like it's permanently fading
+     away even with nothing more below it. */
+  .admin-scroll-list.is-at-bottom { -webkit-mask-image: none; mask-image: none; }
+  .admin-scroll-list::-webkit-scrollbar { width: 6px; }
+  .admin-scroll-list::-webkit-scrollbar-thumb { background: var(--stone); border-radius: 999px; }
+  .admin-scroll-list::-webkit-scrollbar-track { background: transparent; }
+  /* "Show more" control -- only rendered/shown on mobile, see below.
+     On desktop the list is always internally scrollable so this stays
+     hidden. */
+  .admin-scroll-more-link {
+    display: none; justify-content: flex-end; align-items: center; gap: 4px;
+    margin-top: 6px; font-size: 0.76rem; font-weight: 700; color: var(--green-deep);
+    cursor: pointer; user-select: none;
+  }
+  .admin-scroll-more-arrow { display: inline-block; transition: transform 0.15s ease; }
+  @media (max-width: 880px) {
+    /* On mobile a touch-scroll that starts over this list used to get
+       grabbed by the list itself instead of continuing to scroll the
+       page. Default to a fixed, non-scrolling height (~10 rows) so the
+       page scrolls past it normally; "Show more" switches it into a
+       scrollable state in place, and "Show less" (same control)
+       switches it back. */
+    .admin-scroll-list {
+      max-height: 480px; overflow-y: hidden;
+      -webkit-mask-image: none; mask-image: none;
+    }
+    /* The Orders page mobile cards (order list, shop order list) run
+       taller than the dashboard's rank rows, so the same "~10 rows"
+       collapsed height needs a taller cap here specifically. */
+    .admin-orders-mobile-list .admin-scroll-list { max-height: 960px; }
+    /* The Send Filtered List preview has no "Show more" toggle wired --
+       it's filled with a plain innerHTML set, not renderScrollablePanel
+       -- so the rule above (overflow-y: hidden, with no way to expand)
+       would trap its content with no way to reach it. Keep it internally
+       scrollable at every width, same as desktop. */
+    .admin-sl-preview-scroll { overflow-y: auto !important; }
+    .admin-scroll-list.is-expanded {
+      overflow-y: auto;
+      -webkit-mask-image: linear-gradient(to bottom, black calc(100% - 22px), transparent);
+      mask-image: linear-gradient(to bottom, black calc(100% - 22px), transparent);
+    }
+    .admin-scroll-list.is-expanded.is-at-bottom { -webkit-mask-image: none; mask-image: none; }
+    .admin-scroll-more-link { display: flex; }
+  }
+
+  /* ---- Generic "View All" modal ---- */
+  .admin-modal-overlay {
+    display: none; position: fixed; inset: 0; background: rgba(43,13,26,0.45); z-index: 500;
+    align-items: center; justify-content: center; padding: 20px;
+  }
+  .admin-modal-overlay.is-open { display: flex; }
+  .admin-modal {
+    background: var(--ivory); border-radius: 18px; max-width: 480px; width: 100%; max-height: 80vh;
+    display: flex; flex-direction: column; box-shadow: 0 20px 60px rgba(43,13,26,0.25);
+  }
+  .admin-modal-header { display: flex; justify-content: space-between; align-items: center; padding: 18px 22px; border-bottom: 1px solid var(--stone); flex-shrink: 0; }
+  .admin-modal-header h3 { margin: 0; font-size: 1rem; color: var(--green-deep); }
+  .admin-modal-close { background: var(--ivory-deep); border: none; width: 30px; height: 30px; border-radius: 50%; font-size: 1rem; cursor: pointer; color: var(--ink); flex-shrink: 0; }
+  .admin-modal-body { padding: 10px 22px 20px; overflow-y: auto; }
+
+  /* ---- Quick Actions panel (Orders page) ---- */
+  .admin-quickaction-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .admin-quickaction-btn {
+    display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 6px;
+    background: var(--ivory-deep); border: 1px solid var(--stone); border-radius: 18px; cursor: pointer;
+    font-family: var(--body); font-size: 0.68rem; font-weight: 600; color: var(--green-deep); text-align: center;
+  }
+  .admin-quickaction-btn:hover { background: var(--gold-light); border-color: var(--gold); }
+  .admin-quickaction-icon {
+    width: 36px; height: 36px; border-radius: 50%; background: var(--gold-light); color: var(--teal);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .admin-quickaction-icon svg { width: 16px; height: 16px; }
+  @media (max-width: 1280px) { .admin-quickaction-grid { grid-template-columns: repeat(2, 1fr); } }
+
+  /* ---- Donut chart (shared: Visitor Regions + Order Status Overview) ---- */
+  .admin-donut-wrap { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .admin-donut {
+    width: 128px; height: 128px; border-radius: 50%; position: relative; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .admin-donut::before { content: ''; position: absolute; inset: 20px; background: var(--ivory); border-radius: 50%; }
+  .admin-donut-center { position: relative; text-align: center; z-index: 1; }
+  .admin-donut-center .n { font-size: 1.3rem; font-weight: 700; color: var(--green-deep); display: block; line-height: 1.1; }
+  .admin-donut-center .lbl { font-size: 0.58rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink); opacity: 0.6; }
+  .admin-donut-legend { width: 100%; }
+
+  /* ---- Orders page: desktop layout with a right-hand sidebar ---- */
+  .admin-orders-layout { display: grid; grid-template-columns: 1fr 300px; gap: 18px; align-items: start; }
+  .admin-orders-sidebar { display: flex; flex-direction: column; gap: 16px; }
+  @media (max-width: 1150px) { .admin-orders-layout { grid-template-columns: 1fr; } }
+
+  /* ---- Desktop status pills (the desktop orders table previously had
+     no colour-coded status indicator at all -- only the mobile cards
+     did via .admin-order-mobile-badge; reusing the same colour logic
+     here instead of inventing a second palette). ---- */
+  .admin-status-pill {
+    display: inline-block; font-size: 0.66rem; font-weight: 700; padding: 4px 12px; border-radius: 999px;
+    background: #FBE9E9; color: #B8142A; white-space: nowrap;
+  }
+  .admin-status-pill.status-paid, .admin-status-pill.status-shipped { background: #FDF0E0; color: #946B4A; }
+  .admin-status-pill.status-delivered, .admin-status-pill.status-delivered_direct_pay { background: #eaf3de; color: #3B6D11; }
+  .admin-status-pill.status-partially_refunded { background: #FAEEDA; color: #854F0B; }
+  .admin-status-pill.status-refunded, .admin-status-pill.status-refunded_giftcard { background: #eaf3de; color: #3B6D11; }
+
+  /* The desktop orders table's status control is a real <select> (so
+     status can still be changed inline) but styled to read as the same
+     colour-coded pill as everywhere else, instead of a plain dropdown. */
+  .admin-status-pill-select {
+    appearance: none; -webkit-appearance: none; -moz-appearance: none; border: none; border-radius: 999px;
+    font-size: 0.66rem; font-weight: 700; padding: 5px 24px 5px 12px; cursor: pointer;
+    background-color: #FBE9E9; color: #B8142A; outline-offset: 2px;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B8142A' stroke-width='3'><polyline points='6 9 12 15 18 9'/></svg>");
+    background-repeat: no-repeat; background-position: right 7px center; background-size: 9px;
+  }
+  /* Soft border in the pill's own text colour (like the Payment dropdown has one) */
+  .admin-status-pill-select { border: 1px solid; border-color: rgba(184, 20, 42, 0.35); }
+  .admin-status-pill-select.status-paid, .admin-status-pill-select.status-shipped { border-color: rgba(148, 107, 74, 0.45); }
+  .admin-status-pill-select.status-delivered, .admin-status-pill-select.status-delivered_direct_pay, .admin-status-pill-select.status-refunded, .admin-status-pill-select.status-refunded_giftcard { border-color: rgba(59, 109, 17, 0.4); }
+  .admin-status-pill-select.status-partially_refunded { border-color: rgba(133, 79, 11, 0.4); }
+  .admin-status-pill-select.status-paid, .admin-status-pill-select.status-shipped { background-color: #FDF0E0; color: #946B4A; }
+  .admin-status-pill-select.status-delivered, .admin-status-pill-select.status-delivered_direct_pay { background-color: #eaf3de; color: #3B6D11; }
+  .admin-status-pill-select.status-partially_refunded { background-color: #FAEEDA; color: #854F0B; }
+  .admin-status-pill-select.status-refunded, .admin-status-pill-select.status-refunded_giftcard { background-color: #eaf3de; color: #3B6D11; }
+  .admin-status-pill-select.status-paid { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23946B4A' stroke-width='3'><polyline points='6 9 12 15 18 9'/></svg>"); }
+  .admin-status-pill-select.status-shipped { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23946B4A' stroke-width='3'><polyline points='6 9 12 15 18 9'/></svg>"); }
+  .admin-status-pill-select.status-delivered, .admin-status-pill-select.status-delivered_direct_pay { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233B6D11' stroke-width='3'><polyline points='6 9 12 15 18 9'/></svg>"); }
+
+  /* ---- Mobile-only grouped summary cards (Overall / Online / In Shop) ---- */
+  .admin-orders-summary-mobile { display: none; }
+  .admin-summary-card { background: #fff; border: 1px solid var(--stone); border-radius: 16px; padding: 16px; margin-bottom: 10px; }
+  .admin-summary-card h4 { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; font-size: 0.86rem; color: var(--green-deep); font-family: var(--display); letter-spacing: 0.01em; }
+  .admin-summary-card-icon { width: 26px; height: 26px; border-radius: 8px; background: var(--gold-light); color: var(--gold); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .admin-summary-card-icon svg { width: 14px; height: 14px; }
+  .admin-summary-row { display: flex; gap: 10px; }
+  .admin-summary-stat { flex: 1; min-width: 0; }
+  .admin-summary-stat .lbl { font-size: 0.64rem; color: #8a7266; margin: 0 0 3px; }
+  .admin-summary-stat .val { font-size: 1.05rem; font-weight: 700; color: var(--green-deep); margin: 0; }
+  .admin-summary-revenue-row { display: flex; align-items: center; gap: 8px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--ivory-deep); font-size: 0.78rem; color: var(--ink); }
+  .admin-summary-revenue-row .val { font-weight: 700; color: var(--green-deep); margin-left: auto; }
+  @media (max-width: 880px) {
+    .admin-orders-summary-unified { display: none; }
+    .admin-orders-summary-mobile { display: block; }
+  }
+
+  .admin-rank-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--ivory-deep); font-size: 0.82rem; }
+  .admin-rank-row:last-child { border-bottom: none; }
+  /* Same fix as .admin-pending-card, generalized structurally (first
+     child = label, last child = value) so it covers every list that
+     reuses this row style — Recent Orders, Top Sarees, Recent Logins —
+     without needing to touch each one's markup individually. */
+  .admin-rank-row > span:first-child { flex: 1; min-width: 0; }
+  .admin-rank-row > span:last-child { white-space: nowrap; flex-shrink: 0; }
+  .admin-rank-row .rank-value { font-weight: 600; color: var(--green-deep); font-size: 0.78rem; }
+
+  .admin-bar-row { margin-bottom: 12px; }
+  .admin-bar-row:last-child { margin-bottom: 0; }
+  .admin-bar-row .bar-label { display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 5px; }
+  .admin-bar-row .bar-label .bar-count { font-weight: 600; }
+  .admin-bar-track { height: 6px; background: var(--ivory-deep); border-radius: 3px; overflow: hidden; }
+  .admin-bar-fill { height: 100%; border-radius: 3px; background: var(--green); }
+
+  .admin-logins-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  .admin-email-toggle { display: flex; align-items: center; gap: 6px; font-size: 0.78rem; color: var(--ink); opacity: 0.75; cursor: pointer; }
+
+  .admin-orders-mobile-list { display: none; }
+
+  .admin-order-mobile-card {
+    display: flex; align-items: flex-start; gap: 10px; background: #fff; border: 1px solid var(--stone);
+    border-radius: 10px; padding: 12px; margin-bottom: 10px; position: relative; cursor: pointer;
+  }
+  .admin-order-mobile-icon {
+    width: 34px; height: 34px; border-radius: 50%; background: rgba(182,138,105,0.16); color: var(--gold);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .admin-order-mobile-icon svg { width: 16px; height: 16px; }
+  .admin-order-mobile-info { flex: 1; min-width: 0; }
+  .admin-order-mobile-info p { margin: 0; }
+  .admin-order-mobile-info .omn { font-weight: 700; font-size: 0.84rem; color: var(--green-deep); }
+  .admin-order-mobile-info .omd { font-size: 0.68rem; color: #8a7266; margin: 2px 0; }
+  .admin-order-mobile-info .omc { font-size: 0.76rem; font-weight: 600; }
+  .admin-order-mobile-info .ome { font-size: 0.68rem; opacity: 0.65; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .admin-order-mobile-right { text-align: right; flex-shrink: 0; padding-right: 14px; }
+  .admin-order-mobile-right .omt { font-weight: 700; font-size: 0.82rem; color: var(--green-deep); }
+  .admin-order-mobile-right .omp { font-size: 0.68rem; opacity: 0.65; margin: 2px 0 4px; }
+  .admin-order-mobile-badge {
+    display: inline-block; font-size: 0.62rem; font-weight: 700; padding: 2px 9px; border-radius: 999px;
+    background: #FBE9E9; color: #B8142A;
+  }
+  .admin-order-mobile-badge.status-paid,
+  .admin-order-mobile-badge.status-shipped { background: #FDF0E0; color: #946B4A; }
+  .admin-order-mobile-badge.status-delivered,
+  .admin-order-mobile-badge.status-delivered_direct_pay { background: #eaf3de; color: #3B6D11; }
+  .admin-order-mobile-badge.status-partially_refunded { background: #FAEEDA; color: #854F0B; }
+  .admin-order-mobile-chevron { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); color: #8a7266; font-size: 1.3rem; }
+
+  @media (max-width: 880px) {
+    .admin-metric-grid { grid-template-columns: repeat(2, 1fr); }
+    .admin-dash-row, .admin-dash-row-2, .admin-sl-row { grid-template-columns: 1fr; }
+    .admin-orders-table-desktop { display: none; }
+    .admin-orders-mobile-list { display: block; }
+    .admin-banner-item { flex-direction: column; }
+    .admin-banner-item .admin-banner-controls { flex-direction: row; width: 100%; justify-content: flex-end; }
+    .thumb-desktop { width: 100%; height: 130px; }
+    .thumb-mobile { width: 80px; height: 110px; }
+  }
+  .admin-sidebar-footer {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(250,247,239,0.15);
+  }
+  .admin-sidebar-footer p { font-size: 10px; color: var(--gold-light); opacity: 0.8; margin: 0 0 2px; }
+  .admin-sidebar-footer .admin-email { font-size: 11px; color: var(--ivory); margin: 0 0 10px; word-break: break-all; }
+  .admin-logout-btn {
+    background: none; border: 1px solid rgba(250,247,239,0.3); color: var(--ivory);
+    font-size: 11px; padding: 7px 12px; border-radius: 3px; cursor: pointer; width: 100%;
+  }
+  .admin-view-site-link {
+    display: block; text-align: center; background: none; border: 1px solid var(--gold-light); color: var(--gold-light);
+    font-size: 11px; padding: 7px 12px; border-radius: 3px; text-decoration: none; width: 100%;
+    box-sizing: border-box; margin-bottom: 8px;
+  }
+  .admin-view-site-link:hover { background: var(--gold-light); color: var(--green-deep); }
+  .admin-main { flex: 1; padding: 28px 40px; max-width: 1680px; }
+  .admin-heading { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; gap: 16px; }
+  .admin-heading h1 { font-size: 1.3rem; margin: 0; flex-shrink: 0; }
+  .admin-search-wrap { position: relative; flex: 1; max-width: 320px; }
+  .admin-search-input {
+    width: 100%; box-sizing: border-box; padding: 9px 32px 9px 14px; border: 1px solid var(--stone);
+    border-radius: 999px; font-family: var(--body); font-size: 0.82rem; background: var(--ivory);
+  }
+  .admin-search-input:focus { outline: 2px solid var(--gold); outline-offset: 1px; border-color: var(--green); }
+  .admin-search-clear-btn {
+    position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 22px; height: 22px;
+    border: none; background: var(--stone); color: var(--ink); border-radius: 50%; font-size: 15px;
+    line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0;
+  }
+  .admin-search-clear-btn:hover { background: var(--gold); color: #fff; }
+
+  .admin-pagination { display: flex; justify-content: center; gap: 6px; margin: -8px 0 24px; flex-wrap: wrap; }
+  .admin-page-btn {
+    min-width: 32px; height: 32px; border: 1px solid var(--stone); background: var(--ivory);
+    border-radius: 999px; font-size: 0.78rem; cursor: pointer;
+  }
+  .admin-page-btn.active { background: var(--green); border-color: var(--green); color: var(--ivory); }
+  .admin-page-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  .admin-id-warning { font-size: 0.72rem; color: #B8142A; margin: -6px 0 12px; font-weight: 600; }
+  #admin-f-id-wrap.has-duplicate input { border-color: #B8142A; }
+
+  .admin-csv-row { display: flex; justify-content: space-between; padding: 8px 12px; font-size: 0.8rem; border-bottom: 1px solid var(--ivory-deep); }
+  .admin-csv-row:last-child { border-bottom: none; }
+  .admin-csv-row .tag { font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.05em; padding: 2px 8px; border-radius: 999px; font-weight: 600; }
+  .admin-csv-row .tag.new { background: #e6efe2; color: var(--green); }
+  .admin-csv-row .tag.edit { background: #fdf3df; color: var(--gold); }
+  .admin-csv-row .tag.dup { background: #fcebeb; color: #791f1f; }
+  .admin-csv-row .tag.invalid { background: #ececec; color: #555; }
+  .admin-csv-row label { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; }
+  .admin-csv-row label span.row-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  .admin-table { width: 100%; border-collapse: collapse; border: 1px solid var(--stone); border-radius: 6px; overflow: hidden; margin-bottom: 26px; font-size: 0.82rem; }
+  .admin-table th { background: var(--ivory-deep); text-align: left; padding: 9px 12px; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink); opacity: 0.7; }
+  .admin-table td { padding: 9px 12px; border-top: 1px solid var(--stone); vertical-align: middle; }
+  .admin-table tr.is-sold td { opacity: 0.55; }
+  .admin-saree-card.is-sold { opacity: 0.6; }
+  .admin-edit-link { color: var(--gold); cursor: pointer; font-weight: 600; }
+  .admin-delete-link { color: #B8142A; cursor: pointer; font-weight: 600; }
+  .admin-sold-badge { display: inline-block; margin-bottom: 6px; font-size: 0.68rem; padding: 2px 8px; border-radius: 999px; background: #f3e3e3; color: #a33; }
+
+  .admin-price-row { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; margin-bottom: 4px; }
+  .admin-price-was { font-size: 0.72rem; color: var(--ink); opacity: 0.5; text-decoration: line-through; }
+  .admin-price-now { font-weight: 700; color: #B8142A; }
+  .admin-price-pct { font-size: 0.62rem; color: #B8142A; font-weight: 700; }
+
+  .admin-bulk-check {
+    position: absolute; top: 8px; left: 8px; z-index: 2;
+    width: 18px; height: 18px; cursor: pointer;
+  }
+  .admin-saree-card { position: relative; }
+  .admin-saree-card.bulk-selected { border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold); }
+
+  .admin-bulk-bar {
+    background: var(--green-deep); color: #fff; border-radius: 10px;
+    padding: 12px 16px; margin-bottom: 16px;
+    display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  }
+  .admin-bulk-count { font-weight: 600; font-size: 0.82rem; white-space: nowrap; }
+  .admin-bulk-seg { display: flex; background: rgba(255,255,255,0.12); border-radius: 6px; padding: 2px; }
+  .admin-bulk-seg button {
+    background: none; border: none; color: #fff; opacity: 0.6;
+    font-family: var(--body); font-size: 0.76rem; padding: 6px 12px;
+    border-radius: 5px; cursor: pointer;
+  }
+  .admin-bulk-seg button.active { background: #fff; color: var(--green-deep); opacity: 1; font-weight: 600; }
+  .admin-bulk-input { width: 90px; padding: 7px 10px; border: none; border-radius: 5px; font-family: var(--body); font-size: 0.84rem; }
+  .admin-bulk-clear { background: none; border: none; color: #fff; opacity: 0.7; font-size: 0.76rem; text-decoration: underline; cursor: pointer; font-family: var(--body); }
+
+  .admin-form-card { border: 1px solid var(--green); border-radius: 6px; padding: 20px 24px; background: var(--ivory); margin-bottom: 20px; }
+  .admin-form-card h3 { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gold); margin: 0 0 14px; }
+  .admin-mo-discount-type-btn { background: var(--ivory); color: var(--ink); }
+  .admin-mo-discount-type-btn.active { background: var(--gold); color: #fff; font-weight: 600; }
+  .pc-type-btn { padding: 9px 16px; font-size: 0.76rem; cursor: pointer; background: var(--ivory); color: var(--ink); }
+  .pc-type-btn.active { background: var(--gold); color: #fff; font-weight: 600; }
+  .admin-dept-filter-btn {
+    padding: 7px 16px; font-size: 0.78rem; font-family: var(--body); cursor: pointer;
+    background: var(--ivory); color: var(--ink); border: 1px solid var(--stone); border-radius: 999px;
+  }
+  .admin-dept-filter-btn.active { background: var(--green); color: var(--ivory); border-color: var(--green); font-weight: 600; }
+  .admin-mo-browse-tile {
+    border: 1px solid var(--stone); border-radius: 6px; overflow: hidden; cursor: pointer; background: var(--ivory);
+    transition: border-color 0.15s ease;
+  }
+  .admin-mo-browse-tile:hover { border-color: var(--gold); }
+  .admin-mo-browse-tile img { width: 100%; height: 120px; object-fit: cover; display: block; }
+  .admin-mo-browse-tile .mbt-noimg { width: 100%; height: 120px; background: var(--ivory-deep); }
+  .admin-mo-browse-tile .mbt-info { padding: 6px 8px; }
+  .admin-mo-browse-tile .mbt-code { font-size: 0.68rem; font-weight: 700; color: var(--green-deep); }
+  .admin-mo-browse-tile .mbt-name { font-size: 0.66rem; color: var(--ink); opacity: 0.75; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .admin-mo-browse-tile .mbt-price { font-size: 0.7rem; font-weight: 600; color: var(--gold); margin-top: 2px; }
+  .admin-mo-browse-tile.mbt-sold { opacity: 0.5; }
+  .admin-mo-browse-tile .mbt-sold-tag { font-size: 0.6rem; color: #B8142A; font-weight: 700; }
+  .admin-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+  .admin-field label { font-size: 0.7rem; color: var(--ink); opacity: 0.7; display: block; margin-bottom: 4px; }
+  .admin-field input, .admin-field select, .admin-field textarea {
+    width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1px solid var(--stone);
+    border-radius: 3px; font-family: var(--body); font-size: 0.82rem; background: var(--ivory);
+  }
+  .admin-field.readonly input { background: var(--ivory-deep); color: var(--green-deep); font-weight: 600; border-style: dashed; }
+  .admin-id-hint { font-size: 0.7rem; color: var(--ink); opacity: 0.55; margin: -6px 0 12px; }
+  /* Bangle design: a closed-by-default picker showing the selected
+     design's photo + ID, that drops open into a scrollable list of
+     every design (photo + ID) on click -- drives the real
+     #admin-f-bangle-base <select> underneath, which stays in the DOM
+     (visually hidden) so nothing else that reads its value changes. */
+  .admin-bangle-picker { position: relative; }
+  .admin-bangle-picker-box {
+    display: flex; align-items: center; gap: 10px; width: 100%; box-sizing: border-box;
+    padding: 8px 10px; border: 1px solid var(--stone); border-radius: 3px; background: var(--ivory);
+    cursor: pointer; font-family: var(--body); text-align: left;
+  }
+  .admin-bangle-picker-box:hover { border-color: var(--gold); }
+  .admin-bangle-picker-box img, .admin-bangle-picker-box .admin-bangle-ph-new { width: 32px; height: 32px; border-radius: 5px; object-fit: cover; flex: none; display: block; }
+  .admin-bangle-picker-box .admin-bangle-ph-new { display: flex; align-items: center; justify-content: center; border: 2px dashed #ccc; color: #999; font-size: 15px; background: #fafafa; }
+  .admin-bangle-picker-box-label { flex: 1; font-size: 0.82rem; font-weight: 600; color: var(--ink); min-width: 0; }
+  .admin-bangle-picker-box-sub { display: block; font-size: 0.66rem; font-weight: 400; opacity: 0.6; margin-top: 1px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .admin-bangle-picker-chevron { flex: none; color: var(--gold); display: flex; transition: transform 0.15s ease; }
+  .admin-bangle-picker.is-open .admin-bangle-picker-chevron { transform: rotate(180deg); }
+  .admin-bangle-picker-panel {
+    position: absolute; top: calc(100% + 4px); left: 0; right: 0; background: var(--ivory);
+    border: 1px solid var(--stone); border-radius: 6px; box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    max-height: 240px; overflow-y: auto; z-index: 30; padding: 5px; display: none;
+  }
+  .admin-bangle-picker.is-open .admin-bangle-picker-panel { display: block; }
+  .admin-bangle-picker-option {
+    display: flex; align-items: center; gap: 10px; width: 100%; box-sizing: border-box;
+    padding: 6px 8px; border: none; background: none; border-radius: 4px; cursor: pointer;
+    font-family: var(--body); text-align: left;
+  }
+  .admin-bangle-picker-option:hover { background: var(--ivory-deep); }
+  .admin-bangle-picker-option.is-current { background: var(--ivory-deep); }
+  .admin-bangle-picker-option img, .admin-bangle-picker-option .admin-bangle-ph-new { width: 34px; height: 34px; border-radius: 5px; object-fit: cover; flex: none; display: block; }
+  .admin-bangle-picker-option .admin-bangle-ph-new { display: flex; align-items: center; justify-content: center; border: 2px dashed #ccc; color: #999; font-size: 15px; background: #fafafa; }
+  .admin-bangle-picker-option-label { font-size: 0.78rem; font-weight: 600; color: var(--ink); }
+  .admin-bangle-picker-option-sub { display: block; font-size: 0.64rem; opacity: 0.6; margin-top: 1px; }
+  .admin-bangle-picker-option.is-current .admin-bangle-picker-option-label::after { content: "\2713"; color: var(--green); margin-left: 6px; }
+  /* .admin-id-hint's -6px top margin is tuned for a short one-line hint
+     tucked snugly under a field (e.g. the ID suggestion) -- the sale
+     preview ("Customers will see AED X struck through...") regularly
+     wraps to two lines, and that negative margin was pulling it up far
+     enough to overlap the Sale Price input above it. */
+  #admin-sale-preview { margin-top: 6px; line-height: 1.4; }
+  .admin-photo-grid { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+  .admin-photo-grid:empty { display: none; }
+  .admin-photo-card { width: 96px; border: 1px solid var(--stone); border-radius: 6px; padding: 6px; background: #fff; text-align: center; }
+  .admin-photo-card img { width: 100%; height: 110px; object-fit: cover; border-radius: 4px; background: var(--ivory-deep); display: block; }
+  .admin-photo-card .admin-photo-name { font-size: 0.62rem; color: var(--ink); opacity: 0.75; margin: 4px 0 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .admin-photo-card.is-orphan { border-color: #a35b1f; background: #fff7ee; }
+  .admin-photo-card .admin-photo-tag { font-size: 0.58rem; color: #a35b1f; display: block; margin-bottom: 2px; }
+  .admin-checkbox-row { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+  .admin-checkbox-row label { font-size: 0.8rem; }
+  .admin-form-toggle-row { margin-bottom: 14px; }
+
+  /* Occasions -- toggle "chips" instead of plain checkboxes: a pill that
+     fills solid when tapped on, matching the toggle-switch styling used
+     elsewhere in this form rather than a bare checkbox + text. */
+  .admin-occasion-checks { display: flex; flex-wrap: wrap; gap: 8px; padding: 8px 0 2px; }
+  .admin-occasion-chip { display: inline-flex; cursor: pointer; }
+  .admin-occasion-chip input { position: absolute; opacity: 0; width: 0; height: 0; }
+  .admin-occasion-chip-label {
+    display: inline-flex; align-items: center; padding: 7px 14px; border-radius: 999px;
+    border: 1px solid var(--stone); font-size: 0.78rem; font-weight: 500; color: var(--ink);
+    background: #fff; transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+  .admin-occasion-chip input:checked + .admin-occasion-chip-label {
+    background: var(--green); border-color: var(--green); color: var(--ivory); font-weight: 600;
+  }
+  .admin-occasion-chip:hover .admin-occasion-chip-label { border-color: var(--gold); }
+
+  /* Per-field icons -- shown to the left of each label on mobile (the
+     small-screen Add/Edit form); hidden on desktop, where the section
+     headers below carry the icon instead. */
+  .admin-field-icon { display: none; }
+  .admin-field-icon svg { width: 15px; height: 15px; display: block; }
+  @media (max-width: 899px) {
+    .admin-field-icon {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 20px; height: 20px; margin-right: 6px; flex: none;
+      color: var(--gold);
+    }
+    .admin-field label, #admin-f-occasions-wrap > label, #admin-sale-price-wrap label {
+      display: flex; align-items: center;
+    }
+  }
+
+  /* Add/Edit form layout: a fixed header (close + title), a scrollable
+     body holding every field, and a footer (Save to GitHub / Cancel)
+     that never scrolls out of view -- on mobile it's pinned to the
+     bottom of the slide-in drawer; on desktop, to the bottom-right of
+     the centered popup. */
+  .admin-saree-drawer { display: flex; flex-direction: column; overflow: hidden; padding-bottom: 0; }
+  .admin-saree-drawer > h3, .admin-saree-drawer > .admin-order-drawer-close { flex-shrink: 0; }
+  #admin-product-form { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+  .admin-form-body { flex: 1; overflow-y: auto; padding-bottom: 4px; }
+  .admin-form-footer {
+    flex-shrink: 0; display: flex; gap: 10px; flex-wrap: wrap;
+    padding: 14px 0 20px; margin-top: 6px; border-top: 1px solid var(--stone);
+    background: var(--ivory);
+  }
+  @media (min-width: 900px) {
+    .admin-form-footer { justify-content: flex-end; padding: 16px 0 20px; }
+  }
+
+  /* Desktop-only: group the form into labeled, icon-headed cards so the
+     popup reads as organized sections rather than one long list of
+     fields. On mobile these collapse back to plain stacked fields (no
+     card chrome) -- the per-field icons above carry that role instead.
+     Mobile still needs *some* gap between sections, though -- without
+     the card border/header to mark where one section ends and the next
+     begins, adjacent fields from different sections (e.g. Sale price,
+     the last field of Pricing, and the Sold out toggle, the first field
+     of Stock & Availability) end up sitting right on top of each other. */
+  .admin-form-section-header { display: none; }
+  .admin-form-section-header.always-visible {
+    display: flex !important; align-items: center; justify-content: space-between;
+    margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--stone);
+    font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em;
+    font-weight: 700; color: var(--green-deep);
+  }
+  .admin-form-section-header.always-visible svg { width: 15px; height: 15px; color: var(--gold); flex-shrink: 0; }
+  .admin-form-section-header.always-visible .admin-form-section-header-label {
+    display: flex; align-items: center; gap: 8px;
+  }
+  .admin-form-section { margin-bottom: 18px; }
+  .admin-form-section:last-child { margin-bottom: 0; }
+  @media (min-width: 900px) {
+    .admin-form-section {
+      border: 1px solid var(--stone); border-radius: 8px; padding: 14px 16px 16px;
+      margin-bottom: 16px; background: #fff;
+    }
+    .admin-form-section-header {
+      display: flex; align-items: center; gap: 8px; margin-bottom: 12px;
+      font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em;
+      font-weight: 700; color: var(--green-deep);
+    }
+    .admin-form-section-header svg { width: 15px; height: 15px; color: var(--gold); }
+    .admin-photos-plain-label { display: none; } /* section header above already says "Photos" */
+  }
+
+  .admin-status-msg { padding: 12px 16px; border-radius: 4px; font-size: 0.82rem; margin-bottom: 20px; display: none; }
+  .admin-status-msg.success { background: #eaf3de; color: #27500a; display: block; }
+  .admin-status-msg.error { background: #fcebeb; color: #791f1f; display: block; }
+  .admin-banner-thumbs { display: flex; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+  .thumb-desktop { width: 200px; height: 80px; object-fit: cover; border-radius: 6px; flex-shrink: 0; }
+  .thumb-mobile { width: 60px; height: 80px; object-fit: cover; border-radius: 6px; flex-shrink: 0; }
+  .thumb-mobile-empty {
+    display: flex; align-items: center; justify-content: center;
+    background: var(--ivory-deep); color: #a08b7f; font-size: 0.68rem;
+  }
+
+  .admin-status-msg a { color: inherit; text-decoration: underline; }
+
+  .admin-mobile-bottom-nav { display: none; }
+
+  @media (max-width: 880px) {
+    .admin-mobile-toggle {
+      display: flex; align-items: center; justify-content: center;
+      width: 34px; height: 34px; border-radius: 50%; border: none;
+      background: var(--green-deep); color: var(--ivory); font-size: 1rem; cursor: pointer;
+      flex-shrink: 0;
+    }
+    .admin-mobile-overlay {
+      display: block; position: fixed; inset: 0; background: rgba(43,13,26,0.45);
+      z-index: 195; opacity: 0; visibility: hidden; pointer-events: none;
+      transition: opacity 0.25s ease, visibility 0s linear 0.25s;
+    }
+    .admin-mobile-overlay.is-open { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity 0.25s ease, visibility 0s linear 0s; }
+    .admin-shell { flex-direction: column; }
+    .admin-sidebar {
+      position: fixed; top: 0; left: 0; bottom: 0; width: 240px; z-index: 200;
+      transform: translateX(-100%); transition: transform 0.25s ease; overflow-y: auto;
+    }
+    .admin-sidebar.is-open { transform: translateX(0); }
+    .admin-main { padding: 66px 16px 76px; }
+    .admin-form-grid { grid-template-columns: 1fr; }
+
+    /* Header: hamburger left, page title centered, avatar right —
+       fixed to the top so it stays reachable while scrolling. */
+    .admin-topbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 190;
+      background: var(--ivory); border-bottom: 1px solid var(--stone);
+      padding: 12px 16px; margin-bottom: 0;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .admin-mobile-page-title {
+      display: block; font-family: var(--display); font-size: 1.05rem; color: var(--green);
+      position: absolute; left: 50%; transform: translateX(-50%);
+    }
+
+    /* Bottom nav — same quick-access pattern as the customer-facing site. */
+    .admin-mobile-bottom-nav {
+      display: flex; position: fixed; bottom: 0; left: 0; right: 0; z-index: 190;
+      background: var(--ivory); border-top: 1px solid var(--stone);
+    }
+    .admin-mobile-bottom-nav .amb-item {
+      flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px;
+      padding: 8px 0 10px; font-size: 0.6rem; color: #8a7266; cursor: pointer;
+    }
+    .admin-mobile-bottom-nav .amb-item.active { color: var(--green); font-weight: 600; }
+    .admin-mobile-bottom-nav .amb-item svg { width: 19px; height: 19px; }
+
+    /* Business Expenses table -> one compact top line per expense (Date,
+       Category, Amount + Edit/Delete), with Description as a second,
+       smaller/lighter line underneath when there is one -- a 2-row grid
+       per row rather than a multi-field stacked card. */
+    #admin-view-business-expenses .admin-table thead { display: none; }
+    #admin-view-business-expenses .admin-table,
+    #admin-view-business-expenses .admin-table tbody { display: block; width: 100%; }
+    #admin-view-business-expenses .admin-table { border: none; }
+    #admin-view-business-expenses .admin-table tr {
+      display: grid; grid-template-columns: auto 1fr auto auto; align-items: center;
+      column-gap: 8px; row-gap: 3px;
+      border: 1px solid var(--stone); border-radius: 8px; margin-bottom: 8px; padding: 8px 10px;
+    }
+    #admin-view-business-expenses .admin-table td { display: block; border-top: none; padding: 0; width: auto; }
+    #admin-view-business-expenses .admin-table td[data-col="date"] { grid-column: 1; grid-row: 1; font-size: 0.68rem; opacity: 0.65; white-space: nowrap; }
+    #admin-view-business-expenses .admin-table td[data-col="category"] {
+      grid-column: 2; grid-row: 1; font-size: 0.78rem; font-weight: 600; min-width: 0;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    #admin-view-business-expenses .admin-table td[data-col="amount"] { grid-column: 3; grid-row: 1; font-size: 0.78rem; font-weight: 600; white-space: nowrap; }
+    #admin-view-business-expenses .admin-table td[data-col="amount"] .fx-note { display: none; } /* no room here -- still in the CSV/edit popup */
+    #admin-view-business-expenses .admin-table td[data-col="actions"] { grid-column: 4; grid-row: 1; display: flex; gap: 4px; }
+    #admin-view-business-expenses .admin-table td[data-col="actions"] button { padding: 4px 9px; font-size: 0.65rem; }
+    #admin-view-business-expenses .admin-table td[data-col="description"] {
+      grid-column: 1 / -1; grid-row: 2; font-size: 0.7rem; color: var(--ink); opacity: 0.55;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    #admin-view-business-expenses .admin-table td[data-col="description"]:empty { display: none; }
+  }
+
+.ac-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0 16px}
+.ac-card{background:#fff;border:1px solid var(--stone);border-radius:10px;padding:14px;margin-bottom:12px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}
+.ac-who b{display:block;font-size:.9rem;word-break:break-all}.ac-who span{display:block;font-size:.76rem;opacity:.65;margin-top:2px}
+.ac-tag{display:inline-block;margin-top:8px;font-size:.66rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:3px 10px;border-radius:999px;background:#EAF3DE;color:#3B6D11}
+.ac-it{display:flex;gap:10px;align-items:center;margin-bottom:8px;font-size:.82rem}.ac-it img{width:38px;height:46px;object-fit:cover;border-radius:5px;border:1px solid var(--stone)}.ac-it small{display:block;opacity:.65;font-size:.72rem}
+.ac-sum{font-size:.82rem;margin:10px 0}.ac-sum div{display:flex;justify-content:space-between;padding:2px 0}.ac-sum .t{font-weight:700;border-top:1px solid var(--stone);margin-top:4px;padding-top:6px}
+.ac-pop{display:none;position:fixed;inset:0;background:rgba(30,10,20,.55);z-index:9999;align-items:center;justify-content:center;padding:16px}.ac-pop.on{display:flex}
+.ac-dlg{background:#fff;border-radius:12px;max-width:640px;width:100%;max-height:92vh;display:flex;flex-direction:column;overflow:hidden}
+.ac-dlg h3{margin:0;padding:14px 18px;border-bottom:1px solid var(--stone);font-size:1rem}.ac-dlg .bd{overflow:auto;padding:12px 18px;font-size:.82rem}.ac-dlg .ft{display:flex;gap:10px;padding:12px 18px;border-top:1px solid var(--stone);justify-content:flex-end}
+.ac-meta{display:grid;grid-template-columns:70px 1fr;gap:4px 10px;margin-bottom:12px}.ac-meta dt{opacity:.6}.ac-meta dd{margin:0}
+.ac-mail{background:#F1E4D8;padding:14px;border-radius:8px}.ac-mail .m{background:#fff;border-radius:8px;overflow:hidden;max-width:520px;margin:0 auto}
+.ac-mail .h{background:#3B0F20;color:#fff;text-align:center;padding:14px}.ac-mail .h img{height:44px}.ac-mail .b{padding:16px;font-size:.84rem;line-height:1.5}
+.ac-code{border:1px dashed #9C6B47;border-radius:8px;text-align:center;padding:10px;margin:12px 0}.ac-code b{font-size:1.1rem;letter-spacing:.1em}
+@media(max-width:760px){.ac-card{grid-template-columns:1fr}}
+
+.ac-card{display:block;padding:0}
+.ac-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:12px 14px;border-bottom:1px solid var(--stone);cursor:default;position:relative}
+.ac-h1{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}.ac-h1 b{font-size:.92rem;word-break:break-all}
+.ac-h2{display:flex;gap:14px;flex-wrap:wrap;font-size:.78rem;opacity:.8;margin-left:auto;padding-right:0}
+.ac-chev{display:none}
+.ac-chip{font-size:.64rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.ac-chip.live{background:#EAF3DE;color:#3B6D11}.ac-chip.exp{background:#F1EFE8;color:#5F5E5A}.ac-chip.off{background:#FDECEC;color:#B8142A}.ac-chip.none{background:#F6EBDD;color:#8a6f62}
+.ac-code-mini{font-family:ui-monospace,monospace;letter-spacing:.06em;opacity:1}
+.ac-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1.1fr);gap:18px;padding:14px;align-items:start}
+.ac-lbl{font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;opacity:.5!important}
+.ac-sent{border:1px solid #CFE3B8;background:#F6FAF0;border-radius:10px;padding:12px}.ac-sent.past{border-color:var(--stone);background:#FAF6F1}
+.ac-sent-t{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px;color:#3B6D11}.ac-sent.past .ac-sent-t{color:#6b5a4f}
+.ac-codebox{display:flex;align-items:center;justify-content:space-between;border:1px dashed #9C6B47;border-radius:8px;padding:8px 10px;background:#fff;margin-bottom:8px}
+.ac-codebox span{font-family:ui-monospace,monospace;font-weight:700;letter-spacing:.1em}.ac-sent.past .ac-codebox span{text-decoration:line-through;opacity:.6}
+.ac-copy{border:1px solid #9C6B47;background:#fff;color:#7a4f33;border-radius:6px;font-size:.72rem;padding:3px 10px;cursor:pointer}
+.ac-kv{display:flex;justify-content:space-between;gap:10px;font-size:.8rem;padding:2px 0}.ac-kv.t{font-weight:700;border-top:1px solid #dfe9d2;margin-top:4px;padding-top:6px}
+.ac-deact{width:100%;margin-top:10px;border:1px solid #B8142A;color:#B8142A;background:#fff}
+.ac-confirm{margin-top:10px;flex-wrap:wrap;gap:8px;font-size:.78rem;align-items:center}.ac-confirm span{flex-basis:100%}.ac-confirm .btn{flex:1}.ac-yes{background:#B8142A;color:#fff;border:1px solid #B8142A}
+.ac-note{font-size:.76rem;color:#B8142A;margin:8px 0 0}
+@media(max-width:760px){
+  .ac-head{cursor:pointer;padding:12px 40px 12px 12px;border-bottom:0}
+  .ac-h2{margin-left:0;width:100%}
+  .ac-chev{display:block;position:absolute;right:14px;top:50%;width:8px;height:8px;border-right:2px solid #7a4f33;border-bottom:2px solid #7a4f33;transform:translateY(-70%) rotate(45deg);transition:transform .25s}
+  .ac-card.open .ac-chev{transform:translateY(-30%) rotate(-135deg)}
+  .ac-body{display:grid;grid-template-columns:1fr;grid-template-rows:0fr;gap:0;padding:0 12px;overflow:hidden;max-height:0;opacity:0;transition:max-height .35s ease,opacity .25s ease,padding .25s ease}
+  .ac-card.open .ac-body{max-height:1400px;opacity:1;padding:4px 12px 14px;gap:14px;border-top:1px solid var(--stone)}
+}
+
+.ac-type{display:flex;border:1px solid var(--stone);border-radius:5px;overflow:hidden;width:fit-content;margin:4px 0 8px}
+.ac-valrow{display:flex;align-items:center;gap:8px}.ac-val{flex:1;min-width:0;padding:8px 12px;border:1px solid var(--stone);border-radius:3px;font-family:var(--body);font-size:.9rem;background:var(--ivory)}
+.ac-unit{font-size:.85rem;opacity:.7;min-width:30px}
+.ac-hint{font-size:.74rem;opacity:.7;margin:6px 0 12px}.ac-hint.bad{color:#B8142A;opacity:1}
+</style><style>
+        .be-summary { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin:0 0 22px; }
+        .be-card { display:flex; align-items:center; gap:14px; background:rgba(255,255,255,0.55); border:1px solid var(--stone); border-radius:16px; padding:16px 16px; box-shadow:0 6px 18px rgba(92,14,34,0.06); min-width:0; }
+        .be-card-icon { flex:0 0 auto; width:54px; height:54px; border-radius:50%; background:#f6d9d6; color:#5c0e22; display:flex; align-items:center; justify-content:center; }
+        .be-card-icon svg { width:26px; height:26px; }
+        .be-card-body { min-width:0; }
+        .be-card-label { font-size:0.62rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--ink); opacity:0.6; margin:0 0 6px; }
+        .be-card-value { font-size:1.5rem; font-weight:600; color:var(--green-deep); margin:0; line-height:1.2; }
+        .be-card-delta { font-size:0.72rem; font-weight:600; margin-top:3px; }
+        .be-card-delta.is-up { color:#c0392b; } .be-card-delta.is-down { color:#1e8449; } .be-card-delta.is-flat { color:var(--ink); opacity:0.55; }
+        .be-card-delta small { font-weight:400; opacity:0.65; }
+        .be-list-head { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:12px; }
+        .be-list-title { display:flex; align-items:center; gap:10px; font-family:'Cormorant Garamond',serif; font-size:1.35rem; font-weight:700; color:#3c1223; margin:0; }
+        .be-list-title svg { width:22px; height:22px; }
+        .be-list-tools { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+        .be-search { position:relative; }
+        .be-search input { width:250px; max-width:100%; padding:9px 34px 9px 14px; border:1px solid var(--stone); border-radius:12px; background:rgba(255,255,255,0.7); font-size:0.78rem; }
+        .be-search svg { position:absolute; right:11px; top:50%; transform:translateY(-50%); width:15px; height:15px; opacity:0.55; pointer-events:none; }
+        .be-tool-btn { display:inline-flex; align-items:center; gap:7px; padding:8px 14px; border:1px solid var(--stone); border-radius:12px; background:rgba(255,255,255,0.7); font-size:0.74rem; font-weight:600; cursor:pointer; color:var(--ink); }
+        .be-tool-btn svg { width:15px; height:15px; }
+        .be-act-btn { display:inline-flex; align-items:center; gap:6px; padding:6px 13px; border-radius:12px; font-size:0.74rem; font-weight:600; cursor:pointer; background:rgba(255,255,255,0.75); border:1px solid var(--stone); color:var(--ink); }
+        .be-act-btn svg { width:14px; height:14px; }
+        .be-act-btn.is-delete { color:#8c1d2b; border-color:#d9a3a8; }
+        .be-act-btn:hover { background:#fff; }
+        .be-act-wrap { display:flex; gap:8px; justify-content:flex-end; align-items:center; }
+        .be-pager { display:flex; align-items:center; justify-content:space-between; flex-wrap:nowrap; gap:8px; margin:-10px 0 14px; font-size:0.76rem; }
+        .be-pager-pages { display:flex; align-items:center; gap:5px; flex:0 0 auto; } #admin-be-showing { white-space:nowrap; min-width:0; }
+        .be-page-btn { min-width:32px; height:32px; padding:0 8px; border:1px solid var(--stone); border-radius:8px; background:rgba(255,255,255,0.75); font-size:0.76rem; font-weight:600; cursor:pointer; color:var(--ink); }
+        .be-page-btn.is-active { background:#5c0e22; border-color:#5c0e22; color:#fff; }
+        .be-page-btn:disabled { opacity:0.4; cursor:default; }
+        .be-page-gap { opacity:0.55; padding:0 2px; }
+        @media (max-width: 900px) { .be-summary { grid-template-columns:repeat(2,1fr); } }
+        @media (max-width: 480px) { .be-pager { font-size:0.7rem; } .be-page-btn { min-width:27px; height:28px; padding:0 4px; font-size:0.72rem; } .be-pager-pages { gap:3px; } .be-hide-sm { display:none; } .be-card { padding:12px; gap:10px; } .be-card-icon { width:42px; height:42px; } .be-card-icon svg { width:20px; height:20px; } .be-card-value { font-size:1.05rem; } .be-search input { width:100%; } .be-search { flex:1 1 100%; } .be-act-btn span { display:none; } }
+      </style></head><body style="background:#FCF5ED"><div class="admin-simple-modal-overlay is-open" id="o"><div class="admin-simple-modal" style="max-width:440px; text-align:left;">
+<h3 style="margin:0 0 6px;">Send WhatsApp to customer?</h3>
+<p style="font-size:0.84rem; margin:0 0 10px; opacity:0.8;">Order #092008112602 marked <strong>Shipped</strong>. Notify Priya on WhatsApp?</p>
+<textarea style="width:100%; height:200px; box-sizing:border-box; font-family:inherit; font-size:0.82rem; border:1px solid #DED0C7; border-radius:12px; padding:10px; background:#FCF5ED; resize:vertical;">Hi Priya, your Pavnika order #092008112602 has been shipped and will reach you within 3 days. Thank you for shopping with us!</textarea>
+<p style="font-size:0.7rem; opacity:0.6; margin:4px 0 12px;">To: +971 50 000 0000 · You can edit the message before sending.</p>
+<div style="display:flex; gap:10px; justify-content:flex-end;">
+<button type="button" class="btn btn-ghost" style="padding:7px 18px; font-size:0.72rem; min-width:0;">Skip</button>
+<button type="button" class="btn btn-outline" style="padding:7px 18px; font-size:0.72rem; min-width:0;">Copy message</button>
+<button type="button" class="btn" style="padding:7px 18px; font-size:0.72rem; min-width:0; background:#25D366; color:#fff;">WhatsApp</button>
+</div></div></div></body></html>
