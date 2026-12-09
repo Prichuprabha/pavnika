@@ -422,18 +422,42 @@ function offerStatusWhatsApp(order, newStatus) {
   document.getElementById('admin-wa-notify-to').textContent = 'To: ' + order.customer_phone + ' \u00b7 You can edit the message before sending.';
   var sendBtn = document.getElementById('admin-wa-notify-send');
   var skipBtn = document.getElementById('admin-wa-notify-skip');
+  var copyBtn = document.getElementById('admin-wa-notify-copy');
+  var copyTimer = null;
+  if (copyBtn) copyBtn.textContent = 'Copy message';
   overlay.classList.add('is-open');
   function cleanup() {
     overlay.classList.remove('is-open');
     sendBtn.removeEventListener('click', onSend);
     skipBtn.removeEventListener('click', onSkip);
+    if (copyBtn) copyBtn.removeEventListener('click', onCopy);
+    clearTimeout(copyTimer);
     overlay.removeEventListener('click', onOverlay);
+  }
+  // Copies whatever is in the box right now (including edits). The pop-up
+  // stays open so the admin can still press WhatsApp or Skip afterwards.
+  function onCopy() {
+    var text = msgEl.value;
+    function done() {
+      copyBtn.textContent = 'Copied \u2713';
+      clearTimeout(copyTimer);
+      copyTimer = setTimeout(function () { copyBtn.textContent = 'Copy message'; }, 2000);
+    }
+    function fallback() {
+      msgEl.focus(); msgEl.select();
+      try { document.execCommand('copy'); done(); } catch (e) { copyBtn.textContent = 'Press Ctrl+C'; }
+      msgEl.setSelectionRange(msgEl.value.length, msgEl.value.length);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else { fallback(); }
   }
   function onSend() { window.open(buildWhatsAppUrl(order.customer_phone, msgEl.value), '_blank', 'noopener'); cleanup(); }
   function onSkip() { cleanup(); }
   function onOverlay(e) { if (e.target === overlay) cleanup(); }
   sendBtn.addEventListener('click', onSend);
   skipBtn.addEventListener('click', onSkip);
+  if (copyBtn) copyBtn.addEventListener('click', onCopy);
   overlay.addEventListener('click', onOverlay);
 }
 
