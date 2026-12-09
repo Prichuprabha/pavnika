@@ -1003,7 +1003,7 @@ window.PRODUCTS = [
     "material": "Semi Kanchipuram",
     "shade": "Pink",
     "price": 285,
-    "sold": false,
+    "sold": true,
     "images": [
       "https://pavnika.ae/assets/products/PP009-1.jpg",
       "https://pavnika.ae/assets/products/PP009-2.jpg",
@@ -1013,7 +1013,8 @@ window.PRODUCTS = [
     "salePrice": null,
     "occasions": [
       "Wedding Guest"
-    ]
+    ],
+    "soldAt": "2026-12-09T16:31:00.977Z"
   },
   {
     "id": "SO002",
