@@ -2760,34 +2760,15 @@ function buildLightbox() {
           '<div class="lightbox-details">' +
             '<span class="p-title" id="lightbox-design"></span>' +
             '<span class="p-code" id="lightbox-code"></span>' +
+          '<div class="lightbox-price-line">' +
+            '<span class="lightbox-price-was" id="lightbox-price-was" style="display:none;"></span>' +
+            '<p class="lightbox-price" id="lightbox-price"></p>' +
+          '</div>' +
             '<span class="p-subtitle" id="lightbox-meta"></span>' +
           '</div>' +
           '<div class="lightbox-tags" id="lightbox-tags"></div>' +
           '<p class="lightbox-description" id="lightbox-description"></p>' +
           '<div class="lightbox-price-row">' +
-            '<span class="lightbox-price-was" id="lightbox-price-was" style="display:none;"></span>' +
-            '<p class="lightbox-price" id="lightbox-price"></p>' +
-            '<span class="lightbox-heart-wrap">' +
-              '<span class="lightbox-heart-tooltip" id="lightbox-heart-tooltip">Add to Wishlist</span>' +
-              '<button type="button" class="lightbox-wishlist-heart" id="lightbox-wishlist-heart" aria-label="Add to wishlist">' +
-                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.42 4.58a5.4 5.4 0 0 0-7.65 0l-.77.78-.77-.78a5.4 5.4 0 0 0-7.65 0 5.4 5.4 0 0 0 0 7.65l8.42 8.42 8.42-8.42a5.4 5.4 0 0 0 0-7.65z"/></svg>' +
-              '</button>' +
-            '</span>' +
-            '<span class="lightbox-share-wrap lightbox-share-wrap-desktop">' +
-              '<button type="button" class="lightbox-share-btn lightbox-share-btn-desktop" id="lightbox-share-btn-desktop" aria-label="Share this saree">' +
-                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>' +
-              '</button>' +
-              '<div class="lightbox-share-menu" id="lightbox-share-menu-desktop">' +
-                '<span class="lightbox-share-menu-item wa" data-action="whatsapp">' +
-                  '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.8 14.06c-.24.68-1.4 1.3-1.93 1.38-.5.08-1.12.11-1.81-.11a16.6 16.6 0 0 1-1.63-.6c-2.87-1.24-4.74-4.12-4.88-4.31-.14-.19-1.17-1.55-1.17-2.96s.73-2.1.99-2.39c.26-.28.56-.35.75-.35h.53c.17 0 .4-.06.62.48.24.58.81 2 .88 2.14.07.14.11.31.02.5-.09.19-.14.31-.28.48-.14.17-.29.37-.42.5-.14.14-.28.29-.12.57.16.28.71 1.17 1.52 1.9 1.05.94 1.93 1.23 2.21 1.37.28.14.44.12.61-.07.17-.19.71-.83.9-1.11.19-.28.38-.24.63-.14.26.09 1.65.78 1.94.92.28.14.47.21.54.33.07.12.07.68-.17 1.36z"/></svg>' +
-                  'Share via WhatsApp' +
-                '</span>' +
-                '<span class="lightbox-share-menu-item copy" data-action="copy">' +
-                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>' +
-                  'Copy Link' +
-                '</span>' +
-              '</div>' +
-            '</span>' +
             '<button type="button" class="lightbox-wishlist-pill" id="lightbox-wishlist-pill" aria-label="Add to wishlist">' +
               '<span class="lightbox-wishlist-pill-icon">' +
                 '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.42 4.58a5.4 5.4 0 0 0-7.65 0l-.77.78-.77-.78a5.4 5.4 0 0 0-7.65 0 5.4 5.4 0 0 0 0 7.65l8.42 8.42 8.42-8.42a5.4 5.4 0 0 0 0-7.65z"/></svg>' +
@@ -2805,9 +2786,32 @@ function buildLightbox() {
             '</div>' +
             '<span class="qty-picker-unit" id="lightbox-qty-unit"></span>' +
           '</div>' +
+          '<div class="lightbox-action-row">' +
+            '<span class="lightbox-heart-wrap">' +
+              '<span class="lightbox-heart-tooltip" id="lightbox-heart-tooltip">Add to Wishlist</span>' +
+              '<button type="button" class="lightbox-wishlist-heart" id="lightbox-wishlist-heart" aria-label="Add to wishlist">' +
+                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.42 4.58a5.4 5.4 0 0 0-7.65 0l-.77.78-.77-.78a5.4 5.4 0 0 0-7.65 0 5.4 5.4 0 0 0 0 7.65l8.42 8.42 8.42-8.42a5.4 5.4 0 0 0 0-7.65z"/></svg>' +
+              '</button>' +
+            '</span>' +
           '<div class="lightbox-cart-actions" id="lightbox-cart-actions">' +
             '<button type="button" class="btn-add-cart" id="lightbox-add-cart">Add to Cart</button>' +
             '<button type="button" class="btn-buy-now" id="lightbox-buy-now">Buy Now</button>' +
+          '</div>' +
+            '<span class="lightbox-share-wrap lightbox-share-wrap-desktop">' +
+              '<button type="button" class="lightbox-share-btn lightbox-share-btn-desktop" id="lightbox-share-btn-desktop" aria-label="Share this saree">' +
+                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>' +
+              '</button>' +
+              '<div class="lightbox-share-menu" id="lightbox-share-menu-desktop">' +
+                '<span class="lightbox-share-menu-item wa" data-action="whatsapp">' +
+                  '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.8 14.06c-.24.68-1.4 1.3-1.93 1.38-.5.08-1.12.11-1.81-.11a16.6 16.6 0 0 1-1.63-.6c-2.87-1.24-4.74-4.12-4.88-4.31-.14-.19-1.17-1.55-1.17-2.96s.73-2.1.99-2.39c.26-.28.56-.35.75-.35h.53c.17 0 .4-.06.62.48.24.58.81 2 .88 2.14.07.14.11.31.02.5-.09.19-.14.31-.28.48-.14.17-.29.37-.42.5-.14.14-.28.29-.12.57.16.28.71 1.17 1.52 1.9 1.05.94 1.93 1.23 2.21 1.37.28.14.44.12.61-.07.17-.19.71-.83.9-1.11.19-.28.38-.24.63-.14.26.09 1.65.78 1.94.92.28.14.47.21.54.33.07.12.07.68-.17 1.36z"/></svg>' +
+                  'Share via WhatsApp' +
+                '</span>' +
+                '<span class="lightbox-share-menu-item copy" data-action="copy">' +
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>' +
+                  'Copy Link' +
+                '</span>' +
+              '</div>' +
+            '</span>' +
           '</div>' +
           '<div class="lightbox-trust-block">' +
             '<span class="trust-payment-label">Secure payment</span>' +
