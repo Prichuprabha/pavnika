@@ -6896,3 +6896,22 @@ section.trust-strip{background:linear-gradient(180deg,#F6E7D6,#F9EEE2);border-to
 @media (max-width:1250px){.br2-prev{left:16px}.br2-next{right:16px}}
 @media (max-width:899px){.br2-fl{width:78px}.br2-fl-a{left:-8px;top:-46px}.br2-fl-b{right:-2px;top:276px}}
 @media (max-width:899px){.br2-fl-a{top:-30px}}
+
+/* v5: quote mark at the side, full-bleed swipe on mobile, stronger jewellery Buy Now */
+.br2-txt .q{position:relative;padding:0 34px}
+.br2-txt .q:before{position:absolute;display:block;left:-4px;top:-10px;height:auto;line-height:1;font-size:3.2rem;margin:0}
+.lightbox-theme-light:not(.lightbox-saree-colors) .lightbox-cart-actions .btn-buy-now:not(:disabled){background:linear-gradient(135deg,#7d3d33 0%,#a9633f 52%,#d1a042 100%);border-color:#b98a3e;color:#fff}
+.lightbox-theme-light:not(.lightbox-saree-colors) .lightbox-cart-actions .btn-buy-now:not(:disabled):hover{background:linear-gradient(135deg,#6a3129 0%,#965430 52%,#bf8f33 100%);color:#fff}
+@media (max-width:899px){.br2-track{margin:0 -32px;padding:0 32px;scroll-padding:0 32px}.br2-txt .q{padding:0 24px}.br2-txt .q:before{left:-2px;font-size:2.8rem}}
+
+/* Product photos slide sideways instead of fading */
+.lightbox-stage img{opacity:1;transform:translateX(100%);transition:transform .42s cubic-bezier(.4,0,.2,1)}
+.lightbox-stage img.pos-left{transform:translateX(-100%)}
+.lightbox-stage img.pos-right{transform:translateX(100%)}
+.lightbox-stage img.is-active{transform:translateX(0)}
+.lightbox-stage.is-zoomed img.is-active{transform:scale(2.2)}
+.lightbox-stage img{transform:translateX(calc(100% + 18px))}
+.lightbox-stage img.pos-left{transform:translateX(calc(-100% - 18px))}
+.lightbox-stage img.pos-right{transform:translateX(calc(100% + 18px))}
+.lightbox-stage img.is-active{transform:translateX(0)}
+.lightbox-stage.is-zoomed img.is-active{transform:scale(2.2)}

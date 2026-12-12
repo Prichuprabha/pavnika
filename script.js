@@ -2858,6 +2858,12 @@ function buildLightbox() {
   var thumbRail = document.getElementById('lightbox-thumb-rail');
   var state = { images: [], index: 0 };
 
+  function syncThumbs() {
+    thumbTrack.querySelectorAll('.thumb-item').forEach(function (t, i) { t.classList.toggle('is-active', i === state.index); });
+    var activeThumb = thumbTrack.querySelector('.thumb-item.is-active');
+    if (activeThumb) activeThumb.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  }
+
   function renderStage() {
     stage.classList.remove('is-zoomed');
     zoomEnabled = false;
@@ -2866,7 +2872,7 @@ function buildLightbox() {
       var img = document.createElement('img');
       img.src = src;
       img.alt = 'Saree view ' + (i + 1);
-      if (i === state.index) img.classList.add('is-active');
+      img.className = i === state.index ? 'is-active' : (i < state.index ? 'pos-left' : 'pos-right');
       stage.appendChild(img);
     });
 
@@ -2877,21 +2883,39 @@ function buildLightbox() {
 
     var multi = state.images.length > 1;
     thumbRail.style.display = multi ? 'flex' : 'none';
+    syncThumbs();
+  }
 
-    var activeThumb = thumbTrack.querySelector('.thumb-item.is-active');
-    if (activeThumb) activeThumb.scrollIntoView({ block: 'nearest' });
+  // Slides the photos sideways: the new one enters from the direction
+  // of travel while the current one leaves the opposite way.
+  function slideTo(newIdx, dir) {
+    var imgs = stage.querySelectorAll('img');
+    if (!imgs.length || newIdx === state.index || !imgs[newIdx] || imgs.length !== state.images.length) { state.index = newIdx; renderStage(); return; }
+    stage.classList.remove('is-zoomed');
+    zoomEnabled = false;
+    var inc = imgs[newIdx], out = imgs[state.index];
+    inc.style.transition = 'none';
+    inc.className = dir > 0 ? 'pos-right' : 'pos-left';
+    void inc.offsetWidth;
+    inc.style.transition = '';
+    state.index = newIdx;
+    imgs.forEach(function (im, i) {
+      im.style.transformOrigin = '';
+      if (im === inc) im.className = 'is-active';
+      else if (im === out) im.className = dir > 0 ? 'pos-left' : 'pos-right';
+      else im.className = i < newIdx ? 'pos-left' : 'pos-right';
+    });
+    syncThumbs();
   }
 
   function goTo(delta) {
     if (!state.images.length) return;
-    state.index = (state.index + delta + state.images.length) % state.images.length;
-    renderStage();
+    slideTo((state.index + delta + state.images.length) % state.images.length, delta);
   }
 
   function goToIndex(i) {
     if (i < 0 || i >= state.images.length) return;
-    state.index = i;
-    renderStage();
+    slideTo(i, i > state.index ? 1 : -1);
   }
 
   // Builds a short set of highlight tags from whatever fields this saree

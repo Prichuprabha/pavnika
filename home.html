@@ -43,7 +43,7 @@
 <!-- Fonts load without blocking the first paint (swap in when ready) -->
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="style.css?v=288">
+<link rel="stylesheet" href="style.css?v=291">
 <script>
 /* Start the banner list download right now (script.js picks up the same
    request later) and tell the browser to fetch the FIRST banner image
@@ -418,7 +418,7 @@
 </div>
 
 <script src="products-data.js"></script>
-<script src="script.js?v=286"></script>
+<script src="script.js?v=287"></script>
 <script src="chat-widget.js?v=3" defer></script>
-<script>(function(){document.querySelectorAll('.br2').forEach(function(s){var t=s.querySelector('.br2-track'),d=s.querySelectorAll('.br2-dot');if(!t)return;function cur(){var sl=t.children,i=0,m=1e9;for(var q=0;q<sl.length;q++){var df=Math.abs(sl[q].offsetLeft-t.offsetLeft-t.scrollLeft);if(df<m){m=df;i=q}}return i}function go(k){var n=t.children.length;k=(k+n)%n;t.scrollTo({left:t.children[k].offsetLeft-t.offsetLeft,behavior:'smooth'})}function sync(){var i=cur();d.forEach(function(x,k){x.classList.toggle('on',k===i)})}t.addEventListener('scroll',function(){clearTimeout(t._r);t._r=setTimeout(sync,60)},{passive:true});d.forEach(function(x,k){x.addEventListener('click',function(){go(k)})});var pv=s.querySelector('.br2-prev'),nx=s.querySelector('.br2-next');if(pv)pv.addEventListener('click',function(){go(cur()-1)});if(nx)nx.addEventListener('click',function(){go(cur()+1)})})})();</script></body>
+<script>(function(){document.querySelectorAll('.br2').forEach(function(s){var t=s.querySelector('.br2-track'),d=s.querySelectorAll('.br2-dot');if(!t)return;function cur(){var sl=t.children,i=0,m=1e9,tl=t.getBoundingClientRect().left+parseFloat(getComputedStyle(t).paddingLeft);for(var q=0;q<sl.length;q++){var df=Math.abs(sl[q].getBoundingClientRect().left-tl);if(df<m){m=df;i=q}}return i}function go(k){var n=t.children.length;k=(k+n)%n;t.scrollBy({left:t.children[k].getBoundingClientRect().left-(t.getBoundingClientRect().left+parseFloat(getComputedStyle(t).paddingLeft)),behavior:'smooth'})}function sync(){var i=cur();d.forEach(function(x,k){x.classList.toggle('on',k===i)})}t.addEventListener('scroll',function(){clearTimeout(t._r);t._r=setTimeout(sync,60)},{passive:true});d.forEach(function(x,k){x.addEventListener('click',function(){go(k)})});var pv=s.querySelector('.br2-prev'),nx=s.querySelector('.br2-next');if(pv)pv.addEventListener('click',function(){go(cur()-1)});if(nx)nx.addEventListener('click',function(){go(cur()+1)})})})();</script></body>
 </html>
