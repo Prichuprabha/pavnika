@@ -2903,8 +2903,10 @@ function buildLightbox() {
       im.style.transformOrigin = '';
       if (im === inc) im.className = 'is-active';
       else if (im === out) im.className = dir > 0 ? 'pos-left' : 'pos-right';
-      else im.className = i < newIdx ? 'pos-left' : 'pos-right';
+      else { im.style.transition = 'none'; im.className = i < newIdx ? 'pos-left' : 'pos-right'; }
     });
+    void stage.offsetWidth;
+    imgs.forEach(function (im) { if (im !== inc && im !== out) im.style.transition = ''; });
     syncThumbs();
   }
 
@@ -7988,14 +7990,14 @@ function initPinnedHero() {
       .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, data: d }; }); })
       .then(function (res) {
         if (!res.ok) {
-          document.getElementById('account-loading').textContent =
+          var _l=document.getElementById('account-loading');_l.className='acct-loading';_l.textContent =
             res.data.error || 'Could not load your account.';
           return;
         }
         render(res.data);
       })
       .catch(function () {
-        document.getElementById('account-loading').textContent =
+        var _l2=document.getElementById('account-loading');_l2.className='acct-loading';_l2.textContent =
           'Could not reach the server. Please check your connection and try again.';
       });
   };

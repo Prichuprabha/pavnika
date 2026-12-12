@@ -42,7 +42,7 @@
 <link rel="preconnect" href="https://storage.googleapis.com" crossorigin>
 <link rel="dns-prefetch" href="https://storage.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=291">
+<link rel="stylesheet" href="style.css?v=292">
 </head>
 <body>
 <header class="site-header">
@@ -88,7 +88,14 @@
 </header>
 <main class="account-wrap">
 
-  <div id="account-loading" class="acct-loading">Loading your account…</div>
+  <div id="account-loading" class="acct-skel" role="status" aria-label="Loading your account">
+    <div class="sk-ident"><i class="sk sk-circle"></i><div><i class="sk sk-line" style="width:90px"></i><i class="sk sk-line" style="width:210px;height:16px;margin-top:8px"></i></div></div>
+    <div class="sk-card"><i class="sk sk-line" style="width:140px;height:16px"></i><i class="sk sk-line" style="width:70%;margin-top:12px"></i><i class="sk sk-line" style="width:45%;margin-top:8px"></i></div>
+    <div class="sk-card"><div class="sk-tabs"><i class="sk sk-pill"></i><i class="sk sk-pill"></i></div>
+      <div class="sk-order"><i class="sk sk-thumb"></i><div style="flex:1"><i class="sk sk-line" style="width:55%;height:14px"></i><i class="sk sk-line" style="width:80%;margin-top:10px"></i><i class="sk sk-line" style="width:35%;margin-top:8px"></i></div></div>
+      <div class="sk-order"><i class="sk sk-thumb"></i><div style="flex:1"><i class="sk sk-line" style="width:50%;height:14px"></i><i class="sk sk-line" style="width:75%;margin-top:10px"></i><i class="sk sk-line" style="width:30%;margin-top:8px"></i></div></div></div>
+    <div class="sk-card sk-total"><div><i class="sk sk-line" style="width:130px;height:14px"></i><i class="sk sk-line" style="width:70px;margin-top:8px"></i></div><i class="sk sk-line" style="width:100px;height:22px"></i></div>
+  </div>
 
   <div id="account-content" style="display:none;">
 
@@ -236,7 +243,7 @@
 
 <script src="products-data.js"></script>
 <script src="jsbarcode.min.js"></script>
-<script src="script.js?v=287"></script>
+<script src="script.js?v=288"></script>
 <script src="chat-widget.js?v=3" defer></script>
 </body>
 </html>
