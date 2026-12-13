@@ -1,0 +1,100 @@
+[
+ {
+  "slug": "how-we-source-our-sarees",
+  "category": "behind-the-scenes",
+  "live": true,
+  "indexable": false,
+  "title": "How we choose every saree in Kancheepuram",
+  "intro": "We buy directly from weavers, visit every few months and check each saree ourselves before it is shipped to Dubai. Here is how it works.",
+  "author": "Saranya",
+  "date": "December 2026",
+  "readMinutes": 5,
+  "hero": {
+   "src": "/assets/journal/behind-scenes/cover.jpg",
+   "alt": "A weaver at work on a Kancheepuram silk loom"
+  },
+  "showSarees": true,
+  "body": [
+   {
+    "t": "p",
+    "x": "When you buy a saree from Pavnika, it has been chosen by us in person. We buy directly from weavers across Kancheepuram (also spelled Kanchipuram), look at every piece ourselves, and only then bring it to Dubai. This is how that works."
+   },
+   {
+    "t": "h2",
+    "x": "Straight from the weavers"
+   },
+   {
+    "t": "p",
+    "x": "There is no middle layer between you and the loom. We buy sarees directly from weavers across Kancheepuram, so we know who made each piece and can ask them about it. Buying this way also means we are not limited to what a wholesaler decides to send."
+   },
+   {
+    "t": "fig",
+    "src": "/assets/journal/behind-scenes/weaver-visit.jpg",
+    "alt": "Saranya meeting a weaver at his loom in Kancheepuram",
+    "caption": "A visit to a weaving household in Kancheepuram."
+   },
+   {
+    "t": "h2",
+    "x": "Visiting every three to six months"
+   },
+   {
+    "t": "p",
+    "x": "We travel to Kancheepuram at different intervals, usually every three to six months. Each trip is a chance to see new weaves, meet the weavers again and select pieces for the next collection. Because we buy in small batches, what you see in our catalogue is genuinely limited."
+   },
+   {
+    "t": "h2",
+    "x": "Every saree is checked in person"
+   },
+   {
+    "t": "p",
+    "x": "We see and verify each saree personally before we buy it. Nothing is bought from a photograph, and nothing is shipped to the UAE that we have not held in our own hands."
+   },
+   {
+    "t": "h3",
+    "x": "For pure Kancheepuram silk: the Silk Mark"
+   },
+   {
+    "t": "p",
+    "x": "When a saree is sold as pure Kancheepuram silk, the first thing we check is the Silk Mark. This is the label that certifies the silk is genuine, and we look for it before anything else."
+   },
+   {
+    "t": "h3",
+    "x": "For everything else: zari, silk, weight and feel"
+   },
+   {
+    "t": "p",
+    "x": "Not every saree we offer is pure Kancheepuram silk, and we are always clear about which is which. For these, we check the quality of the zari and the silk, the weight of the saree, and the feel of it in the hand. A good saree tells you a lot when you touch it: how the silk drapes, how the zari sits, how much it weighs when you lift it."
+   },
+   {
+    "t": "fig",
+    "src": "/assets/journal/behind-scenes/checking-zari.jpg",
+    "alt": "Saranya checking the silk and zari on the loom by hand",
+    "caption": "Checking the zari and silk by hand before we buy."
+   },
+   {
+    "t": "h2",
+    "x": "Asking where the silk and zari come from"
+   },
+   {
+    "t": "p",
+    "x": "For each saree, we talk to the weaver about where the silk and the zari were sourced. It is a simple question, but it tells us a great deal about the saree we are about to buy, and it is one we ask every time."
+   },
+   {
+    "t": "h2",
+    "x": "Beyond Kancheepuram"
+   },
+   {
+    "t": "p",
+    "x": "Kancheepuram is the heart of what we do, but it is not the only place we buy from. We also source sarees that are not pure Kancheepuram silk from weavers in other places, so that you have more weaves, colours and price points to choose from. Each is labelled for what it is, so you know exactly what you are buying."
+   },
+   {
+    "t": "h2",
+    "x": "From the weaver to your door in the UAE"
+   },
+   {
+    "t": "p",
+    "x": "Once a saree has passed our checks, it is shipped back to the UAE, photographed and listed with its true weave, fabric and colour. If you would like to see a saree in person or want help choosing, message us on WhatsApp or book an appointment. We are happy to help."
+   }
+  ]
+ }
+]
