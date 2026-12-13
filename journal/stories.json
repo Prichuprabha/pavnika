@@ -41,7 +41,12 @@
     ],
     "link": "/collections"
    }
-  ]
+  ],
+  "video": {
+   "src": "/assets/journal/stories/priya-arun/video.mp4",
+   "srcSmall": "/assets/journal/stories/priya-arun/video-sm.mp4",
+   "poster": "/assets/journal/stories/priya-arun/video-poster.jpg"
+  }
  },
  {
   "slug": "meera-karthik",

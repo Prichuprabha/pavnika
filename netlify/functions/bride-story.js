@@ -34,12 +34,18 @@ function videoHtml(st) {
   if (!v || !v.src) return '';
   const icoOn = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.3 5.7a9 9 0 0 1 0 12.6"/></svg>';
   const icoOff = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="m16 9.5 5 5m0-5-5 5"/></svg>';
-  return '<div class="bs-vid" id="bs-vid" role="button" tabindex="0" aria-label="Tap to turn the sound on or off"><video autoplay muted loop playsinline preload="metadata"' + (v.poster ? ' poster="' + esc(v.poster) + '"' : '') + '>' +
-    (v.srcSmall ? '<source src="' + esc(v.srcSmall) + '" type="video/mp4" media="(max-width: 700px)">' : '') +
-    '<source src="' + esc(v.src) + '" type="video/mp4"></video>' +
+  return '<div class="bs-vid" id="bs-vid" role="button" tabindex="0" aria-label="Tap to turn the sound on or off"><video muted loop playsinline preload="none"' + (v.poster ? ' poster="' + esc(v.poster) + '"' : '') +
+    ' data-src="' + esc(v.src) + '"' + (v.srcSmall ? ' data-sm="' + esc(v.srcSmall) + '"' : '') + '></video>' +
     '<span class="bs-vid-snd" aria-hidden="true"><span class="off">' + icoOff + '</span><span class="on">' + icoOn + '</span></span></div>' +
     (v.caption ? '<p class="bs-vid-cap">' + esc(v.caption) + '</p>' : '') +
-    '<script>(function(){var w=document.getElementById("bs-vid");if(!w)return;var v=w.querySelector("video");function t(){if(v.paused)v.play();v.muted=!v.muted;w.classList.toggle("is-sound",!v.muted)}w.addEventListener("click",t);w.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();t()}})})();</script>';
+    // Loads the video only when it is near the screen, pauses it when scrolled away,
+    // and on Data Saver / very slow connections waits for a tap.
+    '<script>(function(){var w=document.getElementById("bs-vid");if(!w)return;var v=w.querySelector("video"),c=navigator.connection||{},slow=c.saveData||/(^|-)2g$/.test(c.effectiveType||"");' +
+    'function load(){if(v.getAttribute("src"))return;var sm=window.matchMedia("(max-width:700px)").matches&&v.dataset.sm;v.src=sm?v.dataset.sm:v.dataset.src;v.load()}' +
+    'function play(){var r=v.play();if(r&&r.catch)r.catch(function(){})}' +
+    'function t(){if(!v.getAttribute("src")){load();play()}else if(v.paused)play();v.muted=!v.muted;w.classList.toggle("is-sound",!v.muted)}' +
+    'w.addEventListener("click",t);w.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();t()}});' +
+    'if("IntersectionObserver" in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){if(!slow||v.getAttribute("src")){load();play()}}else{v.pause()}})},{rootMargin:"300px 0px"}).observe(w)}else if(!slow){load();play()}})();</script>';
 }
 
 function chosenHtml(st) {
