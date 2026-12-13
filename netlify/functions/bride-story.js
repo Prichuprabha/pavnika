@@ -32,10 +32,14 @@ function heroHtml(st) {
 function videoHtml(st) {
   const v = st.video;
   if (!v || !v.src) return '';
-  return '<div class="bs-vid"><video autoplay muted loop playsinline preload="metadata"' + (v.poster ? ' poster="' + esc(v.poster) + '"' : '') + '>' +
+  const icoOn = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.3 5.7a9 9 0 0 1 0 12.6"/></svg>';
+  const icoOff = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="m16 9.5 5 5m0-5-5 5"/></svg>';
+  return '<div class="bs-vid" id="bs-vid" role="button" tabindex="0" aria-label="Tap to turn the sound on or off"><video autoplay muted loop playsinline preload="metadata"' + (v.poster ? ' poster="' + esc(v.poster) + '"' : '') + '>' +
     (v.srcSmall ? '<source src="' + esc(v.srcSmall) + '" type="video/mp4" media="(max-width: 700px)">' : '') +
     '<source src="' + esc(v.src) + '" type="video/mp4"></video>' +
-    (v.caption ? '<p class="bs-vid-cap">' + esc(v.caption) + '</p>' : '') + '</div>';
+    '<span class="bs-vid-snd" aria-hidden="true"><span class="off">' + icoOff + '</span><span class="on">' + icoOn + '</span></span></div>' +
+    (v.caption ? '<p class="bs-vid-cap">' + esc(v.caption) + '</p>' : '') +
+    '<script>(function(){var w=document.getElementById("bs-vid");if(!w)return;var v=w.querySelector("video");function t(){if(v.paused)v.play();v.muted=!v.muted;w.classList.toggle("is-sound",!v.muted)}w.addEventListener("click",t);w.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();t()}})})();</script>';
 }
 
 function chosenHtml(st) {

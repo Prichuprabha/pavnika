@@ -6940,3 +6940,12 @@ section.trust-strip{background:linear-gradient(180deg,#F6E7D6,#F9EEE2);border-to
 .bs-vid video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;background:#2b0d1a}
 .bs-vid-cap{text-align:center;font-family:var(--display);font-style:italic;color:var(--ink);opacity:.75;margin:10px 0 0}
 @media (max-width:880px){.bs-vid{width:calc(100% - 32px);margin:24px auto 26px}}
+/* Story video: same width as the photo row, tap anywhere for sound */
+.bs-vid{position:relative;width:auto;max-width:1100px;margin:34px auto 38px;padding:0 4px;cursor:pointer}
+.bs-vid video{border-radius:12px}
+.bs-vid-snd{position:absolute;right:20px;bottom:16px;width:40px;height:40px;border-radius:50%;background:rgba(20,6,12,.38);color:#fff;display:flex;align-items:center;justify-content:center;opacity:.7;pointer-events:none;transition:opacity .25s}
+.bs-vid:hover .bs-vid-snd{opacity:1}
+.bs-vid-snd .on{display:none}.bs-vid.is-sound .bs-vid-snd .on{display:flex}.bs-vid.is-sound .bs-vid-snd .off{display:none}
+.bs-vid-snd span{display:flex}
+.bs-vid-cap{max-width:1100px;margin-left:auto;margin-right:auto}
+@media (max-width:880px){.bs-vid{width:auto;margin:24px auto 26px;padding:0 4px}.bs-vid-snd{right:16px;bottom:12px;width:36px;height:36px}}
