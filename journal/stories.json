@@ -30,7 +30,7 @@
   "chosen": [
    {
     "kind": "Saree",
-    "code": "",
+    "code": "SU007",
     "name": "Pure Kanchipuram, Modern Floral Design",
     "soldOut": true,
     "text": "A pure silk Kanchipuram in a modern design: a floral gold body with a red border, featuring a floral motif. Part of our Sumangali series.",
@@ -48,9 +48,9 @@
   "live": true,
   "sample": true,
   "couple": "Meera & Karthik",
-  "place": "Abu Dhabi",
+  "place": "Dubai",
   "date": "December 2026",
-  "title": "An Abu Dhabi bride in orange and gold Kanchipuram silk",
+  "title": "A Dubai bride in orange and gold Kanchipuram silk",
   "quote": "From the first message to the last pleat, everything felt personal. I would choose Pavnika again in a heartbeat.",
   "paragraphs": [
    "This is sample text. Here we tell the story in the bride’s own words: how she found Pavnika, what she was looking for, and why she chose the warm orange and gold of her wedding saree.",
@@ -74,7 +74,7 @@
   "chosen": [
    {
     "kind": "Saree",
-    "code": "SU007",
+    "code": "SU017",
     "name": "Sumangali Pure Silk, Floral Design",
     "soldOut": true,
     "text": "Pure silk in a floral pattern with a traditional design, from our Sumangali series.",
