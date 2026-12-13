@@ -96,5 +96,197 @@
     "x": "Once a saree has passed our checks, it is shipped back to the UAE, photographed and listed with its true weave, fabric and colour. If you would like to see a saree in person or want help choosing, message us on WhatsApp or book an appointment. We are happy to help."
    }
   ]
+ },
+ {
+  "live": true,
+  "indexable": false,
+  "author": "Saranya",
+  "date": "December 2026",
+  "showSarees": true,
+  "slug": "the-story-of-kancheepuram-silk",
+  "category": "heritage",
+  "title": "The story of Kancheepuram silk",
+  "intro": "Where India's favourite wedding saree comes from, and why it is woven the way it is.",
+  "readMinutes": 5,
+  "hero": {
+   "src": "/assets/journal/tile-heritage.jpg",
+   "alt": "Kancheepuram silk sarees with gold zari borders"
+  },
+  "body": [
+   {
+    "t": "p",
+    "x": "Ask anyone in South India to name a wedding saree and the answer is almost always the same: a Kancheepuram silk. It is worn by brides, handed down from mothers to daughters and kept for the days that matter most. Here is a short look at where it comes from and why it is made the way it is."
+   },
+   {
+    "t": "h2",
+    "x": "A temple town and its looms"
+   },
+   {
+    "t": "p",
+    "x": "Kancheepuram (also spelled Kanchipuram or Kanjivaram) is a temple town in Tamil Nadu, on the banks of the Palar river. It is counted among India's seven sacred cities and was once the capital of the Pallava and Chola dynasties. Weaving grew up alongside its temples, and you can still see that in the sarees today."
+   },
+   {
+    "t": "p",
+    "x": "Tradition among the weaving families says they are descended from Sage Markandeya, described as the master weaver of the gods. It is a story passed down in the town rather than a written record, but it tells you how closely the craft is tied to devotion and ritual."
+   },
+   {
+    "t": "fig",
+    "src": "/assets/journal/journal-banner.jpg",
+    "alt": "Silk thread bobbins and a handloom in Kancheepuram",
+    "caption": "Silk thread wound on bobbins, ready for the loom."
+   },
+   {
+    "t": "h2",
+    "x": "Weavers who came and stayed"
+   },
+   {
+    "t": "p",
+    "x": "Over the centuries, weaving families moved to Kancheepuram and settled there, and each wave brought its own skills and designs. This is a large part of why the town's silk looks the way it does: the craft was built by many hands over a long time, not invented in a single moment."
+   },
+   {
+    "t": "h2",
+    "x": "Where the silk and zari come from"
+   },
+   {
+    "t": "p",
+    "x": "The weaving happens in Kancheepuram, but the raw materials are brought in. The mulberry silk yarn is generally sourced from Karnataka, and the zari (the metallic thread that gives the saree its glow) comes from Surat in Gujarat. Traditional zari is made of silver thread coated with gold, which is a big part of what makes a heavy Kancheepuram saree valuable."
+   },
+   {
+    "t": "h2",
+    "x": "Woven in parts and joined by hand"
+   },
+   {
+    "t": "p",
+    "x": "A Kancheepuram saree has a distinctive construction. The body and the border are woven separately, often in contrasting colours, and then interlocked so that the join is part of the weave rather than a seam. This is called the korvai technique, and the zigzag line where the pieces meet is often a sign of it. The pallu (the decorated end piece) is woven separately too and joined in the same way."
+   },
+   {
+    "t": "p",
+    "x": "Weaving this way is slow. Traditionally the loom uses more than one shuttle at the same time, and some designs need two people working together. A single saree can take days, and a richly worked one can take much longer."
+   },
+   {
+    "t": "h2",
+    "x": "The motifs, and what they mean"
+   },
+   {
+    "t": "p",
+    "x": "Many of the most loved designs come straight from the temple. Common border and body motifs include the rudraksham (inspired by rudraksha beads), the gopuram (the temple tower), the mayilkan (the eye of a peacock) and the kuyilkan (the eye of a koel). Checks, stripes and flowers are woven in too, and designs keep evolving, with newer, lighter weaves sitting alongside the traditional ones."
+   },
+   {
+    "t": "h2",
+    "x": "Protected as a Geographical Indication"
+   },
+   {
+    "t": "p",
+    "x": "Kancheepuram silk is registered as a Geographical Indication (GI) in India, with the registration dated 2005 to 2006. In simple terms, this means the name is protected: a saree sold as Kancheepuram silk is meant to have been made in and around Kancheepuram, using the traditional methods."
+   },
+   {
+    "t": "h2",
+    "x": "Why it still matters"
+   },
+   {
+    "t": "p",
+    "x": "Today, weavers in Kancheepuram work alongside power looms and cheaper imitations. That is one reason we buy directly from weaving households and check every piece ourselves, and why we label each saree clearly as pure Kancheepuram, semi Kancheepuram or soft silk. Buying handwoven silk keeps a living craft going, and it gives you a saree you can wear and pass on."
+   },
+   {
+    "t": "p",
+    "x": "If you would like to see more, our Saree Guide explains how to tell an authentic Kancheepuram silk saree from a copy."
+   }
+  ]
+ },
+ {
+  "live": true,
+  "indexable": false,
+  "author": "Saranya",
+  "date": "December 2026",
+  "showSarees": true,
+  "slug": "how-to-identify-an-authentic-kanchipuram-silk-saree",
+  "category": "saree-guide",
+  "title": "How to identify an authentic Kanchipuram silk saree",
+  "intro": "Six simple checks you can do yourself, and what each one tells you.",
+  "readMinutes": 4,
+  "hero": {
+   "src": "/assets/journal/tile-guide.jpg",
+   "alt": "Silk thread spools beside a Kancheepuram saree with a gold zari border"
+  },
+  "body": [
+   {
+    "t": "p",
+    "x": "A real Kancheepuram silk saree is an investment, and it is natural to want to be sure of what you are buying. There is no single perfect test, but a few simple checks, used together, tell you a great deal. Here is what we look at ourselves."
+   },
+   {
+    "t": "h2",
+    "x": "1. Look for the Silk Mark"
+   },
+   {
+    "t": "p",
+    "x": "The Silk Mark is a label issued by the Silk Mark Organisation of India (set up under the Central Silk Board) that certifies the fabric is made of pure natural silk. Look for the tag or label near the pallu or border. It is the quickest first check."
+   },
+   {
+    "t": "p",
+    "x": "One thing to keep in mind: the Silk Mark tells you the silk is pure. It does not, on its own, tell you that the saree was woven in Kancheepuram or that the zari is real. That is why it is the first check, not the only one."
+   },
+   {
+    "t": "h2",
+    "x": "2. Check how the border is joined"
+   },
+   {
+    "t": "p",
+    "x": "In a traditional Kancheepuram saree, the body and the border are woven separately and interlocked in the korvai technique, so the join is woven into the saree rather than stitched. The line where they meet often has a small zigzag. If the border looks simply sewn on, ask more questions."
+   },
+   {
+    "t": "h2",
+    "x": "3. Look closely at the zari"
+   },
+   {
+    "t": "p",
+    "x": "Traditional zari is silver thread coated with gold, and it has a soft, warm glow. Imitation zari made from plastic or polyester with a metallic coating tends to look very bright or flat and can feel stiff or scratchy. Because the gold and silver content varies from saree to saree, the zari is also one of the main things that decides the price."
+   },
+   {
+    "t": "p",
+    "x": "You may read about scratching or burning the zari to test it. We would not recommend this: it can damage your saree and it is not a reliable test at home. If the zari matters to you, ask the seller what it is made of."
+   },
+   {
+    "t": "h2",
+    "x": "4. Feel the weight and the drape"
+   },
+   {
+    "t": "p",
+    "x": "Pure silk feels smooth and soft, and a good Kancheepuram saree has a noticeable weight when you lift it, because of the silk and the zari. It should fall in rich folds rather than feel thin or slippery. Comparing two sarees side by side in your hands teaches you more than any description."
+   },
+   {
+    "t": "h2",
+    "x": "5. Turn it over"
+   },
+   {
+    "t": "p",
+    "x": "On a handwoven saree, the back of the border and motifs usually shows small floating threads where the zari passes behind the fabric, and the pattern is very slightly uneven in places. A machine-made saree tends to look perfectly identical on the front and clean on the back. Neither is a guarantee on its own, but it is a useful clue."
+   },
+   {
+    "t": "h2",
+    "x": "6. Ask where it was made, and what it is called"
+   },
+   {
+    "t": "p",
+    "x": "A trustworthy seller can tell you where the saree was woven, what the silk and zari are, and whether it is pure Kancheepuram silk, semi silk or soft silk. Kancheepuram silk also has a Geographical Indication (GI) registration, which protects the name for sarees made in the region."
+   },
+   {
+    "t": "fig",
+    "src": "/assets/journal/behind-scenes/checking-zari.jpg",
+    "alt": "Saranya checking the silk and zari on the loom by hand",
+    "caption": "We check the zari and silk by hand before we buy."
+   },
+   {
+    "t": "h2",
+    "x": "How we do it at Pavnika"
+   },
+   {
+    "t": "p",
+    "x": "We buy directly from weavers, look at every saree ourselves, and talk to the weaver about where the silk and the zari come from. Every saree is then listed for what it actually is, so you always know whether you are looking at pure Kancheepuram, semi Kancheepuram or soft silk."
+   },
+   {
+    "t": "p",
+    "x": "If you are unsure about a saree, message us on WhatsApp or book an appointment and we will walk you through it."
+   }
+  ]
  }
 ]
