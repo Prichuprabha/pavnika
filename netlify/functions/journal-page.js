@@ -79,7 +79,7 @@ function articlePage(a) {
   const others = live().filter(function (x) { return x.slug !== a.slug && x.category === a.category; }).slice(0, 3);
   const more = others.length ? '<section class="jh-more"><h2>More from ' + esc(c.name) + '</h2><div class="jh-grid">' + others.map(card).join('') + '</div></section>' : '';
   const shop = a.showSarees === false ? '' : '<section class="ja-shop"><h2>Sarees from our latest selection</h2><div class="ja-shop-grid"></div><div class="ja-shop-cta"><a href="/collections" class="jx-btn">Browse all sarees &rarr;</a></div></section>' + SHUFFLE;
-  const body = '<article class="ja"><div class="ja-wrap"><nav class="ja-crumbs"><a href="/journal">The Pavnika Saree Journal</a> <span>/</span> <a href="/journal/' + esc(a.category) + '">' + esc(c.name) + '</a></nav>' +
+  const body = '<article class="ja"><div class="ja-wrap"><nav class="ja-crumbs"><a href="/journal">The Pavnika Saree Journal</a> <span>/</span> <a href="/journal/' + esc(a.category) + '">' + esc(c.name) + '</a> <span>/</span> <span class="cur">' + esc(a.title) + '</span></nav>' +
     '<header class="ja-head"><span class="ja-tag">' + esc(c.tag || c.name) + '</span><h1>' + esc(a.title) + '</h1><p class="ja-intro">' + esc(a.intro) + '</p><span class="ja-meta">' + meta + '</span></header>' +
     (a.hero && a.hero.src ? '<img class="ja-hero" src="' + esc(a.hero.src) + '" alt="' + esc(a.hero.alt) + '" width="1503" height="1046">' : '') +
     '<div class="ja-body">' + (a.body || []).map(blockHtml).join('\n') + '</div>' + shop +
