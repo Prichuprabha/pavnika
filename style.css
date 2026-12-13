@@ -6668,6 +6668,8 @@ section.trust-strip{background:linear-gradient(180deg,#F6E7D6,#F9EEE2);border-to
 .ja-intro{font-family:var(--display);font-style:italic;font-size:1.3rem;line-height:1.5;color:var(--ink);margin:0 0 14px}
 .ja-meta{font-size:.78rem;color:var(--gold);letter-spacing:.05em}
 .ja .ph.ja-hero{aspect-ratio:16/9;border-radius:14px;margin:0 0 36px}
+.ja img.ja-hero{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:14px;margin:0 0 36px}
+.ja-body figure img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:12px}
 .ja-body{font-size:1.05rem;line-height:1.85;color:var(--ink)}
 .ja-body h2{font-family:var(--display);font-weight:500;font-size:2rem;margin:42px 0 10px;color:var(--green-deep)}
 .ja-body h3{font-family:var(--display);font-weight:500;font-size:1.5rem;margin:28px 0 8px;color:var(--green-deep)}
