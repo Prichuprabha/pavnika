@@ -44,7 +44,7 @@ function videoHtml(st) {
     'function load(){if(v.getAttribute("src"))return;var sm=window.matchMedia("(max-width:700px)").matches&&v.dataset.sm;v.src=sm?v.dataset.sm:v.dataset.src;v.load()}' +
     'function play(){var r=v.play();if(r&&r.catch)r.catch(function(){})}' +
     'var ft;function fade(to,ms,done){clearInterval(ft);var from=v.volume,n=Math.max(1,Math.round(ms/40)),i=0;if(from===to){done&&done();return}ft=setInterval(function(){i++;try{v.volume=Math.min(1,Math.max(0,from+(to-from)*i/n))}catch(x){}if(i>=n){clearInterval(ft);done&&done()}},40)}' +
-    'function t(){if(!v.getAttribute("src")){load();play()}else if(v.paused)play();if(v.muted){v.volume=0;v.muted=false;fade(1,500)}else{fade(0,350,function(){v.muted=true;v.volume=1})}w.classList.toggle("is-sound",v.muted)}' +
+    'function t(){if(!v.getAttribute("src")){load();play()}else if(v.paused)play();var on=v.muted;if(on){v.volume=0;v.muted=false;fade(1,500)}else{fade(0,350,function(){v.muted=true;v.volume=1})}w.classList.toggle("is-sound",on)}' +
     'w.addEventListener("click",t);w.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();t()}});' +
     'if("IntersectionObserver" in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){if(!slow||v.getAttribute("src")){load();play();if(!v.muted){v.volume=0;fade(1,600)}}}else if(!v.paused){if(v.muted)v.pause();else fade(0,500,function(){v.pause()})}})},{rootMargin:"300px 0px"}).observe(w)}else if(!slow){load();play()}})();</script>';
 }
