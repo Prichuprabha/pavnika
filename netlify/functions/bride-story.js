@@ -21,8 +21,8 @@ function notFound() {
 
 function heroHtml(st) {
   const h = st.hero || {};
-  const bg = h.image ? ' style="background-image:url(' + esc(h.image) + ')' + (h.position ? ';background-position:' + esc(h.position) : '') + '"' : '';
-  const meta = [st.place, st.date].filter(Boolean).map(esc).join(' &nbsp;&middot;&nbsp; ') + (st.sample ? ' &nbsp;&middot;&nbsp; sample story' : '');
+  const bg = h.image ? ' style="--bh-img:url(' + esc(h.image) + ');--bh-img-m:url(' + esc(h.imageMobile || h.image) + ')' + (h.position ? ';background-position:' + esc(h.position) : '') + '"' : '';
+  const meta = [st.place ? st.place + ' Bride' : '', st.date].filter(Boolean).map(esc).join(' &nbsp;&middot;&nbsp; ') + (st.sample ? ' &nbsp;&middot;&nbsp; sample story' : '');
   return '<header class="bh"' + bg + '><div class="bh-in"><div class="tag">Pavnika Brides</div><h1>' + esc(st.couple) +
     '</h1><p>' + esc(st.title) + '</p><div class="meta">' + meta + '</div></div></header>';
 }
@@ -62,7 +62,7 @@ function moreHtml(st) {
   if (!others.length) return '';
   const cards = others.map(function (o) {
     return '<a class="bs-card" href="/journal/bride/' + esc(o.slug) + '"><div class="im"><img src="' + esc((o.collage || o.gallery || [])[0]) + '" alt="" loading="lazy"></div><span class="k">Pavnika Brides</span><h5>' +
-      esc(o.couple) + '</h5><span>' + esc(o.place) + ' Wedding</span></a>';
+      esc(o.couple) + '</h5><span>' + esc(o.place) + ' Bride</span></a>';
   }).join('');
   return '<section class="bs-more"><h2>More Bride Stories</h2><div class="bs-more-wrap"><button type="button" class="bs-arrow prev" aria-label="Previous stories" disabled>&#8249;</button><div class="bs-more-g" id="bs-more-g">' + cards +
     '</div><button type="button" class="bs-arrow next" aria-label="Next stories">&#8250;</button></div></section>' +

@@ -5,15 +5,17 @@
   "sample": true,
   "couple": "Priya & Arun",
   "place": "Dubai",
-  "date": "December 2026",
-  "title": "A Dubai wedding in Sumangali Kanchipuram silk",
+  "date": "April 2026",
+  "title": "A Dubai bride in Sumangali Kanchipuram silk",
   "quote": "I wanted something traditional but not heavy. The saree Saranya suggested was perfect, and so many people asked where it was from.",
   "paragraphs": [
    "This is sample text. Here we tell the story in the bride’s own words: how she found Pavnika, what she was looking for, why she chose this colour and weave, and how the day went. A few short paragraphs are plenty.",
    "A second paragraph can mention the occasion, the jewellery she paired it with, and a moment she remembers best."
   ],
   "hero": {
-   "image": "/assets/journal/bride-sample-hero.jpg"
+   "image": "/assets/journal/stories/priya-arun/hero.jpg",
+   "imageMobile": "/assets/journal/stories/priya-arun/hero-m.jpg",
+   "position": "center 30%"
   },
   "collage": [
    "/assets/journal/bride-sample-2.jpg",
@@ -28,29 +30,16 @@
   "chosen": [
    {
     "kind": "Saree",
-    "code": "SU007",
-    "name": "Sumangali Pure Kanchipuram",
+    "code": "",
+    "name": "Pure Kanchipuram, Modern Floral Design",
     "soldOut": true,
-    "text": "A traditional floral design in yellow and gold, finished with a bold Rani Pink border. Woven in pure Kanchipuram silk.",
+    "text": "A pure silk Kanchipuram in a modern design: a floral gold body with a red border, featuring a floral motif. Part of our Sumangali series.",
     "images": [
-     "/assets/journal/chosen-1.jpg",
-     "/assets/journal/chosen-2.jpg",
-     "/assets/journal/chosen-3.jpg"
+     "/assets/journal/stories/priya-arun/saree-1.jpg",
+     "/assets/journal/stories/priya-arun/saree-2.jpg",
+     "/assets/journal/stories/priya-arun/saree-3.jpg"
     ],
     "link": "/collections"
-   },
-   {
-    "kind": "Jewellery",
-    "code": "JS001",
-    "name": "Temple Jewellery Set",
-    "soldOut": false,
-    "text": "A temple-design set in golden tones, worn with the saree for the ceremony.",
-    "images": [
-     "/assets/journal/jewel-sample-1.jpg",
-     "/assets/journal/jewel-sample-2.jpg",
-     "/assets/journal/jewel-sample-3.jpg"
-    ],
-    "link": "/jewellery-accessories"
    }
   ]
  },
@@ -61,20 +50,21 @@
   "couple": "Meera & Karthik",
   "place": "Abu Dhabi",
   "date": "December 2026",
-  "title": "An Abu Dhabi wedding in orange and gold Kanchipuram silk",
+  "title": "An Abu Dhabi bride in orange and gold Kanchipuram silk",
   "quote": "From the first message to the last pleat, everything felt personal. I would choose Pavnika again in a heartbeat.",
   "paragraphs": [
    "This is sample text. Here we tell the story in the bride’s own words: how she found Pavnika, what she was looking for, and why she chose the warm orange and gold of her wedding saree.",
    "A second paragraph can mention the jewellery, the blouse she designed, and the moment she remembers best from the day."
   ],
   "hero": {
-   "image": "/assets/journal/stories/meera-karthik/photo-1.jpg",
-   "position": "center 26%"
+   "image": "/assets/journal/stories/meera-karthik/hero.jpg",
+   "imageMobile": "/assets/journal/stories/meera-karthik/hero-m.jpg",
+   "position": "center 30%"
   },
   "collage": [
    "/assets/journal/stories/meera-karthik/photo-1.jpg",
    "/assets/journal/stories/meera-karthik/photo-2.jpg",
-   "/assets/journal/stories/meera-karthik/detail-3.jpg"
+   "/assets/journal/stories/meera-karthik/detail-1.jpg"
   ],
   "gallery": [
    "/assets/journal/stories/meera-karthik/photo-1.jpg",
@@ -84,14 +74,14 @@
   "chosen": [
    {
     "kind": "Saree",
-    "code": "SAMPLE",
-    "name": "Orange & Gold Kanchipuram Silk",
+    "code": "SU007",
+    "name": "Sumangali Pure Silk, Floral Design",
     "soldOut": true,
-    "text": "A rich orange silk woven all over with gold zari, finished with a deep red border. Sample text for this story.",
+    "text": "Pure silk in a floral pattern with a traditional design, from our Sumangali series.",
     "images": [
-     "/assets/journal/stories/meera-karthik/photo-2.jpg",
-     "/assets/journal/stories/meera-karthik/detail-2.jpg",
-     "/assets/journal/stories/meera-karthik/detail-4.jpg"
+     "/assets/journal/stories/meera-karthik/saree-1.jpg",
+     "/assets/journal/stories/meera-karthik/saree-2.jpg",
+     "/assets/journal/stories/meera-karthik/saree-3.jpg"
     ],
     "link": "/collections"
    }
