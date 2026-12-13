@@ -71,8 +71,13 @@ function moreHtml(st) {
     return '<a class="bs-card" href="/journal/bride/' + esc(o.slug) + '"><div class="im"><img src="' + esc((o.collage || o.gallery || [])[0]) + '" alt="" loading="lazy"></div><span class="k">Pavnika Brides</span><h5>' +
       esc(o.couple) + '</h5><span>' + esc(o.place) + ' Bride</span></a>';
   }).join('');
+  // "coming soon" placeholders while there are fewer than 4 live stories in total
+  const total = STORIES.filter(function (x) { return x.live !== false; }).length;
+  const ico = '<svg viewBox="0 0 64 52" fill="none" aria-hidden="true"><rect x="3" y="3" width="58" height="46" rx="8" stroke="#fbf1e8" stroke-width="5"/><circle cx="21" cy="19" r="5.5" fill="#fbf1e8"/><path d="M6 44l17-17 10 10 8-8 17 17z" fill="#fbf1e8"/></svg>';
+  const ph = '<div class="bs-card skx" aria-hidden="true"><div class="im">' + ico + '</div><span class="k">Pavnika Brides</span><h5>More stories</h5><span class="q">Coming soon</span></div>';
+  const phs = new Array(Math.max(0, Math.min(2, 4 - total)) + 1).join(ph);
   return '<section class="bs-more"><h2>More Bride Stories</h2><div class="bs-more-wrap"><button type="button" class="bs-arrow prev" aria-label="Previous stories" disabled>&#8249;</button><div class="bs-more-g" id="bs-more-g">' + cards +
-    '</div><button type="button" class="bs-arrow next" aria-label="Next stories">&#8250;</button></div></section>' +
+    phs + '</div><button type="button" class="bs-arrow next" aria-label="Next stories">&#8250;</button></div></section>' +
     '<script>(function(){var g=document.getElementById(\'bs-more-g\');if(!g)return;var w=g.parentNode,p=w.querySelector(\'.prev\'),n=w.querySelector(\'.next\');function u(){p.disabled=g.scrollLeft<4;n.disabled=g.scrollLeft+g.clientWidth>=g.scrollWidth-4}function step(){var c=g.querySelector(\'.bs-card\');return c?c.getBoundingClientRect().width+26:300}p.addEventListener(\'click\',function(){g.scrollBy({left:-step(),behavior:\'smooth\'})});n.addEventListener(\'click\',function(){g.scrollBy({left:step(),behavior:\'smooth\'})});g.addEventListener(\'scroll\',u,{passive:true});window.addEventListener(\'resize\',u);u()})();</script>';
 }
 
