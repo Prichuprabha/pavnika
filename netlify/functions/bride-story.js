@@ -1,0 +1,99 @@
+// netlify/functions/bride-story.js
+//
+// GET /journal/bride/<slug>   (routed here by _redirects)
+//
+// One shared page layout for every bride story. The stories themselves
+// live in journal/stories.json (one entry per bride), so adding or
+// editing a story never means copying or touching an HTML page.
+
+const SHELL = require('./_story-shell');
+const STORIES = require('../../journal/stories.json');
+
+function esc(s) {
+  return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+function html(status, body, extra) {
+  return { statusCode: status, headers: Object.assign({ 'Content-Type': 'text/html; charset=utf-8' }, extra || {}), body };
+}
+function notFound() {
+  return html(404, '<!doctype html><meta charset="utf-8"><title>Story not found</title><p style="font-family:sans-serif;padding:40px">We couldn’t find that story. <a href="/journal">Back to the Journal</a></p>', { 'Cache-Control': 'no-store' });
+}
+
+function heroHtml(st) {
+  const h = st.hero || {};
+  const bg = h.image ? ' style="background-image:url(' + esc(h.image) + ')' + (h.position ? ';background-position:' + esc(h.position) : '') + '"' : '';
+  const meta = [st.place, st.date].filter(Boolean).map(esc).join(' &nbsp;&middot;&nbsp; ') + (st.sample ? ' &nbsp;&middot;&nbsp; sample story' : '');
+  return '<header class="bh"' + bg + '><div class="bh-in"><div class="tag">Pavnika Brides</div><h1>' + esc(st.couple) +
+    '</h1><p>' + esc(st.title) + '</p><div class="meta">' + meta + '</div></div></header>';
+}
+
+// Optional: shown only when a story has a "video" entry, so stories
+// without one have no empty space.
+function videoHtml(st) {
+  const v = st.video;
+  if (!v || !v.src) return '';
+  return '<div class="bs-vid"><video autoplay muted loop playsinline preload="metadata"' + (v.poster ? ' poster="' + esc(v.poster) + '"' : '') + '>' +
+    (v.srcSmall ? '<source src="' + esc(v.srcSmall) + '" type="video/mp4" media="(max-width: 700px)">' : '') +
+    '<source src="' + esc(v.src) + '" type="video/mp4"></video>' +
+    (v.caption ? '<p class="bs-vid-cap">' + esc(v.caption) + '</p>' : '') + '</div>';
+}
+
+function chosenHtml(st) {
+  const rows = (st.chosen || []).map(function (c) {
+    const im = c.images || [];
+    const pill = c.soldOut ? '<span class="bsc-pill">Sold out</span>' : '';
+    return '<div class="bsc-row"><div class="bsc-main"><img src="' + esc(im[0]) + '" alt="" loading="lazy"></div>' +
+      '<div class="bsc-side"><div><img src="' + esc(im[1]) + '" alt="" loading="lazy"></div><div><img src="' + esc(im[2]) + '" alt="" loading="lazy"></div></div>' +
+      '<div class="bsc-tx"><span class="k">' + esc(c.kind) + (c.code && c.code !== 'SAMPLE' ? ' &middot; ' + esc(c.code) : '') + '</span><h4>' + esc(c.name) + '</h4>' + pill +
+      '<p>' + esc(c.text) + '</p><a class="more" href="' + esc(c.link || '/collections') + '">See similar &rarr;</a></div></div>';
+  });
+  if (!rows.length) return '';
+  return '<section class="bs-chosen" style="padding:52px 20px"><h2>The Saree She Chose</h2><p class="sub">The pieces from Pavnika she wore on the day</p><div class="bsc">' +
+    rows.join('<div class="bsc-div">&#10086;</div>') +
+    '</div><p class="note">Love what you see? <a href="/collections">Browse our current sarees</a> or <a href="https://wa.me/971526630307" target="_blank" rel="noopener">message us on WhatsApp</a> and we will help you choose.</p></section>';
+}
+
+function moreHtml(st) {
+  const others = STORIES.filter(function (x) { return x.slug !== st.slug && x.live !== false; });
+  if (!others.length) return '';
+  const cards = others.map(function (o) {
+    return '<a class="bs-card" href="/journal/bride/' + esc(o.slug) + '"><div class="im"><img src="' + esc((o.collage || o.gallery || [])[0]) + '" alt="" loading="lazy"></div><span class="k">Pavnika Brides</span><h5>' +
+      esc(o.couple) + '</h5><span>' + esc(o.place) + ' Wedding</span></a>';
+  }).join('');
+  return '<section class="bs-more"><h2>More Bride Stories</h2><div class="bs-more-wrap"><button type="button" class="bs-arrow prev" aria-label="Previous stories" disabled>&#8249;</button><div class="bs-more-g" id="bs-more-g">' + cards +
+    '</div><button type="button" class="bs-arrow next" aria-label="Next stories">&#8250;</button></div></section>' +
+    '<script>(function(){var g=document.getElementById(\'bs-more-g\');if(!g)return;var w=g.parentNode,p=w.querySelector(\'.prev\'),n=w.querySelector(\'.next\');function u(){p.disabled=g.scrollLeft<4;n.disabled=g.scrollLeft+g.clientWidth>=g.scrollWidth-4}function step(){var c=g.querySelector(\'.bs-card\');return c?c.getBoundingClientRect().width+26:300}p.addEventListener(\'click\',function(){g.scrollBy({left:-step(),behavior:\'smooth\'})});n.addEventListener(\'click\',function(){g.scrollBy({left:step(),behavior:\'smooth\'})});g.addEventListener(\'scroll\',u,{passive:true});window.addEventListener(\'resize\',u);u()})();</script>';
+}
+
+exports.handler = async function (event) {
+  let slug = ((event.queryStringParameters || {}).slug || '').trim();
+  if (!slug || slug === ':slug') {
+    const m = String(event.rawUrl || event.path || '').match(/\/journal\/bride\/([^/?#]+)/);
+    slug = m ? decodeURIComponent(m[1]).trim() : '';
+  }
+  if (!slug || !/^[a-z0-9-]+$/i.test(slug)) return notFound();
+  const st = STORIES.find(function (x) { return x.slug.toLowerCase() === slug.toLowerCase() && x.live !== false; });
+  if (!st) return notFound();
+
+  const canon = 'https://pavnika.ae/journal/bride/' + st.slug;
+  const titleText = st.couple + ': ' + st.title + (st.sample ? ' (sample)' : '') + ' | The Pavnika Saree Journal';
+  const desc = (st.quote || st.title || '').slice(0, 160);
+  const robots = st.indexable ? '' : '<meta name="robots" content="noindex,nofollow">';
+  const ld = '<script type="application/ld+json">' + JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'Article', headline: st.couple + ': ' + st.title, description: desc,
+    author: { '@type': 'Organization', name: 'Pavnika by Saranya' }, publisher: { '@type': 'Organization', name: 'Pavnika by Saranya' },
+    mainEntityOfPage: canon
+  }).replace(/</g, '\\u003c') + '</script>';
+
+  const head = SHELL.HEAD.replace('{{TITLE}}', esc(titleText)).replace('{{DESC}}', esc(desc)).replace('{{CANON}}', esc(canon)).replace('{{LD}}', ld).replace('{{ROBOTS}}', robots);
+
+  const paras = (st.paragraphs || []).map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('');
+  const gal = (st.gallery || []).map(function (src, i) { return '<figure class="tall"><img src="' + esc(src) + '" alt=""' + (i ? ' loading="lazy"' : '') + '></figure>'; }).join('');
+  const body = heroHtml(st) +
+    '<section class="bs"><div class="bs-wrap"><div class="bs-crumbs"><a href="/journal">The Pavnika Saree Journal</a> / <a href="/journal#brides">Pavnika Brides</a></div>' +
+    '<p class="bs-lead">&ldquo;' + esc(st.quote) + '&rdquo;</p>' + paras + '</div>' + videoHtml(st) + '<div class="bs-gal">' + gal + '</div></section>' +
+    chosenHtml(st) + moreHtml(st) +
+    '<section class="bs-cta"><h3>Wore Pavnika on your wedding day?</h3><p>We would love to feature you and your saree.</p><a class="b" href="https://wa.me/971526630307?text=Hi%20Pavnika%2C%20I%27d%20love%20to%20share%20my%20wedding%20photos" target="_blank" rel="noopener">Share your wedding photos</a></section>';
+
+  return html(200, head + '\n' + body + '\n' + SHELL.FOOT, { 'Netlify-CDN-Cache-Control': 'public, s-maxage=300, stale-while-revalidate=300', 'Cache-Control': 'public, max-age=0, must-revalidate' });
+};

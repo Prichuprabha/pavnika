@@ -6928,3 +6928,15 @@ section.trust-strip{background:linear-gradient(180deg,#F6E7D6,#F9EEE2);border-to
 .sk-order{display:flex;gap:14px;padding:12px 0;border-top:1px solid rgba(120,90,80,.10)}
 .sk-total{display:flex;justify-content:space-between;align-items:center}
 @media (prefers-reduced-motion:reduce){.sk{animation:none}}
+
+/* Bride story hero with a looping video behind the title */
+.bh{overflow:hidden}
+.bh-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%;z-index:0}
+.bh-has-video:before{z-index:1}
+.bh-has-video .bh-in{z-index:2}
+@media (prefers-reduced-motion:reduce){.bh-video{display:none}}
+/* Optional story video, between the text and the photos */
+.bs-vid{width:min(92%,980px);margin:34px auto 38px}
+.bs-vid video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;background:#2b0d1a}
+.bs-vid-cap{text-align:center;font-family:var(--display);font-style:italic;color:var(--ink);opacity:.75;margin:10px 0 0}
+@media (max-width:880px){.bs-vid{width:calc(100% - 32px);margin:24px auto 26px}}
