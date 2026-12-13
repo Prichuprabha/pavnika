@@ -288,5 +288,21 @@
     "x": "If you are unsure about a saree, message us on WhatsApp or book an appointment and we will walk you through it."
    }
   ]
+ },
+ {
+  "live": false,
+  "soon": true,
+  "category": "saree-guide",
+  "slug": "pure-silk-vs-semi-silk",
+  "title": "Pure silk vs semi silk: what is the difference?",
+  "intro": "Price, drape and feel, and how to choose."
+ },
+ {
+  "live": false,
+  "soon": true,
+  "category": "saree-guide",
+  "slug": "how-to-choose-a-bridal-kanchipuram-saree",
+  "title": "How to choose a bridal Kanchipuram saree",
+  "intro": "Colour, weight and border, explained calmly."
  }
 ]

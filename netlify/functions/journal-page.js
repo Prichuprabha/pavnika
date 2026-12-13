@@ -38,6 +38,11 @@ function card(a) {
   return '<a class="jh-card" href="/journal/' + esc(a.slug) + '"><div class="im"><img src="' + esc(a.hero && a.hero.src) + '" alt="' + esc(a.hero && a.hero.alt) + '" loading="lazy"></div>' +
     '<span class="k">' + esc(c.tag || '') + '</span><h3>' + esc(a.title) + '</h3><p>' + esc(a.intro) + '</p><span class="r">Read the story &rarr;</span></a>';
 }
+function soonCards(cat) {
+  return ARTICLES.filter(function (a) { return a.soon === true && a.live === false && a.category === cat; }).map(function (a) {
+    return '<div class="jh-card skx soon" aria-hidden="true"><div class="im">' + PH_ICO + '</div><span class="k">' + esc((CATS[cat] || {}).tag || '') + '</span><h3>' + esc(a.title) + '</h3><p>' + esc(a.intro) + '</p><span class="r">Coming soon</span></div>';
+  });
+}
 function placeholders(n) {
   let s = '';
   for (let i = 0; i < n; i++) s += '<div class="jh-card skx" aria-hidden="true"><div class="im">' + PH_ICO + '</div><span class="k">Coming soon</span><h3>More stories on their way</h3></div>';
@@ -47,9 +52,10 @@ function placeholders(n) {
 function hubPage(slug) {
   const c = CATS[slug];
   const list = live().filter(function (a) { return a.category === slug; });
+  const soon = soonCards(slug);
   const body = '<article class="ja jh"><div class="jh-wrap"><nav class="ja-crumbs"><a href="/journal">The Pavnika Saree Journal</a> <span>/</span> <span>' + esc(c.name) + '</span></nav>' +
     '<header class="ja-head"><span class="ja-tag">The Pavnika Saree Journal</span><h1>' + esc(c.name) + '</h1><p class="ja-intro">' + esc(c.intro) + '</p></header>' +
-    '<div class="jh-grid">' + list.map(card).join('') + placeholders(Math.max(0, 3 - list.length)) + '</div>' +
+    '<div class="jh-grid">' + list.map(card).join('') + soon.join('') + placeholders(Math.max(0, 3 - list.length - soon.length)) + '</div>' +
     '<section class="ja-more"><a href="/journal" class="jx-link">&larr; Back to the Journal</a></section></div></article>';
   return page(c.name + ' | The Pavnika Saree Journal', c.intro, 'https://pavnika.ae/journal/' + slug, NOINDEX, '', body);
 }
