@@ -3543,7 +3543,7 @@ window.PRODUCTS = [
     "note": "",
     "price": 345,
     "salePrice": null,
-    "sold": false,
+    "sold": true,
     "occasions": [
       "Bridal",
       "Wedding Guest",
@@ -3561,7 +3561,8 @@ window.PRODUCTS = [
       "https://pavnika.ae/assets/products/BB013-6.jpg",
       "https://pavnika.ae/assets/products/BB013-7.jpg"
     ],
-    "image": "https://pavnika.ae/assets/products/BB013-1.jpg"
+    "image": "https://pavnika.ae/assets/products/BB013-1.jpg",
+    "soldAt": "2026-12-14T15:51:51.149Z"
   },
   {
     "id": "BB012",
