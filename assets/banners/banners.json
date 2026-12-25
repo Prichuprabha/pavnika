@@ -1,13 +1,14 @@
 [
   {
-    "image": "banner-v2-1.jpg",
+    "image": "banner-v3-1.jpg",
     "mobileImage": "banner-v2-1-mobile.jpg",
     "link": "collections.html",
     "hideText": false,
-    "eyebrow": "AUTHENTIC KANCHIPURAM SILK",
-    "heading": "Hand-selected in Kancheepuram. Curated for Dubai.",
-    "description": "",
-    "seconds": 5
+    "eyebrow": "PREMIUM KANCHEEPURAM SILK",
+    "heading": "Authentic Kancheepuram silk sarees, now in Dubai.",
+    "description": "Hand-selected in Kancheepuram, woven in real zari.",
+    "seconds": 8,
+    "fade": true
   },
   {
     "image": "jewl_banner.jpg",
@@ -16,28 +17,31 @@
     "hideText": false,
     "eyebrow": "JEWELLERY & ACCESSORIES",
     "heading": "The finishing touch, for every occasion.",
-    "description": "Pavnika by Saranya brings handpicked fashion jewellery and accessories to the UAE — temple-inspired necklaces, statement earrings, and long harams designed to pair beautifully with every saree in our collection.",
-    "seconds": 5
+    "description": "Temple-inspired necklaces, earrings and long harams, picked to pair with every saree.",
+    "seconds": 5,
+    "fade": true
   },
   {
     "image": "banner-v2-4.jpg",
     "mobileImage": "banner-v2-4-mobile.jpg",
     "link": "collections.html",
     "hideText": false,
-    "eyebrow": "",
-    "heading": "",
-    "description": "",
-    "seconds": ""
+    "eyebrow": "KANJIVARAM SILK SAREES",
+    "heading": "Handwoven Kanjivaram silk, for every occasion.",
+    "description": "From everyday weaves to bridal Kanjivaram.",
+    "seconds": "",
+    "fade": true
   },
   {
     "image": "banner-v2-3.jpg",
     "mobileImage": "banner-v2-3-mobile.jpg",
     "link": "collections.html",
     "hideText": false,
-    "eyebrow": "",
-    "heading": "",
-    "description": "",
-    "seconds": ""
+    "eyebrow": "KANCHEEPURAM — TO DUBAI",
+    "heading": "Real zari. Genuine silk. Made to be treasured.",
+    "description": "Premium Kancheepuram sarees, handwoven by artisans.",
+    "seconds": "",
+    "fade": true
   },
   {
     "image": "",
@@ -47,6 +51,7 @@
     "eyebrow": "",
     "heading": "",
     "description": "",
-    "seconds": 5
+    "seconds": 5,
+    "fade": true
   }
 ]

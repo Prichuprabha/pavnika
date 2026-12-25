@@ -4475,7 +4475,7 @@ function initHeroBannerCarousel() {
           ? '<source media="(max-width: 880px)" ' + (first ? 'srcset' : 'data-srcset') + '="' + FOLDER + b.mobileImage + '">'
           : '';
         return (
-          '<div class="hero-banner-slide' + (first ? ' is-active' : '') + '">' +
+          '<div class="hero-banner-slide' + (first ? ' is-active' : '') + (b.fade ? ' has-fade' : '') + '">' +
             '<picture>' + mobileSource +
               '<img ' + (first ? 'src="' + FOLDER + b.image + '" fetchpriority="high" decoding="async"' : 'data-src="' + FOLDER + b.image + '"') + imgClass + ' alt="Pavnika by Saranya featured banner">' +
             '</picture>' +
@@ -4639,6 +4639,22 @@ function initHeroBannerCarousel() {
         });
 
         scheduleNext();
+
+        // Scrolling down about a third of the banner on the first slide
+        // moves on to the second one (once per visit to the top of the
+        // page; scrolling back to the top re-arms it).
+        var scrollAdvanced = false;
+        window.addEventListener('scroll', function () {
+          var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+          if (y < 20) { scrollAdvanced = false; return; }
+          if (scrollAdvanced || idx !== 0) return;
+          var heroH = pinnedEl ? pinnedEl.offsetHeight : 500;
+          if (y >= heroH / 3) {
+            scrollAdvanced = true;
+            showSlide(1);
+            scheduleNext();
+          }
+        }, { passive: true });
       }
     })
     .catch(function () {
