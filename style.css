@@ -7117,3 +7117,6 @@ section.trust-strip{background:linear-gradient(180deg,#F6E7D6,#F9EEE2);border-to
 
 /* Occasion cards use 3:4 artwork with its own frame and title, so show it uncropped */
 .occ-photo{aspect-ratio:3 / 4}
+
+/* Mobile "Shop by occasion": larger cards, about the same width as the Trending Now cards */
+@media(max-width:900px){.occ-track .occ-tile{flex:0 0 clamp(210px,64vw,290px)}}
