@@ -7483,7 +7483,7 @@ function initPinnedHero() {
   // header. On mobile the hero fills the viewport below the header as
   // before — a 3.52:1 image on a portrait screen crops regardless, and
   // the gradient + text carry the layout there.
-  var BANNER_RATIO = 1900 / 540;
+  var BANNER_RATIO = 1900 / 640;
 
   function layout() {
     var headerH = header ? header.offsetHeight : 0;
@@ -7509,7 +7509,7 @@ function initPinnedHero() {
     } else {
       var maxH = window.innerHeight - headerH;
       var ratioH = Math.round(window.innerWidth / BANNER_RATIO);
-      var heroH = Math.min(Math.max(ratioH, 460), maxH);
+      var heroH = Math.min(Math.max(ratioH, 540), maxH);
       hero.style.height = heroH + 'px';
       wrapper.style.height = heroH + 'px';
     }
