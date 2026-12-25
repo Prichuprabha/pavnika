@@ -1,17 +1,13 @@
 [
  {
-  "slug": "priya-arun",
+  "slug": "indhu-bharath",
   "live": true,
   "sample": true,
-  "couple": "Priya & Arun",
+  "couple": "Indhu & Bharath",
   "place": "Dubai",
   "date": "April 2026",
   "title": "A Dubai bride in Sumangali Kanchipuram silk",
   "quote": "I wanted something traditional but not heavy. The saree Saranya suggested was perfect, and so many people asked where it was from.",
-  "paragraphs": [
-   "This is sample text. Here we tell the story in the bride’s own words: how she found Pavnika, what she was looking for, why she chose this colour and weave, and how the day went. A few short paragraphs are plenty.",
-   "A second paragraph can mention the occasion, the jewellery she paired it with, and a moment she remembers best."
-  ],
   "hero": {
    "image": "/assets/journal/stories/priya-arun/hero.jpg",
    "imageMobile": "/assets/journal/stories/priya-arun/hero-m.jpg",
@@ -46,21 +42,38 @@
    "src": "/assets/journal/stories/priya-arun/video.mp4",
    "srcSmall": "/assets/journal/stories/priya-arun/video-sm.mp4",
    "poster": "/assets/journal/stories/priya-arun/video-poster.jpg"
-  }
+  },
+  "sections": [
+   {
+    "heading": "My experience",
+    "paragraphs": [
+     "Saranya listened carefully. I wanted something traditional but not heavy, and she sent me a few sarees, explained the weave and zari honestly, and never rushed me.",
+     "The saree arrived just as it looked in the photos."
+    ]
+   },
+   {
+    "heading": "How I found her",
+    "paragraphs": [
+     "I could not find a pure Kanchipuram saree in Dubai that I truly trusted. A friend who had bought from Pavnika sent me Saranya’s Instagram page, and seeing sarees brought straight from the weavers made my decision easy."
+    ]
+   },
+   {
+    "heading": "The moment I remember best",
+    "paragraphs": [
+     "When I walked into the hall, the gold floral body caught the light and my mother smiled. So many people asked where it was from."
+    ]
+   }
+  ]
  },
  {
-  "slug": "meera-karthik",
+  "slug": "priyatha-kamal",
   "live": true,
-  "sample": true,
-  "couple": "Meera & Karthik",
+  "sample": false,
+  "couple": "Priyatha & Kamal",
   "place": "Dubai",
   "date": "December 2026",
   "title": "A Dubai bride in orange and gold Kanchipuram silk",
-  "quote": "From the first message to the last pleat, everything felt personal. I would choose Pavnika again in a heartbeat.",
-  "paragraphs": [
-   "This is sample text. Here we tell the story in the bride’s own words: how she found Pavnika, what she was looking for, and why she chose the warm orange and gold of her wedding saree.",
-   "A second paragraph can mention the jewellery, the blouse she designed, and the moment she remembers best from the day."
-  ],
+  "quote": "I could feel how much she cared about making my bridal saree experience special.",
   "hero": {
    "image": "/assets/journal/stories/meera-karthik/hero.jpg",
    "imageMobile": "/assets/journal/stories/meera-karthik/hero-m.jpg",
@@ -95,6 +108,28 @@
    "src": "/assets/journal/stories/meera-karthik/video.mp4",
    "srcSmall": "/assets/journal/stories/meera-karthik/video-sm.mp4",
    "poster": "/assets/journal/stories/meera-karthik/video-poster.jpg"
-  }
+  },
+  "sections": [
+   {
+    "heading": "My experience",
+    "paragraphs": [
+     "She patiently understood my preferences and found the exact saree I had shared, even in the colour I had dreamed of.",
+     "I could feel how much she cared about making my bridal saree special. She puts her heart into what she does, and it truly shows."
+    ]
+   },
+   {
+    "heading": "How I found her",
+    "paragraphs": [
+     "With a month to go, I was still searching for my dream Kanchipuram saree after visiting several well-known shops in the UAE.",
+     "Then, late one night, I found Pavnika’s Instagram page. She replied instantly, and with her trip to Kanchipuram two days away, she offered to find my bridal saree. I felt God had led me to the right person."
+    ]
+   },
+   {
+    "heading": "The moment I remember best",
+    "paragraphs": [
+     "When my papa saw me in my bridal saree for the first time, his eyes welled up with tears. I felt the depth of a father’s love so deeply. ❤️"
+    ]
+   }
+  ]
  }
 ]

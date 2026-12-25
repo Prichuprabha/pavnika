@@ -104,10 +104,13 @@ exports.handler = async function (event) {
   const head = SHELL.HEAD.replace('{{TITLE}}', esc(titleText)).replace('{{DESC}}', esc(desc)).replace('{{CANON}}', esc(canon)).replace('{{LD}}', ld).replace('{{ROBOTS}}', robots);
 
   const paras = (st.paragraphs || []).map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('');
+  const secs = (st.sections || []).map(function (x) {
+    return '<div class="bs-sec"><h2>' + esc(x.heading) + '</h2>' + (x.paragraphs || []).map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</div>';
+  }).join('');
   const gal = (st.gallery || []).map(function (src, i) { return '<figure class="tall"><img src="' + esc(src) + '" alt=""' + (i ? ' loading="lazy"' : '') + '></figure>'; }).join('');
   const body = heroHtml(st) +
     '<section class="bs"><div class="bs-wrap"><div class="bs-crumbs"><a href="/journal">The Pavnika Saree Journal</a> / <a href="/journal#brides">Pavnika Brides</a></div>' +
-    '<p class="bs-lead">&ldquo;' + esc(st.quote) + '&rdquo;</p>' + paras + '</div>' + videoHtml(st) + '<div class="bs-gal">' + gal + '</div></section>' +
+    '<p class="bs-lead">&ldquo;' + esc(st.quote) + '&rdquo;</p>' + secs + paras + '</div>' + videoHtml(st) + '<div class="bs-gal">' + gal + '</div></section>' +
     chosenHtml(st) + moreHtml(st) +
     '<section class="bs-cta"><h3>Wore Pavnika on your wedding day?</h3><p>We would love to feature you and your saree.</p><a class="b" href="https://wa.me/971526630307?text=Hi%20Pavnika%2C%20I%27d%20love%20to%20share%20my%20wedding%20photos" target="_blank" rel="noopener">Share your wedding photos</a></section>';
 
