@@ -294,6 +294,7 @@ document.addEventListener('DOMContentLoaded', function () {
   initSidebarAdRotator();
 
   initHomeSeriesMarquee();
+  initJewelleryMarquee();
   initHeroBannerCarousel();
   initHomeVideoShowcase();
   initPinnedHero();
@@ -3585,6 +3586,38 @@ function initHomeSeriesMarquee() {
   if (marqueeEl) {
     initDraggableMarquee(marqueeEl, track, { speed: 0.45, onDragStart: dismissTileReveals });
   }
+}
+
+/* ---------- Journal: jewellery marquee (same motion as the sarees, opposite direction) ---------- */
+function initJewelleryMarquee() {
+  var track = document.getElementById('journal-jewellery-slider');
+  if (!track || typeof window.PRODUCTS === 'undefined') return;
+  var TYPES = [
+    { type: 'Necklaces', hover: 'Find the necklace that completes your saree.' },
+    { type: 'Earrings', hover: 'Earrings that frame the face beautifully.' },
+    { type: 'Bangles & Bracelets', hover: 'Bangles and bracelets, ready to stack.' },
+    { type: 'Long Harams', hover: 'A classic haram for the bridal look.' },
+    { type: 'Jewellery Sets', hover: 'Complete sets, perfectly matched.' },
+    { type: 'Reusable Flowers', hover: 'Fresh-look flowers you can reuse.' }
+  ];
+  function isJ(p) { return p.department === 'jewellery' || p.department === 'accessory'; }
+  var tiles = TYPES.map(function (t) {
+    var all = window.PRODUCTS.filter(function (p) { return isJ(p) && p.type === t.type && p.image; });
+    var items = all.filter(function (p) { return !p.sold; });
+    if (!items.length) items = all;
+    if (!items.length) return '';
+    var pick = items[Math.floor(Math.random() * items.length)].image;
+    return '<a class="category-tile" href="jewellery-accessories.html?type=' + encodeURIComponent(t.type) + '">' +
+      '<div class="category-tile-media"><img src="' + pick + '" alt="' + t.type + '" decoding="async" loading="lazy" class="is-active">' +
+      '<div class="tile-hover-overlay"><div><p>' + t.hover + '</p><span class="tile-explore-more">Explore more.</span></div></div></div>' +
+      '<div class="category-tile-info"><h3>' + t.type + '</h3></div></a>';
+  }).filter(Boolean);
+  if (!tiles.length) return;
+  var set = tiles.join('');
+  track.innerHTML = set + set + set + set;
+  if (typeof initTouchRevealTiles === 'function') initTouchRevealTiles();
+  var marqueeEl = track.closest('.category-marquee');
+  if (marqueeEl) initDraggableMarquee(marqueeEl, track, { speed: 0.45, reverse: true, onDragStart: dismissTileReveals });
 }
 
 /* ---------- Homepage: 4-video showcase grid ----------

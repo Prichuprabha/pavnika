@@ -56,7 +56,7 @@ function chosenHtml(st) {
     return '<div class="bsc-row"><div class="bsc-main"><img src="' + esc(im[0]) + '" alt="" loading="lazy"></div>' +
       '<div class="bsc-side"><div><img src="' + esc(im[1]) + '" alt="" loading="lazy"></div><div><img src="' + esc(im[2]) + '" alt="" loading="lazy"></div></div>' +
       '<div class="bsc-tx"><span class="k">' + esc(c.kind) + (c.code && c.code !== 'SAMPLE' ? ' &middot; ' + esc(c.code) : '') + '</span><h4>' + esc(c.name) + '</h4>' +
-      '<p>' + esc(c.text) + '</p><div class="bsc-act">' + pill + '<a class="more" href="' + esc(c.link || '/collections') + '">See similar looks <span aria-hidden="true">&rarr;</span></a></div></div></div>';
+      '<p>' + esc(c.text) + '</p><div class="bsc-act">' + pill + '<a class="more" href="' + esc(c.link || '/collections.html?occasion=Bridal') + '">See similar looks <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8h11M9 3.5L13.5 8 9 12.5"/></svg></a></div></div></div>';
   });
   if (!rows.length) return '';
   return '<section class="bs-chosen" style="padding:52px 20px"><h2>The Saree She Chose</h2><p class="sub">The pieces from Pavnika she wore on the day</p><div class="bsc">' +
