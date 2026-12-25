@@ -7114,3 +7114,6 @@ section.trust-strip{background:linear-gradient(180deg,#F6E7D6,#F9EEE2);border-to
   .hero-banner-text .lede{display:block!important;font-size:.95rem;line-height:1.45;margin:8px 0 16px;color:var(--green-deep);opacity:1}
   .hero-fade-mobile{height:72%;background:linear-gradient(180deg,rgba(252,245,237,0) 0%,rgba(252,245,237,.55) 32%,rgba(252,245,237,.88) 58%,rgba(252,245,237,.97) 85%,#FCF5ED 100%)}
 }
+
+/* Occasion cards use 3:4 artwork with its own frame and title, so show it uncropped */
+.occ-photo{aspect-ratio:3 / 4}

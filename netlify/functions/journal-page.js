@@ -11,8 +11,8 @@ const SHELL = require('./_story-shell');
 const ARTICLES = require('../../journal/articles.json');
 
 const CATS = {
-  'heritage': { name: 'The Heritage', tag: 'The Heritage', intro: 'Stories behind India\u2019s timeless weaves: where they come from, who makes them and why they last.', img: '/assets/journal/tile-heritage.jpg' },
-  'saree-guide': { name: 'The Saree Guide', tag: 'Saree guide', intro: 'Understand silk, zari and craftsmanship, explained calmly and simply.', img: '/assets/journal/tile-guide.jpg' },
+  'heritage': { name: 'The Heritage', tag: 'The Heritage', intro: 'Stories behind India\u2019s timeless weaves: where they come from, who makes them and why they last.', img: '/assets/journal/tile-heritage-v2.jpg' },
+  'saree-guide': { name: 'The Saree Guide', tag: 'Saree guide', intro: 'Understand silk, zari and craftsmanship, explained calmly and simply.', img: '/assets/journal/tile-guide-v2.jpg' },
   'behind-the-scenes': { name: 'Behind the scenes', tag: 'Behind the scenes', intro: 'How Pavnika chooses, checks and brings every saree from the loom to Dubai.', img: '/assets/journal/behind-scenes/cover.jpg' }
 };
 

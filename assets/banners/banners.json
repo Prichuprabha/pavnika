@@ -1,13 +1,24 @@
 [
   {
     "image": "banner-v3-1.jpg",
-    "mobileImage": "banner-v2-1-mobile.jpg",
+    "mobileImage": "banner-v3-1-mobile.jpg",
     "link": "collections.html",
     "hideText": false,
     "eyebrow": "PREMIUM KANCHEEPURAM SILK",
     "heading": "Authentic Kancheepuram silk sarees, now in Dubai.",
     "description": "Hand-selected in Kancheepuram, woven in real zari.",
     "seconds": 8,
+    "fade": true
+  },
+  {
+    "image": "banner-v2-4.jpg",
+    "mobileImage": "banner-v2-1-mobile.jpg",
+    "link": "collections.html",
+    "hideText": false,
+    "eyebrow": "KANJIVARAM SILK SAREES",
+    "heading": "Handwoven Kanjivaram silk, for every occasion.",
+    "description": "From everyday weaves to bridal Kanjivaram.",
+    "seconds": "",
     "fade": true
   },
   {
@@ -19,17 +30,6 @@
     "heading": "The finishing touch, for every occasion.",
     "description": "Temple-inspired necklaces, earrings and long harams, picked to pair with every saree.",
     "seconds": 5,
-    "fade": true
-  },
-  {
-    "image": "banner-v2-4.jpg",
-    "mobileImage": "banner-v2-4-mobile.jpg",
-    "link": "collections.html",
-    "hideText": false,
-    "eyebrow": "KANJIVARAM SILK SAREES",
-    "heading": "Handwoven Kanjivaram silk, for every occasion.",
-    "description": "From everyday weaves to bridal Kanjivaram.",
-    "seconds": "",
     "fade": true
   },
   {
