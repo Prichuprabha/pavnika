@@ -55,13 +55,21 @@ function chosenHtml(st) {
     const pill = c.soldOut ? '<span class="bsc-pill">Sold out</span>' : '';
     return '<div class="bsc-row"><div class="bsc-main"><img src="' + esc(im[0]) + '" alt="" loading="lazy"></div>' +
       '<div class="bsc-side"><div><img src="' + esc(im[1]) + '" alt="" loading="lazy"></div><div><img src="' + esc(im[2]) + '" alt="" loading="lazy"></div></div>' +
-      '<div class="bsc-tx"><span class="k">' + esc(c.kind) + (c.code && c.code !== 'SAMPLE' ? ' &middot; ' + esc(c.code) : '') + '</span><h4>' + esc(c.name) + '</h4>' + pill +
-      '<p>' + esc(c.text) + '</p><a class="more" href="' + esc(c.link || '/collections') + '">See similar &rarr;</a></div></div>';
+      '<div class="bsc-tx"><span class="k">' + esc(c.kind) + (c.code && c.code !== 'SAMPLE' ? ' &middot; ' + esc(c.code) : '') + '</span><h4>' + esc(c.name) + '</h4>' +
+      '<p>' + esc(c.text) + '</p><div class="bsc-act">' + pill + '<a class="more" href="' + esc(c.link || '/collections') + '">See similar looks <span aria-hidden="true">&rarr;</span></a></div></div></div>';
   });
   if (!rows.length) return '';
   return '<section class="bs-chosen" style="padding:52px 20px"><h2>The Saree She Chose</h2><p class="sub">The pieces from Pavnika she wore on the day</p><div class="bsc">' +
     rows.join('<div class="bsc-div">&#10086;</div>') +
     '</div><p class="note">Love what you see? <a href="/collections">Browse our current sarees</a> or <a href="https://wa.me/971526630307" target="_blank" rel="noopener">message us on WhatsApp</a> and we will help you choose.</p></section>';
+}
+
+function shareHtml(st) {
+  return '<div class="bs-share" data-title="' + esc(st.couple) + ' | Pavnika Brides"><span class="bs-share-l">Share this story</span><div class="bs-share-b">' +
+    '<button type="button" class="bs-sh bs-sh-native" hidden><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Share</button>' +
+    '<a class="bs-sh bs-sh-wa" target="_blank" rel="noopener" href="#"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M20.5 3.5A11.8 11.8 0 0 0 2.2 17.8L1 23l5.3-1.4A11.8 11.8 0 0 0 12 23a11.8 11.8 0 0 0 8.5-19.5zM12 21a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.1.8.8-3-.2-.4A9.8 9.8 0 1 1 12 21zm5.4-7.3c-.3-.1-1.7-.8-2-.9s-.5-.1-.7.1-.8.9-.9 1.1-.3.2-.6 0a8 8 0 0 1-2.4-1.5 9 9 0 0 1-1.6-2c-.2-.3 0-.4.1-.6l.4-.5.3-.5v-.5c0-.1-.7-1.6-.9-2.2s-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.3 3.3 0 0 0-1 2.4 5.7 5.7 0 0 0 1.2 3 13 13 0 0 0 5 4.4c1.8.7 2.5.8 3.4.7a2.9 2.9 0 0 0 1.9-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.6-.3z"/></svg>WhatsApp</a>' +
+    '<button type="button" class="bs-sh bs-sh-copy"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span>Copy link</span></button></div></div>' +
+    '<script>(function(){var b=document.querySelector(".bs-share");if(!b)return;var u=location.href.split("#")[0],t=b.getAttribute("data-title");var n=b.querySelector(".bs-sh-native");if(navigator.share){n.hidden=false;n.addEventListener("click",function(){navigator.share({title:t,text:t,url:u}).catch(function(){})})}b.querySelector(".bs-sh-wa").href="https://wa.me/?text="+encodeURIComponent(t+" "+u);var c=b.querySelector(".bs-sh-copy");c.addEventListener("click",function(){var d=function(){var s=c.querySelector("span");s.textContent="Link copied";setTimeout(function(){s.textContent="Copy link"},2000)};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(d,function(){})}else{var i=document.createElement("input");i.value=u;document.body.appendChild(i);i.select();try{document.execCommand("copy");d()}catch(e){}document.body.removeChild(i)}})})();<\/script>';
 }
 
 function moreHtml(st) {
@@ -110,7 +118,7 @@ exports.handler = async function (event) {
   const gal = (st.gallery || []).map(function (src, i) { return '<figure class="tall"><img src="' + esc(src) + '" alt=""' + (i ? ' loading="lazy"' : '') + '></figure>'; }).join('');
   const body = heroHtml(st) +
     '<section class="bs"><div class="bs-wrap"><div class="bs-crumbs"><a href="/journal">The Pavnika Saree Journal</a> / <a href="/journal#brides">Pavnika Brides</a></div>' +
-    '<p class="bs-lead">&ldquo;' + esc(st.quote) + '&rdquo;</p>' + secs + paras + '</div>' + videoHtml(st) + '<div class="bs-gal">' + gal + '</div></section>' +
+    '<p class="bs-lead">&ldquo;' + esc(st.quote) + '&rdquo;</p>' + secs + paras + shareHtml(st) + '</div>' + videoHtml(st) + '<div class="bs-gal">' + gal + '</div></section>' +
     chosenHtml(st) + moreHtml(st) +
     '<section class="bs-cta"><h3>Wore Pavnika on your wedding day?</h3><p>We would love to feature you and your saree.</p><a class="b" href="https://wa.me/971526630307?text=Hi%20Pavnika%2C%20I%27d%20love%20to%20share%20my%20wedding%20photos" target="_blank" rel="noopener">Share your wedding photos</a></section>';
 
