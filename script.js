@@ -6984,10 +6984,14 @@ function initOccasionShowcase() {
     var i = nearest();
     if (i >= N && i < 2 * N) return;
     var target = (i % N) + N;
+    track.classList.add('ocs-jump');
     track.style.scrollSnapType = 'none';
     track.scrollLeft = centerLeft(target);
     setActive(target);
-    requestAnimationFrame(function () { track.style.scrollSnapType = ''; });
+    requestAnimationFrame(function () { requestAnimationFrame(function () {
+      track.style.scrollSnapType = '';
+      track.classList.remove('ocs-jump');
+    }); });
   }
   track.addEventListener('scroll', function () {
     if (!mq.matches) return;

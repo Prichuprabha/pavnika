@@ -7158,7 +7158,7 @@ section.trust-strip{background:linear-gradient(180deg,#F6E7D6,#F9EEE2);border-to
 @media(max-width:900px){
   .occ-section{padding:44px 0 40px}
   .ocs{margin:0 calc(var(--contact-inset,20px) * -1)}
-  .ocs-track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;position:relative;padding:26px calc((100% - 62vw) / 2) 34px;touch-action:pan-x pan-y}
+  .ocs-track{display:flex;gap:2px;-webkit-mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent);overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;position:relative;padding:26px calc((100% - 62vw) / 2) 34px;touch-action:pan-x pan-y}
   .ocs-track::-webkit-scrollbar{display:none}
   .ocs-clone{display:block}
   .ocs-card{flex:0 0 62vw;max-width:320px;scroll-snap-align:center;aspect-ratio:3 / 4.35;transform:scale(.84);opacity:.72;transition:transform .5s cubic-bezier(.2,.7,.2,1),opacity .5s ease,box-shadow .5s ease;box-shadow:0 4px 10px rgba(60,18,35,.1)}
@@ -7177,3 +7177,5 @@ section.trust-strip{background:linear-gradient(180deg,#F6E7D6,#F9EEE2);border-to
   .ocs-count b{font-weight:500}
 }
 @media(prefers-reduced-motion:reduce){.ocs-card,.ocs-card img,.ocs-fade,.ocs-fold,.ocs-over h3{transition:none}}
+/* no transitions while the endless carousel quietly jumps back to its middle copy */
+.ocs-track.ocs-jump .ocs-card,.ocs-track.ocs-jump .ocs-fade,.ocs-track.ocs-jump .ocs-fold,.ocs-track.ocs-jump .ocs-over,.ocs-track.ocs-jump .ocs-over h3{transition:none!important}
