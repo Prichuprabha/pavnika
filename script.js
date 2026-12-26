@@ -6912,69 +6912,146 @@ function initDraggableMarquee(container, track, options) {
    popup open, but the grid behind it stays fully unfiltered (the whole
    catalogue) — it's just the entry point, not a narrowed view. */
 function initOccasionShowcase() {
-  var grid = document.getElementById('occasion-showcase');
-  if (!grid || typeof window.PRODUCTS === 'undefined') return;
+  var wrap = document.getElementById('occasion-showcase');
+  var track = document.getElementById('ocs-track');
+  if (!wrap || !track) return;
+  var real = Array.prototype.slice.call(track.querySelectorAll('.ocs-card'));
+  var N = real.length;
+  if (!N) return;
 
-  grid.querySelectorAll('.occ-tile').forEach(function (tile) {
-    var occasion = tile.getAttribute('data-occasion');
-    if (!occasion) return;
-
-    var count = window.PRODUCTS.filter(function (p) {
-      return p.occasions && p.occasions.indexOf(occasion) !== -1 && !p.sold;
-    }).length;
-
-    if (count === 0) {
-      // No sarees tagged with this occasion yet — flag it visibly rather
-      // than linking through to an empty filtered grid, and drop the
-      // link since there's nothing to filter through to.
-      tile.classList.add('soon');
-      tile.removeAttribute('href');
-      var badge = document.createElement('span');
-      badge.className = 'occ-soon-badge';
-      badge.textContent = 'Coming soon';
-      tile.querySelector('.occ-photo').appendChild(badge);
-    } else {
-      // Bake the occasion name into its own hover/tap cue, e.g.
-      // "Shop Bridal" — read from data-occasion so there's one source
-      // of truth per tile rather than a hardcoded label per occasion.
-      var ctaText = tile.querySelector('.cta-text');
-      if (ctaText) {
-        ctaText.innerHTML = 'Shop ' + occasion +
-          ' <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  // Occasions with no sarees yet are flagged "Coming soon" instead of linking
+  // through to an empty filtered grid.
+  if (typeof window.PRODUCTS !== 'undefined') {
+    real.forEach(function (card) {
+      var occasion = card.getAttribute('data-occasion');
+      var count = window.PRODUCTS.filter(function (p) {
+        return p.occasions && p.occasions.indexOf(occasion) !== -1 && !p.sold;
+      }).length;
+      if (count === 0) {
+        card.classList.add('soon');
+        card.removeAttribute('href');
+        var badge = document.createElement('span');
+        badge.className = 'ocs-soon';
+        badge.textContent = 'Coming soon';
+        card.appendChild(badge);
       }
+    });
+  }
+
+  // Mobile carousel is endless: three copies of the set sit side by side and
+  // we quietly jump back to the middle copy whenever the visitor drifts into
+  // the first or last one, so it can be swiped either way without an end.
+  function copySet() {
+    return real.map(function (c) {
+      var k = c.cloneNode(true);
+      k.classList.add('ocs-clone');
+      k.setAttribute('aria-hidden', 'true');
+      k.setAttribute('tabindex', '-1');
+      return k;
+    });
+  }
+  var before = copySet(), after = copySet();
+  before.forEach(function (k) { track.insertBefore(k, real[0]); });
+  after.forEach(function (k) { track.appendChild(k); });
+  var all = before.concat(real, after);
+
+  var mq = window.matchMedia('(max-width: 900px)');
+  var countEl = document.getElementById('ocs-count');
+  var active = N, lastTouch = 0, visible = false, ticking = false, idleT = null;
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function centerLeft(i) {
+    var c = all[i];
+    return c.offsetLeft - (track.clientWidth - c.offsetWidth) / 2;
+  }
+  function setActive(i) {
+    active = i;
+    all.forEach(function (c, k) { c.classList.toggle('is-on', mq.matches && k === i); });
+    if (countEl) countEl.innerHTML = '<i></i><span><b>' + pad((i % N) + 1) + '</b> / ' + pad(N) + '</span><i></i>';
+  }
+  function nearest() {
+    var mid = track.scrollLeft + track.clientWidth / 2, best = 0, bd = 1e9;
+    all.forEach(function (c, k) {
+      var d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid);
+      if (d < bd) { bd = d; best = k; }
+    });
+    return best;
+  }
+  function goTo(i, smooth) {
+    track.scrollTo({ left: centerLeft(i), behavior: smooth ? 'smooth' : 'auto' });
+  }
+  function recenter() {
+    if (!mq.matches) return;
+    var i = nearest();
+    if (i >= N && i < 2 * N) return;
+    var target = (i % N) + N;
+    track.style.scrollSnapType = 'none';
+    track.scrollLeft = centerLeft(target);
+    setActive(target);
+    requestAnimationFrame(function () { track.style.scrollSnapType = ''; });
+  }
+  track.addEventListener('scroll', function () {
+    if (!mq.matches) return;
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(function () {
+        ticking = false;
+        var n = nearest();
+        if (n !== active) setActive(n);
+      });
     }
+    clearTimeout(idleT);
+    idleT = setTimeout(recenter, 160);
+  }, { passive: true });
+  ['touchstart', 'pointerdown', 'wheel'].forEach(function (ev) {
+    track.addEventListener(ev, function () { lastTouch = Date.now(); }, { passive: true });
   });
+  // A tap on a side card brings it to the centre; a tap on the centred card opens it.
+  track.addEventListener('click', function (e) {
+    if (!mq.matches) return;
+    var card = e.target.closest('.ocs-card');
+    if (!card) return;
+    var k = all.indexOf(card);
+    if (k !== active) { e.preventDefault(); lastTouch = Date.now(); goTo(k, true); }
+  });
+  function onMq() {
+    if (mq.matches) { goTo(N + (active % N), false); setActive(nearest()); }
+    else { all.forEach(function (c) { c.classList.remove('is-on'); }); track.scrollLeft = 0; }
+  }
+  if (mq.addEventListener) mq.addEventListener('change', onMq); else mq.addListener(onMq);
 
-  initOccasionMobileMarquee(grid);
-}
+  function advance() {
+    if (!mq.matches || document.hidden) return;
+    goTo(active + 1, true);
+  }
 
-// Mobile-only auto-scrolling version of the Shop by Occasion tiles,
-// matching Signature Series' marquee — the desktop grid above is
-// hidden on mobile instead (see .occ-marquee in style.css). Clones the
-// already-finalized tiles (CTA text/"Coming soon" already applied by
-// the caller) rather than rebuilding them from scratch, so there's one
-// source of truth for what each tile looks like.
-function initOccasionMobileMarquee(grid) {
-  var mobileTrack = document.getElementById('occ-track');
-  var mobileMarquee = document.getElementById('occ-marquee');
-  if (!mobileTrack || !mobileMarquee) return;
+  // Each card stays for a couple of seconds, then the next one slides in
+  // (paused for a few seconds after the visitor touches it).
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }, { threshold: 0.4 }).observe(wrap);
+  }
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce) {
+    setInterval(function () {
+      if (!visible || Date.now() - lastTouch < 5000) return;
+      advance();
+    }, 2600);
+  }
 
-  var tiles = Array.prototype.slice.call(grid.querySelectorAll('.occ-tile'));
-  if (!tiles.length) return;
+  // Scrolling the page down to about the middle of this section also moves
+  // on to the next card, once per visit (re-arms when it leaves the screen).
+  var midFired = false;
+  window.addEventListener('scroll', function () {
+    if (!mq.matches) return;
+    var r = wrap.getBoundingClientRect();
+    if (r.top > window.innerHeight || r.bottom < 0) { midFired = false; return; }
+    if (!midFired && r.top + r.height / 2 < window.innerHeight * 0.6) {
+      midFired = true;
+      advance();
+    }
+  }, { passive: true });
 
-  // Duplicated once so the marquee can loop seamlessly, same technique
-  // as initHomeSeriesMarquee().
-  var cloneSet = tiles.map(function (t) { return t.cloneNode(true); });
-  var cloneSet2 = tiles.map(function (t) { return t.cloneNode(true); });
-  mobileTrack.innerHTML = '';
-  cloneSet.concat(cloneSet2).forEach(function (clone) { mobileTrack.appendChild(clone); });
-
-  initDraggableMarquee(mobileMarquee, mobileTrack, { speed: 0.35, onDragStart: dismissTileReveals });
-
-  // The clones are brand-new elements, so they need their own tap-reveal
-  // wiring — safe to call again even though other sections already have
-  // theirs (initTouchRevealTiles() re-queries fresh each time it runs).
-  initTouchRevealTiles();
+  onMq();
+  setActive(mq.matches ? nearest() : N);
 }
 
 // Jewellery & Accessories home promo — LIVE to all visitors. Fills the
