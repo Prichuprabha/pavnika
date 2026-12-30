@@ -30,16 +30,6 @@
     "seconds": 5
   },
   {
-    "image": "banner-v2-3.jpg",
-    "mobileImage": "banner-v2-3-mobile.jpg",
-    "link": "collections.html",
-    "hideText": false,
-    "eyebrow": "KANCHEEPURAM — TO DUBAI",
-    "heading": "Real zari. Genuine silk. Made to be treasured.",
-    "description": "Premium Kancheepuram sarees, handwoven by artisans.",
-    "seconds": ""
-  },
-  {
     "image": "new year pc 27.jpg",
     "mobileImage": "new year mobile 27.jpg",
     "link": "collections.html",
@@ -48,5 +38,15 @@
     "heading": "",
     "description": "",
     "seconds": 5
+  },
+  {
+    "image": "banner-v2-3.jpg",
+    "mobileImage": "banner-v2-3-mobile.jpg",
+    "link": "collections.html",
+    "hideText": false,
+    "eyebrow": "KANCHEEPURAM — TO DUBAI",
+    "heading": "Real zari. Genuine silk. Made to be treasured.",
+    "description": "Premium Kancheepuram sarees, handwoven by artisans.",
+    "seconds": ""
   }
 ]
