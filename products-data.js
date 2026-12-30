@@ -122,7 +122,7 @@ window.PRODUCTS = [
       "https://pavnika.ae/assets/products/VW006-3.jpg"
     ],
     "image": "https://pavnika.ae/assets/products/VW006-1.jpg",
-    "salePrice": null,
+    "salePrice": 207,
     "occasions": [
       "Wedding Guest"
     ]
@@ -149,7 +149,7 @@ window.PRODUCTS = [
       "https://pavnika.ae/assets/products/PP002-7.jpg"
     ],
     "image": "https://pavnika.ae/assets/products/PP002-1.jpg",
-    "salePrice": null,
+    "salePrice": 779,
     "occasions": [
       "Bridal"
     ]
@@ -174,7 +174,7 @@ window.PRODUCTS = [
       "https://pavnika.ae/assets/products/PP003-5.jpg"
     ],
     "image": "https://pavnika.ae/assets/products/PP003-1.jpg",
-    "salePrice": null,
+    "salePrice": 779,
     "occasions": [
       "Bridal"
     ]
@@ -200,7 +200,7 @@ window.PRODUCTS = [
       "https://pavnika.ae/assets/products/PP004-6.jpg"
     ],
     "image": "https://pavnika.ae/assets/products/PP004-1.jpg",
-    "salePrice": null,
+    "salePrice": 779,
     "occasions": [
       "Bridal"
     ]
@@ -227,7 +227,7 @@ window.PRODUCTS = [
       "https://pavnika.ae/assets/products/GG002-7.jpg"
     ],
     "image": "https://pavnika.ae/assets/products/GG002-1.jpg",
-    "salePrice": null,
+    "salePrice": 711,
     "occasions": [
       "Bridal"
     ]
@@ -254,7 +254,7 @@ window.PRODUCTS = [
       "https://pavnika.ae/assets/products/SU002-7.jpg"
     ],
     "image": "https://pavnika.ae/assets/products/SU002-1.jpg",
-    "salePrice": null,
+    "salePrice": 953,
     "occasions": [
       "Bridal"
     ]
@@ -324,7 +324,7 @@ window.PRODUCTS = [
       "https://pavnika.ae/assets/products/SU004-14.jpg"
     ],
     "image": "https://pavnika.ae/assets/products/SU004-7.jpg",
-    "salePrice": null,
+    "salePrice": 1166,
     "occasions": [
       "Bridal"
     ],
@@ -358,7 +358,7 @@ window.PRODUCTS = [
       "https://pavnika.ae/assets/products/SU005-15.jpg"
     ],
     "image": "https://pavnika.ae/assets/products/SU005-6.jpg",
-    "salePrice": null,
+    "salePrice": 716,
     "occasions": [
       "Bridal"
     ],
@@ -389,7 +389,7 @@ window.PRODUCTS = [
       "https://pavnika.ae/assets/products/SU006-7.jpg"
     ],
     "image": "https://pavnika.ae/assets/products/SU006-1.jpg",
-    "salePrice": null,
+    "salePrice": 756,
     "occasions": [
       "Bridal"
     ]
@@ -467,7 +467,7 @@ window.PRODUCTS = [
     "occasions": [
       "Bridal"
     ],
-    "salePrice": null
+    "salePrice": 803
   },
   {
     "id": "SU010",
@@ -490,7 +490,7 @@ window.PRODUCTS = [
     "occasions": [
       "Bridal"
     ],
-    "salePrice": null
+    "salePrice": 798
   },
   {
     "id": "GG001",
@@ -516,7 +516,7 @@ window.PRODUCTS = [
     "occasions": [
       "Bridal"
     ],
-    "salePrice": null
+    "salePrice": 833
   },
   {
     "id": "SA005",
@@ -584,7 +584,7 @@ window.PRODUCTS = [
       "https://pavnika.ae/assets/products/SA007-6.jpg"
     ],
     "image": "https://pavnika.ae/assets/products/SA007-1.jpg",
-    "salePrice": null,
+    "salePrice": 669,
     "occasions": [
       "Wedding Guest"
     ]
@@ -613,7 +613,7 @@ window.PRODUCTS = [
     "occasions": [
       "Bridal"
     ],
-    "salePrice": null
+    "salePrice": 779
   },
   {
     "id": "SA002",
@@ -665,7 +665,7 @@ window.PRODUCTS = [
     "occasions": [
       "Wedding Guest"
     ],
-    "salePrice": null
+    "salePrice": 618
   },
   {
     "id": "SA004",
@@ -688,7 +688,7 @@ window.PRODUCTS = [
       "https://pavnika.ae/assets/products/SA004-6.jpg"
     ],
     "image": "https://pavnika.ae/assets/products/SA004-1.jpg",
-    "salePrice": null,
+    "salePrice": 449,
     "occasions": [
       "Wedding Guest"
     ]
@@ -718,7 +718,7 @@ window.PRODUCTS = [
       "Bridal",
       "Wedding Guest"
     ],
-    "salePrice": null
+    "salePrice": 563
   },
   {
     "id": "PS001",
@@ -746,7 +746,7 @@ window.PRODUCTS = [
       "Wedding Guest",
       "Reception"
     ],
-    "salePrice": null
+    "salePrice": 1061
   },
   {
     "id": "PP001",
@@ -773,7 +773,7 @@ window.PRODUCTS = [
       "Bridal",
       "Reception"
     ],
-    "salePrice": null
+    "salePrice": 1153
   },
   {
     "id": "PS002",
@@ -801,7 +801,7 @@ window.PRODUCTS = [
       "Wedding Guest",
       "Reception"
     ],
-    "salePrice": null
+    "salePrice": 1169
   },
   {
     "id": "SS001",
@@ -940,7 +940,7 @@ window.PRODUCTS = [
       "https://pavnika.ae/assets/products/VW008-3.jpg"
     ],
     "image": "https://pavnika.ae/assets/products/VW008-1.jpg",
-    "salePrice": null,
+    "salePrice": 194,
     "occasions": [
       "Wedding Guest",
       "Festive"
@@ -964,7 +964,7 @@ window.PRODUCTS = [
       "https://pavnika.ae/assets/products/VW009-3.jpg"
     ],
     "image": "https://pavnika.ae/assets/products/VW009-1.jpg",
-    "salePrice": null,
+    "salePrice": 216,
     "occasions": [
       "Wedding Guest",
       "Festive"
@@ -987,7 +987,7 @@ window.PRODUCTS = [
       "https://pavnika.ae/assets/products/SA008-2.jpg"
     ],
     "image": "https://pavnika.ae/assets/products/SA008-1.jpg",
-    "salePrice": null,
+    "salePrice": 248,
     "occasions": [
       "Wedding Guest"
     ]
@@ -1082,7 +1082,7 @@ window.PRODUCTS = [
       "https://pavnika.ae/assets/products/PP010-3.jpg"
     ],
     "image": "https://pavnika.ae/assets/products/PP010-1.jpg",
-    "salePrice": null,
+    "salePrice": 257,
     "occasions": [
       "Wedding Guest"
     ]
@@ -1183,7 +1183,7 @@ window.PRODUCTS = [
       "https://pavnika.ae/assets/products/PP011-5.jpg"
     ],
     "image": "https://pavnika.ae/assets/products/PP011-1.jpg",
-    "salePrice": null,
+    "salePrice": 257,
     "occasions": [
       "Wedding Guest"
     ]
@@ -1210,7 +1210,7 @@ window.PRODUCTS = [
       "https://pavnika.ae/assets/products/VW012-7.jpg"
     ],
     "image": "https://pavnika.ae/assets/products/VW012-1.jpg",
-    "salePrice": null,
+    "salePrice": 216,
     "occasions": [
       "Wedding Guest",
       "Festive"
@@ -1351,7 +1351,7 @@ window.PRODUCTS = [
       "https://pavnika.ae/assets/products/FV005-3.jpg"
     ],
     "image": "https://pavnika.ae/assets/products/FV005-1.jpg",
-    "salePrice": null,
+    "salePrice": 179,
     "occasions": [
       "Festive",
       "Everyday"
@@ -1375,7 +1375,7 @@ window.PRODUCTS = [
       "https://pavnika.ae/assets/products/FV006-3.jpg"
     ],
     "image": "https://pavnika.ae/assets/products/FV006-1.jpg",
-    "salePrice": null,
+    "salePrice": 179,
     "occasions": [
       "Festive",
       "Everyday"
@@ -1399,7 +1399,7 @@ window.PRODUCTS = [
       "https://pavnika.ae/assets/products/FV007-3.jpg"
     ],
     "image": "https://pavnika.ae/assets/products/FV007-1.jpg",
-    "salePrice": null,
+    "salePrice": 179,
     "occasions": [
       "Festive",
       "Everyday"
@@ -1424,7 +1424,7 @@ window.PRODUCTS = [
       "https://pavnika.ae/assets/products/SA010-4.jpg"
     ],
     "image": "https://pavnika.ae/assets/products/SA010-1.jpg",
-    "salePrice": null,
+    "salePrice": 599,
     "occasions": [
       "Wedding Guest"
     ]
@@ -1448,7 +1448,7 @@ window.PRODUCTS = [
       "https://pavnika.ae/assets/products/SA011-4.jpg"
     ],
     "image": "https://pavnika.ae/assets/products/SA011-1.jpg",
-    "salePrice": null,
+    "salePrice": 288,
     "occasions": [
       "Wedding Guest"
     ]
@@ -1476,7 +1476,7 @@ window.PRODUCTS = [
       "Wedding Guest",
       "Festive"
     ],
-    "salePrice": null
+    "salePrice": 218
   },
   {
     "id": "VW014",
@@ -1569,7 +1569,7 @@ window.PRODUCTS = [
     "occasions": [
       "Wedding Guest"
     ],
-    "salePrice": null
+    "salePrice": 222
   },
   {
     "id": "VW016",
@@ -1593,7 +1593,7 @@ window.PRODUCTS = [
       "https://pavnika.ae/assets/products/VW016-7.jpg"
     ],
     "image": "https://pavnika.ae/assets/products/VW016-1.jpg",
-    "salePrice": null,
+    "salePrice": 216,
     "occasions": [
       "Wedding Guest"
     ]
@@ -1618,7 +1618,7 @@ window.PRODUCTS = [
       "https://pavnika.ae/assets/products/VW017-5.jpg"
     ],
     "image": "https://pavnika.ae/assets/products/VW017-1.jpg",
-    "salePrice": null,
+    "salePrice": 234,
     "occasions": [
       "Wedding Guest"
     ]
@@ -1722,7 +1722,7 @@ window.PRODUCTS = [
       "Wedding Guest",
       "Everyday"
     ],
-    "salePrice": null
+    "salePrice": 204
   },
   {
     "id": "VW022",
@@ -1746,7 +1746,7 @@ window.PRODUCTS = [
       "https://pavnika.ae/assets/products/VW022-7.jpg"
     ],
     "image": "https://pavnika.ae/assets/products/VW022-1.jpg",
-    "salePrice": null,
+    "salePrice": 257,
     "occasions": [
       "Wedding Guest"
     ]
@@ -1848,7 +1848,7 @@ window.PRODUCTS = [
     "occasions": [
       "Wedding Guest"
     ],
-    "salePrice": null
+    "salePrice": 218
   },
   {
     "id": "SA014",
@@ -1980,7 +1980,7 @@ window.PRODUCTS = [
     "occasions": [
       "Bridal"
     ],
-    "salePrice": null
+    "salePrice": 826
   },
   {
     "id": "SU012",
@@ -2006,7 +2006,7 @@ window.PRODUCTS = [
     "occasions": [
       "Bridal"
     ],
-    "salePrice": null
+    "salePrice": 849
   },
   {
     "id": "VW027",
@@ -2139,7 +2139,7 @@ window.PRODUCTS = [
     "occasions": [
       "Wedding Guest"
     ],
-    "salePrice": null
+    "salePrice": 218
   },
   {
     "id": "VW032",
@@ -2162,7 +2162,7 @@ window.PRODUCTS = [
       "https://pavnika.ae/assets/products/VW032-6.jpg"
     ],
     "image": "https://pavnika.ae/assets/products/VW032-1.jpg",
-    "salePrice": null,
+    "salePrice": 216,
     "occasions": [
       "Wedding Guest"
     ]
@@ -2192,7 +2192,7 @@ window.PRODUCTS = [
     "occasions": [
       "Wedding Guest"
     ],
-    "salePrice": null
+    "salePrice": 218
   },
   {
     "id": "VW034",
@@ -2218,7 +2218,7 @@ window.PRODUCTS = [
     "occasions": [
       "Wedding Guest"
     ],
-    "salePrice": null
+    "salePrice": 222
   },
   {
     "id": "VW035",
@@ -2242,7 +2242,7 @@ window.PRODUCTS = [
       "https://pavnika.ae/assets/products/VW035-7.jpg"
     ],
     "image": "https://pavnika.ae/assets/products/VW035-1.jpg",
-    "salePrice": null,
+    "salePrice": 311,
     "occasions": [
       "Bridal",
       "Wedding Guest"
@@ -2359,7 +2359,7 @@ window.PRODUCTS = [
       "Bridal",
       "Wedding Guest"
     ],
-    "salePrice": null
+    "salePrice": 314
   },
   {
     "id": "BB004",
@@ -2386,7 +2386,7 @@ window.PRODUCTS = [
       "Bridal",
       "Wedding Guest"
     ],
-    "salePrice": null
+    "salePrice": 314
   },
   {
     "id": "BB005",
@@ -2496,7 +2496,7 @@ window.PRODUCTS = [
       "Festive",
       "Everyday"
     ],
-    "salePrice": null
+    "salePrice": 148
   },
   {
     "id": "FV011",
@@ -2523,7 +2523,7 @@ window.PRODUCTS = [
       "Festive",
       "Everyday"
     ],
-    "salePrice": null
+    "salePrice": 199
   },
   {
     "id": "FV012",
@@ -2550,7 +2550,7 @@ window.PRODUCTS = [
       "Festive",
       "Everyday"
     ],
-    "salePrice": null
+    "salePrice": 199
   },
   {
     "id": "SU014",
@@ -2604,7 +2604,7 @@ window.PRODUCTS = [
     "occasions": [
       "Wedding Guest"
     ],
-    "salePrice": null
+    "salePrice": 518
   },
   {
     "id": "SO006",
@@ -2684,7 +2684,7 @@ window.PRODUCTS = [
       "Bridal",
       "Wedding Guest"
     ],
-    "salePrice": null
+    "salePrice": 305
   },
   {
     "id": "BB008",
@@ -2740,7 +2740,7 @@ window.PRODUCTS = [
       "Bridal",
       "Wedding Guest"
     ],
-    "salePrice": null
+    "salePrice": 293
   },
   {
     "id": "BB010",
@@ -2793,7 +2793,7 @@ window.PRODUCTS = [
       "https://pavnika.ae/assets/products/SU015-7.jpg"
     ],
     "image": "https://pavnika.ae/assets/products/SU015-1.jpg",
-    "salePrice": null,
+    "salePrice": 896,
     "occasions": [
       "Bridal"
     ]
@@ -2852,7 +2852,7 @@ window.PRODUCTS = [
       "Festive",
       "Everyday"
     ],
-    "salePrice": null
+    "salePrice": 148
   },
   {
     "id": "FV014",
@@ -2878,7 +2878,7 @@ window.PRODUCTS = [
       "Festive",
       "Everyday"
     ],
-    "salePrice": null
+    "salePrice": 148
   },
   {
     "id": "FV015",
@@ -2905,7 +2905,7 @@ window.PRODUCTS = [
       "Festive",
       "Everyday"
     ],
-    "salePrice": null
+    "salePrice": 148
   },
   {
     "id": "VW036",
@@ -2956,7 +2956,7 @@ window.PRODUCTS = [
     "image": "https://pavnika.ae/assets/products/BB006-1.jpg",
     "material": "Semi Kanchipuram",
     "shade": "Green",
-    "salePrice": null,
+    "salePrice": 266,
     "occasions": [
       "Bridal",
       "Wedding Guest"
@@ -2975,7 +2975,7 @@ window.PRODUCTS = [
     "colour": "",
     "note": "",
     "price": 240,
-    "salePrice": null,
+    "salePrice": 216,
     "sold": false,
     "occasions": [
       "Wedding Guest",
@@ -3008,7 +3008,7 @@ window.PRODUCTS = [
     "colour": "",
     "note": "",
     "price": 295,
-    "salePrice": null,
+    "salePrice": 266,
     "sold": false,
     "occasions": [
       "Bridal",
@@ -3040,7 +3040,7 @@ window.PRODUCTS = [
     "colour": "",
     "note": "",
     "price": 318,
-    "salePrice": null,
+    "salePrice": 286,
     "sold": false,
     "occasions": [
       "Bridal",
@@ -3073,7 +3073,7 @@ window.PRODUCTS = [
     "colour": "",
     "note": "",
     "price": 320,
-    "salePrice": null,
+    "salePrice": 288,
     "sold": false,
     "occasions": [
       "Bridal",
@@ -3105,7 +3105,7 @@ window.PRODUCTS = [
     "colour": "",
     "note": "",
     "price": 345,
-    "salePrice": null,
+    "salePrice": 311,
     "sold": false,
     "occasions": [
       "Bridal",
@@ -3138,7 +3138,7 @@ window.PRODUCTS = [
     "colour": "",
     "note": "",
     "price": 360,
-    "salePrice": null,
+    "salePrice": 324,
     "sold": false,
     "occasions": [
       "Bridal",
@@ -3170,7 +3170,7 @@ window.PRODUCTS = [
     "colour": "",
     "note": "",
     "price": 375,
-    "salePrice": null,
+    "salePrice": 338,
     "sold": false,
     "occasions": [
       "Bridal",
@@ -3204,7 +3204,7 @@ window.PRODUCTS = [
     "colour": "",
     "note": "",
     "price": 230,
-    "salePrice": null,
+    "salePrice": 207,
     "sold": false,
     "occasions": [
       "Wedding Guest",
@@ -3307,7 +3307,7 @@ window.PRODUCTS = [
     "colour": "",
     "note": "",
     "price": 355,
-    "salePrice": null,
+    "salePrice": 320,
     "sold": false,
     "occasions": [
       "Bridal",
@@ -3374,7 +3374,7 @@ window.PRODUCTS = [
     "colour": "",
     "note": "",
     "price": 365,
-    "salePrice": null,
+    "salePrice": 329,
     "sold": false,
     "occasions": [
       "Wedding Guest",
@@ -3408,7 +3408,7 @@ window.PRODUCTS = [
     "colour": "",
     "note": "",
     "price": 575,
-    "salePrice": null,
+    "salePrice": 518,
     "sold": false,
     "occasions": [
       "Wedding Guest",
@@ -3443,7 +3443,7 @@ window.PRODUCTS = [
     "colour": "",
     "note": "",
     "price": 355,
-    "salePrice": null,
+    "salePrice": 320,
     "sold": false,
     "occasions": [
       "Wedding Guest",
@@ -3476,7 +3476,7 @@ window.PRODUCTS = [
     "colour": "",
     "note": "",
     "price": 365,
-    "salePrice": null,
+    "salePrice": 329,
     "sold": false,
     "occasions": [
       "Festive",
@@ -3510,7 +3510,7 @@ window.PRODUCTS = [
     "colour": "",
     "note": "",
     "price": 340,
-    "salePrice": null,
+    "salePrice": 306,
     "sold": false,
     "occasions": [
       "Festive",
@@ -3578,7 +3578,7 @@ window.PRODUCTS = [
     "colour": "",
     "note": "",
     "price": 345,
-    "salePrice": null,
+    "salePrice": 311,
     "sold": false,
     "occasions": [
       "Bridal",
@@ -3612,7 +3612,7 @@ window.PRODUCTS = [
     "colour": "",
     "note": "",
     "price": 230,
-    "salePrice": null,
+    "salePrice": 207,
     "sold": false,
     "occasions": [
       "Festive",
@@ -3645,7 +3645,7 @@ window.PRODUCTS = [
     "colour": "White & Red",
     "note": "Jasmine Double Layer With Rose, A Graceful Blend of Jasmine & Rose",
     "price": 70,
-    "salePrice": null,
+    "salePrice": 63,
     "sold": false,
     "occasions": [],
     "quantity": 4,
@@ -3674,7 +3674,7 @@ window.PRODUCTS = [
     "colour": "White",
     "note": "Jasmine Double Layer in Timeless Traditional Elegance",
     "price": 70,
-    "salePrice": null,
+    "salePrice": 63,
     "sold": false,
     "occasions": [],
     "quantity": 4,
@@ -3702,7 +3702,7 @@ window.PRODUCTS = [
     "colour": "Gold",
     "note": "Goddess with Ruby & Emerald rectangle type set of 2 (Size - 2.8)",
     "price": 120,
-    "salePrice": null,
+    "salePrice": 108,
     "sold": false,
     "occasions": [],
     "quantity": null,
@@ -3758,7 +3758,7 @@ window.PRODUCTS = [
     "colour": "Temple Design in Golden color",
     "note": "Lekshmi Necklace",
     "price": 155,
-    "salePrice": null,
+    "salePrice": 140,
     "sold": false,
     "occasions": [],
     "quantity": null,
@@ -3787,7 +3787,7 @@ window.PRODUCTS = [
     "colour": "Temple Design in Golden color",
     "note": "Necklace and Long Haram Set with Earring",
     "price": 245,
-    "salePrice": null,
+    "salePrice": 221,
     "sold": false,
     "occasions": [],
     "quantity": null,
@@ -3815,7 +3815,7 @@ window.PRODUCTS = [
     "colour": "Temple Design in Golden color",
     "note": "Non Jhumka",
     "price": 65,
-    "salePrice": null,
+    "salePrice": 59,
     "sold": false,
     "occasions": [],
     "quantity": null,
@@ -3842,7 +3842,7 @@ window.PRODUCTS = [
     "colour": "Temple Design in Golden color",
     "note": "Bridal Jhumka Big Size",
     "price": 120,
-    "salePrice": null,
+    "salePrice": 108,
     "sold": false,
     "occasions": [],
     "quantity": null,
@@ -3869,7 +3869,7 @@ window.PRODUCTS = [
     "colour": "Antique Design in Golden color",
     "note": "Antique with Gutta Pusalu Hanging",
     "price": 80,
-    "salePrice": null,
+    "salePrice": 72,
     "sold": false,
     "occasions": [],
     "quantity": null,
@@ -3896,7 +3896,7 @@ window.PRODUCTS = [
     "colour": "Antique Design in Golden color",
     "note": "Ruby Emerald with earchain",
     "price": 95,
-    "salePrice": null,
+    "salePrice": 86,
     "sold": false,
     "occasions": [],
     "quantity": null,
@@ -3923,7 +3923,7 @@ window.PRODUCTS = [
     "colour": "Antique Design in Golden color",
     "note": "Antingue with hook type Ruby and Emerald",
     "price": 85,
-    "salePrice": null,
+    "salePrice": 77,
     "sold": false,
     "occasions": [],
     "quantity": null,
@@ -3950,7 +3950,7 @@ window.PRODUCTS = [
     "colour": "Antique Design in Golden color",
     "note": "Antingue with hook type Ruby",
     "price": 85,
-    "salePrice": null,
+    "salePrice": 77,
     "sold": false,
     "occasions": [],
     "quantity": null,
@@ -3977,7 +3977,7 @@ window.PRODUCTS = [
     "colour": "Temple Design in Golden color",
     "note": "Long Haram with Round beads and Goddess Pentant",
     "price": 179,
-    "salePrice": null,
+    "salePrice": 161,
     "sold": false,
     "occasions": [],
     "quantity": null,
@@ -4006,7 +4006,7 @@ window.PRODUCTS = [
     "colour": "Temple Design in Golden color",
     "note": "Goddess with Ruby",
     "price": 75,
-    "salePrice": null,
+    "salePrice": 68,
     "sold": false,
     "occasions": [],
     "quantity": null,
@@ -4063,7 +4063,7 @@ window.PRODUCTS = [
     "colour": "Temple Design in Golden color",
     "note": "Premium Temple Necklace with Long Pentant",
     "price": 195,
-    "salePrice": null,
+    "salePrice": 176,
     "sold": false,
     "occasions": [],
     "quantity": null,
@@ -4091,7 +4091,7 @@ window.PRODUCTS = [
     "colour": "AD stone  Design in Golden color",
     "note": "single layer AD Stone",
     "price": 70,
-    "salePrice": null,
+    "salePrice": 63,
     "sold": false,
     "occasions": [],
     "quantity": null,
@@ -4119,7 +4119,7 @@ window.PRODUCTS = [
     "colour": "AD stone  Design in Golden color",
     "note": "AD stone with Emerald thick type",
     "price": 95,
-    "salePrice": null,
+    "salePrice": 86,
     "sold": false,
     "occasions": [],
     "quantity": null,
@@ -4177,7 +4177,7 @@ window.PRODUCTS = [
     "colour": "AD  Stone Design in Golden color",
     "note": "Double Layer AD stone",
     "price": 95,
-    "salePrice": null,
+    "salePrice": 86,
     "sold": false,
     "occasions": [],
     "quantity": null,
@@ -4234,7 +4234,7 @@ window.PRODUCTS = [
     "colour": "Coin Design in Golden color",
     "note": "Ruby Emerald Coin",
     "price": 130,
-    "salePrice": null,
+    "salePrice": 117,
     "sold": false,
     "occasions": [],
     "quantity": null,
@@ -4283,7 +4283,7 @@ window.PRODUCTS = [
     "type": "Reusable Flowers",
     "note": "Jasmine Single Layer, Timeless Traditional Elegance",
     "price": 60,
-    "salePrice": null,
+    "salePrice": 54,
     "sold": false,
     "soldAt": null,
     "images": [
