@@ -1,5 +1,15 @@
 [
   {
+    "image": "new year pc 27.jpg",
+    "mobileImage": "1000086995.jpg",
+    "link": "collections.html",
+    "hideText": false,
+    "eyebrow": "",
+    "heading": "New beginnings, timeless elegance.",
+    "description": "Celebrate the New Year with a flat 10% off our entire collection, for three days only.",
+    "seconds": 5
+  },
+  {
     "image": "banner-v3-1.jpg",
     "mobileImage": "banner-v3-1-mobile.jpg",
     "link": "collections.html",
@@ -27,16 +37,6 @@
     "eyebrow": "JEWELLERY & ACCESSORIES",
     "heading": "The finishing touch, for every occasion.",
     "description": "Temple-inspired necklaces, earrings and long harams, picked to pair with every saree.",
-    "seconds": 5
-  },
-  {
-    "image": "new year pc 27.jpg",
-    "mobileImage": "1000086995.jpg",
-    "link": "collections.html",
-    "hideText": false,
-    "eyebrow": "",
-    "heading": "New beginnings, timeless elegance.",
-    "description": "Celebrate the New Year with a flat 10% off our entire collection, for three days only.",
     "seconds": 5
   },
   {
