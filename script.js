@@ -294,6 +294,7 @@ document.addEventListener('DOMContentLoaded', function () {
   initSidebarAdRotator();
 
   initHomeSeriesMarquee();
+  initHomeBudget();
   initJewelleryMarquee();
   initHeroBannerCarousel();
   initHomeVideoShowcase();
@@ -1169,18 +1170,10 @@ function initCollectionsPage() {
 
     grid.innerHTML = pageItems.map(productCardHTML).join('');
     if (countEl) {
-      // Hide the live count entirely in the default "browsing everything"
-      // state — it only earns its place once a filter has actually
-      // narrowed things down. "Hide sold out" on its own doesn't count
-      // as narrowing for this purpose (per explicit request) — the count
-      // only appears once a real filter (category/series/shade/occasion/
-      // search/price) is active, whether or not sold-out is also hidden.
-      if (isUnfiltered(true)) {
-        countEl.style.display = 'none';
-      } else {
-        countEl.style.display = '';
-        countEl.textContent = filtered.length + (filtered.length === 1 ? ' saree' : ' sarees');
-      }
+      // Mobile shows "Showing N sarees" under the Filters bar at all
+      // times (the count row is hidden by CSS on desktop).
+      countEl.style.display = '';
+      countEl.textContent = 'Showing ' + filtered.length + (filtered.length === 1 ? ' saree' : ' sarees');
     }
 
     // Active-filter indicator: without it, arriving from header search
@@ -1276,6 +1269,9 @@ function initCollectionsPage() {
         recomputePriceBounds();
       }});
     }
+
+    var mfClearBtn = document.getElementById('mf-clear');
+    if (mfClearBtn) mfClearBtn.classList.toggle('is-off', !tags.length);
 
     if (!tags.length) {
       activeFiltersRow.style.display = 'none';
@@ -1399,6 +1395,44 @@ function initCollectionsPage() {
       filtersBox.classList.toggle('collapsed');
     });
   }
+
+  // Mobile: Sort moves into the golden Filters bar (Filters | Sort), so
+  // the search box can take the row it used to share; on desktop it goes
+  // back to where it was.
+  (function () {
+    var sortEl = document.getElementById('sort-select');
+    var rowEl = document.getElementById('collections-search-row');
+    var mfMq = window.matchMedia('(max-width: 900px)');
+    if (!sortEl || !rowEl || !filtersBox || !filtersBoxHead) return;
+    var head = document.createElement('div');
+    head.className = 'mf-head';
+    var divider = document.createElement('span');
+    divider.className = 'mf-div';
+    divider.setAttribute('aria-hidden', 'true');
+    var home = document.createComment('sort-home');
+    rowEl.insertBefore(home, sortEl);
+    function place() {
+      if (mfMq.matches) {
+        if (!head.parentNode) {
+          filtersBox.insertBefore(head, filtersBox.firstChild);
+          head.appendChild(filtersBoxHead);
+          head.appendChild(divider);
+          head.appendChild(sortEl);
+        }
+      } else if (head.parentNode) {
+        home.parentNode.insertBefore(sortEl, home.nextSibling);
+        filtersBox.insertBefore(filtersBoxHead, head);
+        head.parentNode.removeChild(head);
+      }
+    }
+    place();
+    if (mfMq.addEventListener) mfMq.addEventListener('change', place); else mfMq.addListener(place);
+    var mfClear = document.getElementById('mf-clear');
+    var realClear = document.getElementById('qf-clear-all');
+    if (mfClear && realClear) {
+      mfClear.addEventListener('click', function () { realClear.click(); });
+    }
+  })();
 
   // Scroll hint: shows a small circled arrow at the right edge of the
   // chip row whenever it has more content scrolled off-screen than fits
@@ -2007,12 +2041,13 @@ function initJewelleryAccessoriesPage() {
     noResultsEl.style.display = filtered.length ? 'none' : 'block';
 
     if (resultsCountEl) {
-      if (isUnfiltered(true)) {
-        resultsCountEl.style.display = 'none';
-      } else {
-        resultsCountEl.style.display = '';
-        resultsCountEl.textContent = filtered.length + (filtered.length === 1 ? ' piece' : ' pieces');
-      }
+      // Always filled in; on desktop CSS hides it while nothing is filtered,
+      // on mobile it sits under the Filters bar next to Clear All.
+      var jaUnfiltered = isUnfiltered(true);
+      resultsCountEl.classList.toggle('is-unfiltered', jaUnfiltered);
+      resultsCountEl.textContent = 'Showing ' + filtered.length + (filtered.length === 1 ? ' piece' : ' pieces');
+      var jaMfClear = document.getElementById('ja-mf-clear');
+      if (jaMfClear) jaMfClear.classList.toggle('is-off', jaUnfiltered);
     }
 
     var jaNoteEl = document.getElementById('ja-active-filter-note');
@@ -2259,6 +2294,41 @@ function initJewelleryAccessoriesPage() {
       jaSidebar.classList.toggle('collapsed');
     });
   }
+
+  // Mobile: Sort moves into the golden Filters bar (Filters | Sort), the
+  // search box takes the row it shared, same as Sarees.
+  (function () {
+    var sortEl = document.getElementById('ja-sort-select');
+    var rowEl = document.getElementById('ja-search-row');
+    var mq = window.matchMedia('(max-width: 900px)');
+    if (!sortEl || !rowEl || !jaSidebar || !filtersBoxHead) return;
+    var head = document.createElement('div');
+    head.className = 'mf-head';
+    var divider = document.createElement('span');
+    divider.className = 'mf-div';
+    divider.setAttribute('aria-hidden', 'true');
+    var home = document.createComment('sort-home');
+    rowEl.insertBefore(home, sortEl);
+    function place() {
+      if (mq.matches) {
+        if (!head.parentNode) {
+          jaSidebar.insertBefore(head, jaSidebar.firstChild);
+          head.appendChild(filtersBoxHead);
+          head.appendChild(divider);
+          head.appendChild(sortEl);
+        }
+      } else if (head.parentNode) {
+        home.parentNode.insertBefore(sortEl, home.nextSibling);
+        jaSidebar.insertBefore(filtersBoxHead, head);
+        head.parentNode.removeChild(head);
+      }
+    }
+    place();
+    if (mq.addEventListener) mq.addEventListener('change', place); else mq.addListener(place);
+    var mfc = document.getElementById('ja-mf-clear');
+    var realClear = document.getElementById('ja-clear-all-filters');
+    if (mfc && realClear) mfc.addEventListener('click', function () { realClear.click(); });
+  })();
 
   // Animated scroll-hint circle on the category chip row — same
   // reasoning and behavior as Sarees' quick-filter-chips: the row's
@@ -4475,7 +4545,7 @@ function initHeroBannerCarousel() {
           ? '<source media="(max-width: 880px)" ' + (first ? 'srcset' : 'data-srcset') + '="' + FOLDER + b.mobileImage + '">'
           : '';
         return (
-          '<div class="hero-banner-slide' + (first ? ' is-active' : '') + (b.fade ? ' has-fade' : '') + '">' +
+          '<div class="hero-banner-slide' + (first ? ' is-active' : '') + ((!b.hideText && b.fade !== false) ? ' has-fade' : '') + '">' +
             '<picture>' + mobileSource +
               '<img ' + (first ? 'src="' + FOLDER + b.image + '" fetchpriority="high" decoding="async"' : 'data-src="' + FOLDER + b.image + '"') + imgClass + ' alt="Pavnika by Saranya featured banner">' +
             '</picture>' +
@@ -6911,6 +6981,35 @@ function initDraggableMarquee(container, track, options) {
    page load. Clicking one goes to Collections with that saree's detail
    popup open, but the grid behind it stays fully unfiltered (the whole
    catalogue) — it's just the entry point, not a narrowed view. */
+function initHomeBudget() {
+  var tilesEl = document.getElementById('bud-tiles');
+  if (!tilesEl || typeof window.PRODUCTS === 'undefined') return;
+
+  // In-stock sarees only (jewellery and accessories have their own page)
+  var prices = window.PRODUCTS.filter(function (p) {
+    return p && p.price && p.type !== 'jewellery' && p.type !== 'accessory' && !isSoldOutExpired(p);
+  }).map(function (p) { return effectivePrice(p); }).filter(function (n) { return n > 0; });
+  if (!prices.length) { var sec = document.getElementById('budget-section'); if (sec) sec.style.display = 'none'; return; }
+  var top = Math.ceil(Math.max.apply(null, prices) / 100) * 100;
+  function countIn(lo, hi) { return prices.filter(function (n) { return n >= lo && n <= hi; }).length; }
+
+  // Budget bands; one with nothing in it is left out. Each opens the Sarees
+  // page already set to that price range.
+  var bands = [
+    { lo: 0, hi: 300, label: 'Under AED 300' },
+    { lo: 300, hi: 600, label: 'AED 300 \u2013 600' },
+    { lo: 600, hi: 900, label: 'AED 600 \u2013 900' },
+    { lo: 900, hi: top, label: 'AED 900 & above' }
+  ];
+  var arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  tilesEl.innerHTML = bands.map(function (b) {
+    var n = countIn(b.lo, b.hi);
+    if (!n) return '';
+    return '<a class="bud-tile" href="collections.html?priceMin=' + b.lo + '&priceMax=' + b.hi + '"><span class="bud-txt"><span class="bud-k">' + b.label +
+      '</span><span class="bud-n">' + n + (n === 1 ? ' saree' : ' sarees') + '</span></span><span class="bud-ar">' + arrow + '</span></a>';
+  }).join('');
+}
+
 function initOccasionShowcase() {
   var wrap = document.getElementById('occasion-showcase');
   var track = document.getElementById('ocs-track');

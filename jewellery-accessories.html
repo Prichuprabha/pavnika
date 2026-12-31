@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://storage.googleapis.com" crossorigin>
 <link rel="dns-prefetch" href="https://storage.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=341">
+<link rel="stylesheet" href="style.css?v=345">
 </head>
 <body>
 <header class="site-header">
@@ -240,7 +240,7 @@
 
       <div class="ja-results-area">
         <span class="active-filter-note" id="ja-active-filter-note"></span>
-        <p class="live-count" id="ja-results-count"></p>
+        <div class="mf-count-row"><p class="live-count" id="ja-results-count"></p><button type="button" class="mf-clear is-off" id="ja-mf-clear" aria-label="Clear all filters">Clear All <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button></div>
         <!-- 8 skeleton placeholders, visible the instant the page paints
              (static HTML, no JS needed) -- shown only until render() in
              script.js replaces this whole container's innerHTML with the
@@ -343,7 +343,7 @@
 </footer>
 
 <script src="products-data.js"></script>
-<script src="script.js?v=299"></script>
+<script src="script.js?v=303"></script>
 <script src="chat-widget.js?v=3" defer></script>
 </body>
 </html>

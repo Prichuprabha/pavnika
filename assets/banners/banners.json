@@ -1,15 +1,5 @@
 [
   {
-    "image": "new year pc 27.jpg",
-    "mobileImage": "1000086995.jpg",
-    "link": "collections.html",
-    "hideText": false,
-    "eyebrow": "",
-    "heading": "New beginnings, timeless elegance.",
-    "description": "Celebrate the New Year with a flat 10% off our entire collection, for three days only.",
-    "seconds": 5
-  },
-  {
     "image": "banner-v3-1.jpg",
     "mobileImage": "banner-v3-1-mobile.jpg",
     "link": "collections.html",
@@ -48,5 +38,15 @@
     "heading": "Real zari. Genuine silk. Made to be treasured.",
     "description": "Premium Kancheepuram sarees, handwoven by artisans.",
     "seconds": ""
+  },
+  {
+    "image": "",
+    "mobileImage": "",
+    "link": "collections.html",
+    "hideText": false,
+    "eyebrow": "",
+    "heading": "",
+    "description": "",
+    "seconds": 5
   }
 ]
