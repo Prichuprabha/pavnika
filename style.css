@@ -7375,3 +7375,60 @@ section.trust-strip{background:linear-gradient(180deg,#F6E7D6,#F9EEE2);border-to
 /* Brides sits right above the reviews: both are burgundy, so a fine gold line separates them */
 .br2 + .wom-section{position:relative;border-top:0}
 .br2 + .wom-section:before{content:"";position:absolute;left:50%;top:0;transform:translateX(-50%);width:min(560px,78%);height:1px;background:linear-gradient(90deg,transparent,rgba(201,165,106,.7),transparent)}
+
+/* ===== v356 ===== */
+/* Trending Now (phone): page numbers like Shop by occasion */
+.cur-count{display:none}
+@media(max-width:640px){
+  .cur-count{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:6px;color:#3C1223;font-size:.92rem;letter-spacing:.1em}
+  .cur-count i{display:block;width:46px;height:1px;background:#C9A56A}
+  .cur-count b{font-weight:500}
+}
+/* Trending Now (PC): curved gold-framed cards with the same travelling shine as Shop by occasion */
+@media(min-width:641px){
+  .curated-grid:not(.is-carousel) .curated-tile{border-radius:14px;border:1.5px solid #C9A56A;box-shadow:0 10px 26px rgba(60,18,35,.16);transition:box-shadow .4s ease,border-color .4s ease}
+}
+@media(min-width:901px) and (hover:hover){
+  .curated-grid:not(.is-carousel) .curated-tile:hover{border-color:#D9B97E;box-shadow:0 16px 34px rgba(60,18,35,.28)}
+  .curated-grid:not(.is-carousel) .curated-tile:after{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;pointer-events:none;z-index:6;opacity:0;transition:opacity .5s ease;
+    background:conic-gradient(from var(--ocs-ang),rgba(226,190,116,0) 0deg,rgba(226,190,116,0) 250deg,rgba(255,238,190,.95) 305deg,rgba(226,190,116,0) 345deg,rgba(226,190,116,0) 360deg);
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+    filter:drop-shadow(0 0 4px rgba(226,190,116,.55))}
+  .curated-grid:not(.is-carousel) .curated-tile:hover:after{opacity:1;animation:ocsShine 2.6s linear infinite}
+}
+/* Brides (home): no leaf at the lower right; the lotus art fades in from the left like the reviews section */
+@media(min-width:900px){.br2:not(#brides) .br2-flower{display:none}}
+.br2-lotus{display:none}
+@media(min-width:901px){
+  .br2:not(#brides) .br2-lotus{display:block;position:absolute;top:0;left:0;height:100%;width:auto;z-index:0;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,#000 55%,transparent 98%);mask-image:linear-gradient(90deg,#000 55%,transparent 98%);opacity:.9}
+}
+/* Journal (home): tidier size + room between the feature and the four cards */
+.jx > .container{max-width:1120px}
+.jx > .container > .jx-feature{margin-bottom:46px}
+@media(min-width:881px){
+  .jx{padding-top:56px;padding-bottom:56px}
+  .jx-head{margin-bottom:28px}
+  .jx-head h2{font-size:clamp(2rem,3.4vw,2.7rem)}
+  .jx-feature{grid-template-columns:1.15fr 1fr;gap:40px}
+  .jx-feature .im{aspect-ratio:16/9.2}
+  .jx-feature h3{font-size:1.95rem}
+  .jt{margin-bottom:0}
+  .jx-cta{margin-top:34px}
+}
+@media(min-width:901px){
+  .br2:not(#brides) .br2-lotus{opacity:.7;-webkit-mask-image:linear-gradient(90deg,#000 45%,transparent 95%),linear-gradient(180deg,#000 50%,transparent 92%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,#000 45%,transparent 95%),linear-gradient(180deg,#000 50%,transparent 92%);mask-composite:intersect}
+}
+/* Brides (home, PC): the dark-burgundy left panel of the reviews section carries up into this section,
+   with only the dark flower line-art (top of the same picture) showing at the top left */
+@media(min-width:901px){
+  .br2:not(#brides):before{content:"";position:absolute;left:0;top:0;bottom:0;width:380px;z-index:0;pointer-events:none;
+    background:linear-gradient(90deg,rgba(41,3,11,.92) 0%,rgba(41,3,11,.8) 55%,rgba(41,3,11,0) 100%)}
+  .br2:not(#brides) .br2-lotus{display:block;position:absolute;top:0;left:0;width:380px;height:auto;z-index:1;opacity:1;pointer-events:none;
+    -webkit-mask-image:linear-gradient(90deg,#000 55%,transparent 100%),linear-gradient(180deg,#000 0%,#000 20%,transparent 31%);-webkit-mask-composite:source-in;
+    mask-image:linear-gradient(90deg,#000 55%,transparent 100%),linear-gradient(180deg,#000 0%,#000 20%,transparent 31%);mask-composite:intersect}
+}
+
+@media(min-width:901px){
+  .br2:not(#brides):before{width:var(--lampw,380px);background:linear-gradient(90deg,rgb(41,3,11) 0%,rgb(41,3,11) 68%,rgba(41,3,11,0) 98%)}
+  .br2:not(#brides) .br2-lotus{width:var(--lampw,380px);-webkit-mask-image:linear-gradient(90deg,#000 68%,transparent 98%),linear-gradient(180deg,#000 0%,#000 20%,transparent 31%);mask-image:linear-gradient(90deg,#000 68%,transparent 98%),linear-gradient(180deg,#000 0%,#000 20%,transparent 31%)}
+}

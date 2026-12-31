@@ -7493,8 +7493,20 @@ function initCuratedCarousel(grid, tilesHtml) {
 
   var flow = grid.classList.contains('cur-variant-b');
   if (flow) GAP = -52; // neighbours tuck behind the centre card
+  var countEl = null;
+  if (flow) {
+    countEl = document.createElement('div');
+    countEl.className = 'cur-count';
+    countEl.setAttribute('aria-hidden', 'true');
+    grid.parentNode.insertBefore(countEl, grid.nextSibling);
+  }
   function paintFlow() {
     if (!flow) return;
+    if (countEl) {
+      var cur = ((idx - 1) % N + N) % N + 1;
+      countEl.innerHTML = '<i></i><span><b>' + (cur < 10 ? '0' : '') + cur + '</b> / ' + (N < 10 ? '0' : '') + N + '</span><i></i>';
+    }
+    syncTrendingButtons(grid);
     slides.forEach(function (s, k) {
       var d = k - idx;
       s.classList.toggle('is-c', d === 0);
@@ -7594,10 +7606,24 @@ function initCuratedCarousel(grid, tilesHtml) {
     window.removeEventListener('scroll', onScroll);
     document.removeEventListener('click', onDocClick);
     grid.classList.remove('is-carousel');
+    if (countEl && countEl.parentNode) countEl.parentNode.removeChild(countEl);
     grid.__teardown = null;
   };
 }
 /*CAROUSEL-END*/
+
+// Trending Now cards: an item already in the cart keeps showing "Added" (and
+// opens the cart when tapped) however far the carousel has moved since.
+function syncTrendingButtons(grid) {
+  if (!grid) return;
+  var ids = cartGetItems();
+  grid.querySelectorAll('.cur-add').forEach(function (a) {
+    var inCart = ids.indexOf(a.getAttribute('data-pid')) !== -1;
+    a.classList.toggle('is-added', inCart);
+    var want = inCart ? 'Added \u2713' : 'Add to Cart';
+    if (a.textContent !== want) a.textContent = want;
+  });
+}
 
 function initCuratedShowcase() {
   var grid = document.getElementById('curated-showcase');
@@ -7718,16 +7744,14 @@ function initCuratedShowcase() {
       var p = findItem(b.getAttribute('data-pid'));
       if (!p) return;
       var act = b.getAttribute('data-act');
+      if (act === 'add' && cartGetItems().indexOf(p.id) !== -1) { openCartDrawer(); return; }
       if (act === 'heart') {
         var has = wishlistGetItems().indexOf(p.id) !== -1;
         if (has) wishlistRemoveItem(p.id); else wishlistAddItem(p);
         grid.querySelectorAll('.cur-heart[data-pid="' + p.id + '"]').forEach(function (h) { h.classList.toggle('on', !has); });
       } else if (act === 'add') {
         cartAddItem(p, 1);
-        grid.querySelectorAll('.cur-add[data-pid="' + p.id + '"]').forEach(function (a) {
-          a.classList.add('is-added'); a.textContent = 'Added \u2713';
-          setTimeout(function () { a.classList.remove('is-added'); a.textContent = 'Add to Cart'; }, 1800);
-        });
+        syncTrendingButtons(grid);
       } else if (act === 'buy') {
         cartAddItem(p, 1);
         openCartDrawer();
