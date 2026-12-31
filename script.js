@@ -1437,7 +1437,7 @@ function initCollectionsPage() {
     var mfClear = document.getElementById('mf-clear');
     var realClear = document.getElementById('qf-clear-all');
     if (mfClear && realClear) {
-      mfClear.addEventListener('click', function () { realClear.click(); });
+      mfClear.addEventListener('click', function () { realClear.click(); filtersBox.classList.add('collapsed'); });
     }
   })();
 
@@ -2339,7 +2339,7 @@ function initJewelleryAccessoriesPage() {
     if (mq.addEventListener) mq.addEventListener('change', place); else mq.addListener(place);
     var mfc = document.getElementById('ja-mf-clear');
     var realClear = document.getElementById('ja-clear-all-filters');
-    if (mfc && realClear) mfc.addEventListener('click', function () { realClear.click(); });
+    if (mfc && realClear) mfc.addEventListener('click', function () { realClear.click(); jaSidebar.classList.add('collapsed'); });
   })();
 
   // Animated scroll-hint circle on the category chip row — same

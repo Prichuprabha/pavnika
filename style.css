@@ -7293,3 +7293,4 @@ section.trust-strip{background:linear-gradient(180deg,#F6E7D6,#F9EEE2);border-to
   .filters-box,#ja-sidebar{border-radius:16px}
 }
 @media(max-width:900px){.collections-search-row .search-input,#ja-search-row .search-input{height:40px!important;min-height:0!important;padding-top:0!important;padding-bottom:0!important}}
+@media(max-width:700px){.home-fullbanner{margin-top:-36px}}
