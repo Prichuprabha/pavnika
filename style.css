@@ -7457,3 +7457,23 @@ section.trust-strip{background:linear-gradient(180deg,#F6E7D6,#F9EEE2);border-to
 /* v363: Journal page — space between the four cards and "Behind the scenes" */
 .jlist .jx-feature{margin-top:56px}
 @media(max-width:880px){.jlist .jx-feature{margin-top:40px}}
+
+/* v364: "You May Also Like" — heading with previous/next arrows and counter */
+.related-sarees-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px}
+.related-sarees-head .related-sarees-title{margin:0}
+.rs-ctl{display:flex;align-items:center;gap:6px}
+.rs-count{font-size:.68rem;letter-spacing:.04em;opacity:.8;margin-right:4px;color:var(--ivory);font-variant-numeric:tabular-nums}
+.rs-arrow{width:28px;height:28px;border-radius:50%;border:1px solid rgba(226,190,116,.7);background:transparent;color:var(--gold-light);display:inline-flex;align-items:center;justify-content:center;padding:0;cursor:pointer;transition:background .2s,color .2s,opacity .2s}
+.rs-arrow:hover:not(:disabled){background:var(--gold-light);color:#2b0d1a}
+.rs-arrow:disabled{opacity:.3;cursor:default}
+.lightbox-theme-light .rs-count{color:var(--ink)}
+.lightbox-theme-light .rs-arrow{border-color:#b8924e;color:#8f6b2f}
+.lightbox-theme-light .rs-arrow:hover:not(:disabled){background:#b8924e;color:#fff}
+.related-sarees-scroll{scroll-behavior:auto}
+.rs-count{color:#faf7ef}
+.lightbox-theme-light .rs-count{color:var(--ink)}
+.related-sarees-scroll{scroll-snap-type:x proximity}
+.related-saree-item{scroll-snap-align:start}
+.lightbox-theme-light.lightbox-saree-colors .rs-count{color:#faf7ef}
+.lightbox-theme-light.lightbox-saree-colors .rs-arrow{border-color:rgba(226,190,116,.7);color:var(--gold-light)}
+.lightbox-theme-light.lightbox-saree-colors .rs-arrow:hover:not(:disabled){background:var(--gold-light);color:#2b0d1a}

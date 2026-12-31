@@ -2912,7 +2912,11 @@ function buildLightbox() {
           '</div>' +
           '<p class="interest-badge" id="lightbox-interest" style="display:none;"></p>' +
           '<div class="related-sarees-block" id="related-sarees-block" style="display:none;">' +
-            '<p class="related-sarees-title">You May Also Like</p>' +
+            '<div class="related-sarees-head"><p class="related-sarees-title">You May Also Like</p>' +
+              '<span class="rs-ctl" id="rs-ctl"><span class="rs-count" id="rs-count"></span>' +
+                '<button type="button" class="rs-arrow" id="rs-prev" aria-label="Previous items"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>' +
+                '<button type="button" class="rs-arrow" id="rs-next" aria-label="Next items"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>' +
+              '</span></div>' +
             '<div class="related-sarees-scroll" id="related-sarees-scroll"></div>' +
           '</div>' +
           '<div class="care-accordion">' +
@@ -3292,6 +3296,41 @@ window.openLightbox = function (product, sizeAlreadyConfirmed) {
             if (picked) window.openLightbox(picked);
           };
         });
+        // Previous / next arrows + "1–4 of 6" counter in the heading.
+        (function () {
+          var prev = document.getElementById('rs-prev');
+          var next = document.getElementById('rs-next');
+          var cnt = document.getElementById('rs-count');
+          var ctl = document.getElementById('rs-ctl');
+          if (!prev || !next || !cnt) return;
+          function metrics() {
+            var items = relatedScroll.querySelectorAll('.related-saree-item');
+            var step = items.length > 1 ? items[1].offsetLeft - items[0].offsetLeft : 98;
+            return { n: items.length, step: step || 98 };
+          }
+          function update() {
+            var m = metrics();
+            var maxScroll = relatedScroll.scrollWidth - relatedScroll.clientWidth;
+            ctl.style.visibility = maxScroll > 4 ? 'visible' : 'hidden';
+            var first = Math.round(relatedScroll.scrollLeft / m.step) + 1;
+            var last = Math.min(m.n, Math.floor((relatedScroll.scrollLeft + relatedScroll.clientWidth + 2) / m.step));
+            if (relatedScroll.scrollLeft >= maxScroll - 2) last = m.n;
+            cnt.textContent = first + '\u2013' + Math.max(first, last) + ' of ' + m.n;
+            prev.disabled = relatedScroll.scrollLeft <= 2;
+            next.disabled = relatedScroll.scrollLeft >= maxScroll - 2;
+          }
+          function page(dir) {
+            var m = metrics();
+            var per = Math.max(1, Math.floor(relatedScroll.clientWidth / m.step));
+            relatedScroll.scrollBy({ left: dir * per * m.step, behavior: 'smooth' });
+          }
+          prev.onclick = function () { page(-1); };
+          next.onclick = function () { page(1); };
+          relatedScroll.onscroll = update;
+          relatedScroll.scrollLeft = 0;
+          update();
+          setTimeout(update, 250);
+        })();
       } else {
         relatedBlock.style.display = 'none';
       }
