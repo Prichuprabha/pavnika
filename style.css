@@ -7432,3 +7432,20 @@ section.trust-strip{background:linear-gradient(180deg,#F6E7D6,#F9EEE2);border-to
   .br2:not(#brides):before{width:var(--lampw,380px);background:linear-gradient(90deg,rgb(41,3,11) 0%,rgb(41,3,11) 68%,rgba(41,3,11,0) 98%)}
   .br2:not(#brides) .br2-lotus{width:var(--lampw,380px);-webkit-mask-image:linear-gradient(90deg,#000 68%,transparent 98%),linear-gradient(180deg,#000 0%,#000 20%,transparent 31%);mask-image:linear-gradient(90deg,#000 68%,transparent 98%),linear-gradient(180deg,#000 0%,#000 20%,transparent 31%)}
 }
+/* ===== v360 ===== */
+.jx > .container{max-width:none}
+@media(min-width:881px){
+  .jx-feature{grid-template-columns:1fr 1fr;gap:56px;max-width:1240px;margin-left:auto;margin-right:auto}
+  .jx-feature .im{aspect-ratio:16/9.6}
+  .jt{max-width:1240px;margin-left:auto;margin-right:auto}
+}
+/* fine line above "Wore Pavnika on your wedding day?" fades out at both ends */
+.br2-foot{border-top:0;position:relative}
+.br2-foot:before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,rgba(246,223,213,0) 0%,rgba(246,223,213,.35) 18%,rgba(246,223,213,.35) 82%,rgba(246,223,213,0) 100%)}
+@media(min-width:881px){
+  .jx-feature{max-width:none;grid-template-columns:1.1fr 1fr;gap:64px}
+  .jx-feature .im{aspect-ratio:16/8.6}
+  .jt{max-width:none}
+  .jx-feature h3{font-size:2.1rem}
+}
+@media(min-width:881px){.jx-feature .im{max-height:440px}}
