@@ -1,5 +1,15 @@
 [
   {
+    "image": "banner-newyear.jpg",
+    "mobileImage": "banner-newyear-mobile.jpg",
+    "link": "collections.html",
+    "hideText": false,
+    "eyebrow": "HAPPY NEW YEAR",
+    "heading": "New beginnings, timeless elegance.",
+    "description": "Celebrate the New Year with a flat 10% off our entire collection, for three days only.",
+    "seconds": 8
+  },
+  {
     "image": "banner-v3-1.jpg",
     "mobileImage": "banner-v3-1-mobile.jpg",
     "link": "collections.html",

@@ -4545,7 +4545,7 @@ function initHeroBannerCarousel() {
           ? '<source media="(max-width: 880px)" ' + (first ? 'srcset' : 'data-srcset') + '="' + FOLDER + b.mobileImage + '">'
           : '';
         return (
-          '<div class="hero-banner-slide' + (first ? ' is-active' : '') + ((!b.hideText && b.fade !== false) ? ' has-fade' : '') + '">' +
+          '<div class="hero-banner-slide' + (first ? ' is-active' : '') + ((!b.hideText && b.fade !== false && !/newyear/i.test(b.image || '')) ? ' has-fade' : '') + ((!b.hideText && /newyear/i.test(b.image || '')) ? ' has-dark' : '') + '">' +
             '<picture>' + mobileSource +
               '<img ' + (first ? 'src="' + FOLDER + b.image + '" fetchpriority="high" decoding="async"' : 'data-src="' + FOLDER + b.image + '"') + imgClass + ' alt="Pavnika by Saranya featured banner">' +
             '</picture>' +
@@ -4640,6 +4640,7 @@ function initHeroBannerCarousel() {
         if (pinnedEl) {
           pinnedEl.classList.toggle('text-hidden', hide);
           pinnedEl.classList.toggle('text-ready', !hide);
+          pinnedEl.classList.toggle('tone-dark', !hide && /newyear/i.test((banners[i] && banners[i].image) || ''));
         }
 
         var slot = banners[i] || {};
