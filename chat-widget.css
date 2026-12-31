@@ -53,9 +53,13 @@ body:has(#qf-sheet-overlay.is-open) .chat-fab, body:has(#qf-sheet-overlay.is-ope
 }
 body:has(#cart-drawer-overlay.is-open) .chat-call,body:has(#wishlist-drawer-overlay.is-open) .chat-call,body:has(#search-panel.is-open) .chat-call,body:has(.appt-overlay.is-open) .chat-call,body:has(.lightbox-overlay.is-visible) .chat-call,body:has(#gate-overlay-root.is-open) .chat-call,body:has(.collections-sidebar.is-open) .chat-call,body:has(#qf-sheet-overlay.is-open) .chat-call{opacity:0!important;visibility:hidden!important}
 
-/* v7: on open, the phone button animates first, then the label and popup follow */
-.chat-panel.is-open{transition:opacity .3s .5s,transform .3s .5s}
+/* v8: phone leads, then (PC) drags the "Chat with us" pill out, then the popup */
+.chat-panel.is-open{transition:opacity .3s .3s,transform .3s .3s}
+.chat-call{transition:transform .3s cubic-bezier(.3,.8,.3,1)}
 @media(min-width:881px){
-  .chat-fab.is-open{transition:width .45s cubic-bezier(.3,.8,.3,1) .45s,padding .45s .45s}
-  .chat-fab.is-open .chat-label{transition:opacity .3s .8s}
+  .chat-call{transition:transform .25s ease-out,translate .45s cubic-bezier(.3,.8,.3,1)}
+  .chat-call.is-open{transform:translateX(-54px);translate:-118px 0;transition:transform .25s ease-out,translate .45s cubic-bezier(.3,.8,.3,1) .25s}
+  .chat-fab.is-open{transition:width .45s cubic-bezier(.3,.8,.3,1) .25s,padding .45s .25s}
+  .chat-fab.is-open .chat-label{transition:opacity .3s .55s}
+  .chat-panel.is-open{transition:opacity .3s .7s,transform .3s .7s}
 }
