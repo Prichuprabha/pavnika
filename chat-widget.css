@@ -40,3 +40,15 @@ body:has(#qf-sheet-overlay.is-open) .chat-fab, body:has(#qf-sheet-overlay.is-ope
 .chat-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .chat-head-logo{width:46px;height:46px;border-radius:50%;flex:0 0 46px;object-fit:cover;background:#fff;border:1px solid rgba(255,255,255,.35)}
 @media(min-width:881px){.chat-fab{right:48px}.chat-panel{right:48px}}
+
+/* v4: call button tucked behind the WhatsApp button */
+.chat-call{position:fixed;right:48px;bottom:22px;z-index:69;width:46px;height:46px;border-radius:50%;background:#0b4a9e;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(0,0,0,.2);transform:translateX(-15px);pointer-events:none;transition:transform .5s cubic-bezier(.3,.8,.3,1) .12s}
+.chat-call svg{width:20px;height:20px}
+.chat-call.is-open{transform:translateX(-174px);pointer-events:auto}
+@media(min-width:881px){.chat-fab,.chat-call{right:48px}.chat-panel{right:48px}}
+@media(max-width:880px){
+  .chat-call{right:14px;bottom:84px;width:42px;height:42px;transform:translateY(-15px)}
+  .chat-call.is-open{transform:translateY(-50px)}
+  .chat-panel{bottom:190px}
+}
+body:has(#cart-drawer-overlay.is-open) .chat-call,body:has(#wishlist-drawer-overlay.is-open) .chat-call,body:has(#search-panel.is-open) .chat-call,body:has(.appt-overlay.is-open) .chat-call,body:has(.lightbox-overlay.is-visible) .chat-call,body:has(#gate-overlay-root.is-open) .chat-call,body:has(.collections-sidebar.is-open) .chat-call,body:has(#qf-sheet-overlay.is-open) .chat-call{opacity:0!important;visibility:hidden!important}

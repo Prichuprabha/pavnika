@@ -7449,3 +7449,11 @@ section.trust-strip{background:linear-gradient(180deg,#F6E7D6,#F9EEE2);border-to
   .jx-feature h3{font-size:2.1rem}
 }
 @media(min-width:881px){.jx-feature .im{max-height:440px}}
+
+/* v363: PC hero — CSS first-paint height matches the JS height (no grow-then-shrink) */
+@media (min-width:881px){
+  .hero-pin-wrapper,.hero-banner-pinned{height:min(max(33.68vw,540px),calc(100vh - 65px))}
+}
+/* v363: Journal page — space between the four cards and "Behind the scenes" */
+.jlist .jx-feature{margin-top:56px}
+@media(max-width:880px){.jlist .jx-feature{margin-top:40px}}
