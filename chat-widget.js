@@ -9,7 +9,7 @@
   function build() {
     if (document.getElementById('chat-fab') || document.querySelector('link[href^="chat-widget.css"]')) return;
     var link = document.createElement('link');
-    link.rel = 'stylesheet'; link.href = 'chat-widget.css?v=8';
+    link.rel = 'stylesheet'; link.href = 'chat-widget.css?v=9';
     link.onload = function () { mount(); };
     link.onerror = function () { /* no styles -> don't show an unstyled widget */ };
     document.head.appendChild(link);
