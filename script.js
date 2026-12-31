@@ -7144,8 +7144,15 @@ function initOccasionShowcase() {
   }
   if (mq.addEventListener) mq.addEventListener('change', onMq); else mq.addListener(onMq);
 
+  // One step at a time: a timer tick and the scroll-triggered step used to
+  // land close together and move the cards twice. Anything arriving while a
+  // slide is still in motion is ignored.
+  var lastAdvance = 0;
   function advance() {
     if (!mq.matches || document.hidden) return;
+    var now = Date.now();
+    if (now - lastAdvance < 1400) return;
+    lastAdvance = now;
     goTo(active + 1, true);
   }
 
@@ -7484,11 +7491,26 @@ function initCuratedCarousel(grid, tilesHtml) {
   var GAP = 12, CYCLE_MS = 5700, SLIDE_MS = 700; // 5s settled + 0.7s slide
   var idx = 1, busy = false, visible = false, touching = false, swiped = false, revealed = false, timer = null;
 
+  var flow = grid.classList.contains('cur-variant-b');
+  if (flow) GAP = -52; // neighbours tuck behind the centre card
+  function paintFlow() {
+    if (!flow) return;
+    slides.forEach(function (s, k) {
+      var d = k - idx;
+      s.classList.toggle('is-c', d === 0);
+      s.classList.toggle('is-p', d === -1);
+      s.classList.toggle('is-n', d === 1);
+      s.classList.toggle('is-far', Math.abs(d) > 1);
+    });
+  }
   function place(animate) {
     var vw = grid.clientWidth, cw = slides[0].offsetWidth;
     var x = (vw - cw) / 2 - idx * (cw + GAP);
     track.style.transition = animate ? 'transform ' + SLIDE_MS + 'ms cubic-bezier(0.22, 1, 0.36, 1)' : 'none';
     track.style.transform = 'translate3d(' + x + 'px,0,0)';
+    if (!animate) slides.forEach(function (s) { s.style.transition = 'none'; });
+    paintFlow();
+    if (!animate) { void track.offsetWidth; slides.forEach(function (s) { s.style.transition = ''; }); }
   }
   function setRevealed(on) {
     revealed = on;
@@ -7563,7 +7585,7 @@ function initCuratedCarousel(grid, tilesHtml) {
     if (!s) return;
     if (s !== slides[idx]) { e.preventDefault(); goTo(slides.indexOf(s)); restart(); return; }
     // centred card: first tap raises the caption, second tap opens the item
-    if (!revealed) { e.preventDefault(); setRevealed(true); }
+    if (!revealed && !grid.classList.contains('cur-variant-a') && !grid.classList.contains('cur-variant-b')) { e.preventDefault(); setRevealed(true); }
   });
 
   grid.__teardown = function () {
@@ -7657,12 +7679,70 @@ function initCuratedShowcase() {
     );
   });
 
+  // ---- Phone card variants with Add to Cart / Buy Now (preview: ?trend=a or ?trend=b) ----
+  var trendVariant = 'b';
+  var heartSvg = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.4C1.7 7.7 3.6 4.5 7 4.5c2 0 3.5 1 5 2.8 1.5-1.8 3-2.8 5-2.8 3.4 0 5.3 3.2 4.2 6.6-1.7 4.8-9.2 9.4-9.2 9.4z"/></svg>';
+  function variantTile(item, isJewel) {
+    var seriesLabel = isJewel ? itemGroupLabel(item) : seriesTitleCase(item.series);
+    var heading = isJewel ? (item.note || item.colour || item.shade || seriesLabel) : (item.material || item.type || '');
+    var href = (isJewel ? 'jewellery-accessories.html?open=' : 'collections.html?open=') + encodeURIComponent(item.id);
+    var inWish = wishlistGetItems().indexOf(item.id) !== -1;
+    var actions =
+      '<div class="cur-act">' +
+        '<button type="button" class="cur-btn cur-add" data-act="add" data-pid="' + item.id + '">Add to Cart</button>' +
+        '<button type="button" class="cur-btn cur-buy" data-act="buy" data-pid="' + item.id + '">Buy Now</button>' +
+      '</div>';
+    var heart = '<button type="button" class="cur-heart' + (inWish ? ' on' : '') + '" data-act="heart" data-pid="' + item.id + '" aria-label="Save to wishlist">' + heartSvg + '</button>';
+    if (trendVariant === 'b') {
+      var gal = (item.images && item.images.length ? item.images : [item.image]).filter(function (u) { return u && u !== item.image; }).slice(0, 3);
+      var thumbs = gal.map(function (u) { return '<span class="cur-th"><img src="' + u + '" alt="" loading="lazy"></span>'; }).join('');
+      return '<a class="curated-tile cur-v cur-vb" href="' + href + '">' +
+        '<div class="cur-collage' + (gal.length ? '' : ' solo') + '">' + (gal.length ? '<div class="cur-thumbs">' + thumbs + '</div>' : '') +
+          '<div class="cur-main"><img src="' + item.image + '" alt="" loading="lazy"><span class="cur-id">' + item.id + '</span></div></div>' +
+        '<div class="cur-info"><div class="cur-info-row"><div><span class="cur-series">' + seriesLabel + '</span><h3 class="cur-name">' + heading + '</h3>' + curatedPriceHtml(item) + '</div>' + heart + '</div>' + actions + '</div>' +
+      '</a>';
+    }
+    return '<a class="curated-tile cur-v cur-va" href="' + href + '">' +
+      '<div class="cur-media"><img src="' + item.image + '" alt="" loading="lazy"><span class="id-badge">' + item.id + '</span></div>' +
+      '<div class="cur-info"><div class="cur-info-row"><div><span class="cur-series">' + seriesLabel + '</span><h3 class="cur-name">' + heading + '</h3>' + curatedPriceHtml(item) + '</div>' + heart + '</div>' + actions + '</div>' +
+    '</a>';
+  }
+  var variantHtml = picks.map(function (p, i) { return variantTile(i === jewelSlot ? jewelPick : p, i === jewelSlot); });
+  function findItem(id) { return window.PRODUCTS.filter(function (x) { return x.id === id; })[0]; }
+  if (trendVariant && !grid.__actWired) {
+    grid.__actWired = true;
+    grid.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-act]');
+      if (!b) return;
+      e.preventDefault(); e.stopPropagation();
+      var p = findItem(b.getAttribute('data-pid'));
+      if (!p) return;
+      var act = b.getAttribute('data-act');
+      if (act === 'heart') {
+        var has = wishlistGetItems().indexOf(p.id) !== -1;
+        if (has) wishlistRemoveItem(p.id); else wishlistAddItem(p);
+        grid.querySelectorAll('.cur-heart[data-pid="' + p.id + '"]').forEach(function (h) { h.classList.toggle('on', !has); });
+      } else if (act === 'add') {
+        cartAddItem(p, 1);
+        grid.querySelectorAll('.cur-add[data-pid="' + p.id + '"]').forEach(function (a) {
+          a.classList.add('is-added'); a.textContent = 'Added \u2713';
+          setTimeout(function () { a.classList.remove('is-added'); a.textContent = 'Add to Cart'; }, 1800);
+        });
+      } else if (act === 'buy') {
+        cartAddItem(p, 1);
+        openCartDrawer();
+      }
+    }, true);
+  }
+
   // Phones get the big auto-advancing carousel; larger screens keep the grid.
   var mq = window.matchMedia ? window.matchMedia('(max-width: 640px)') : null;
   function render() {
     if (grid.__teardown) grid.__teardown();
     if (mq && mq.matches) {
-      initCuratedCarousel(grid, tilesHtml);
+      grid.classList.toggle('cur-variant-a', trendVariant === 'a');
+      grid.classList.toggle('cur-variant-b', trendVariant === 'b');
+      initCuratedCarousel(grid, trendVariant ? variantHtml : tilesHtml);
     } else {
       grid.innerHTML = tilesHtml.join('');
     }

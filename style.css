@@ -7294,3 +7294,84 @@ section.trust-strip{background:linear-gradient(180deg,#F6E7D6,#F9EEE2);border-to
 }
 @media(max-width:900px){.collections-search-row .search-input,#ja-search-row .search-input{height:40px!important;min-height:0!important;padding-top:0!important;padding-bottom:0!important}}
 @media(max-width:700px){.home-fullbanner{margin-top:-36px}}
+
+/* ===== v350: occasion cards (PC) – subtle golden shine travelling round the frame on hover ===== */
+@property --ocs-ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+@media (min-width:901px) and (hover:hover){
+  .ocs-card:after{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;pointer-events:none;z-index:6;opacity:0;transition:opacity .5s ease;
+    background:conic-gradient(from var(--ocs-ang),rgba(226,190,116,0) 0deg,rgba(226,190,116,0) 250deg,rgba(255,238,190,.95) 305deg,rgba(226,190,116,0) 345deg,rgba(226,190,116,0) 360deg);
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+    filter:drop-shadow(0 0 4px rgba(226,190,116,.55))}
+  .ocs-card:hover:after{opacity:1;animation:ocsShine 2.6s linear infinite}
+  .ocs-card.soon:after{display:none}
+}
+@keyframes ocsShine{to{--ocs-ang:360deg}}
+@media (prefers-reduced-motion:reduce){.ocs-card:hover:after{animation:none;opacity:.7}}
+
+/* ===== v350: Trending Now (phone) card options with Add to Cart / Buy Now ===== */
+@media (max-width:640px){
+  .cur-slide.cur-v{aspect-ratio:auto;display:flex;flex-direction:column;background:linear-gradient(180deg,#FFFBF4,#F8EBD8);border:1px solid #EADBC4;border-radius:20px;box-shadow:0 10px 26px rgba(60,18,35,.14);overflow:hidden;color:var(--green-deep)}
+  .cur-v .cur-info{padding:14px 16px 16px}
+  .cur-v .cur-info-row{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+  .cur-v .cur-series{display:block;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:#6b3b2a;font-weight:500;margin-bottom:3px}
+  .cur-v .cur-name{font-family:var(--display);font-weight:600;font-size:1.5rem;line-height:1.1;margin:0;color:var(--green-deep)}
+  .cur-v .curated-price{background:none;box-shadow:none;padding:0;margin:6px 0 0;color:#A8671E;font-weight:600;font-size:.98rem;letter-spacing:.02em}
+  .cur-v .curated-price-now{font-weight:700}
+  .cur-v .cur-heart{flex:0 0 auto;width:44px;height:44px;border-radius:50%;border:1.5px solid #6b1d33;background:transparent;color:#5a1428;display:inline-flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
+  .cur-v .cur-heart.on{background:#5a1428;color:#FCF5ED}
+  .cur-v .cur-heart.on svg{fill:currentColor}
+  .cur-v .cur-act{display:flex;gap:9px;margin-top:13px}
+  .cur-v .cur-btn{flex:1 1 0;height:40px;border-radius:999px;font-family:var(--body);font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
+  .cur-v .cur-add{background:transparent;border:1.5px solid #5a1428;color:#5a1428}
+  .cur-v .cur-add.is-added{background:#5a1428;color:#FCF5ED}
+  .cur-v .cur-buy{background:#4A1328;border:1.5px solid #4A1328;color:#FCF5ED}
+  /* A: one big photo */
+  .cur-va .cur-media{position:relative;aspect-ratio:4/4.3;overflow:hidden}
+  .cur-va .cur-media img{width:100%;height:100%;object-fit:cover;display:block}
+  .cur-va .cur-media .id-badge{position:absolute;top:10px;right:10px;background:rgba(250,247,239,.9);color:var(--green);font-size:.62rem;letter-spacing:.06em;padding:5px 9px;border-radius:999px}
+  .curated-grid.cur-variant-a .cur-slide{flex-basis:72%}
+  /* B: collage – three small photos beside one large */
+  .curated-grid.cur-variant-b .cur-slide{flex-basis:84%}
+  .cur-vb .cur-collage{display:flex;gap:7px;padding:8px 8px 0}
+  .cur-vb .cur-thumbs{flex:0 0 31%;display:flex;flex-direction:column;gap:7px}
+  .cur-vb .cur-th{flex:1 1 0;min-height:0;border-radius:12px;overflow:hidden;display:block}
+  .cur-vb .cur-th img,.cur-vb .cur-main img{width:100%;height:100%;object-fit:cover;display:block}
+  .cur-vb .cur-main{position:relative;flex:1 1 0;border-radius:14px;overflow:hidden;aspect-ratio:3/4}
+  .cur-vb .cur-collage.solo .cur-main{aspect-ratio:4/3.6}
+  .cur-vb .cur-id{position:absolute;right:10px;bottom:8px;color:#fff;font-size:.72rem;letter-spacing:.1em;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+}
+@media (max-width:640px){
+  .curated-grid.cur-variant-a .cur-track,.curated-grid.cur-variant-b .cur-track{align-items:flex-start}
+  .cur-va .cur-name{font-size:1.32rem}
+}
+
+/* ===== v351: Trending Now (phone) – cover-flow: slanted, faded neighbours behind a centred card ===== */
+@media (max-width:640px){
+  .curated-grid.is-carousel.cur-variant-b{-webkit-mask-image:none;mask-image:none;overflow:hidden;padding:14px 0 18px}
+  .curated-grid.cur-variant-b .cur-slide{flex-basis:72%;transition:transform .7s cubic-bezier(.22,1,.36,1),opacity .7s ease,filter .7s ease;transform-origin:center center;will-change:transform}
+  .curated-grid.cur-variant-b .cur-slide.is-c{transform:perspective(900px) translateZ(0) scale(1);opacity:1;z-index:3;filter:none}
+  .curated-grid.cur-variant-b .cur-slide.is-p{transform:perspective(900px) rotateY(30deg) scale(.84);opacity:.55;z-index:2;filter:saturate(.85)}
+  .curated-grid.cur-variant-b .cur-slide.is-n{transform:perspective(900px) rotateY(-30deg) scale(.84);opacity:.55;z-index:2;filter:saturate(.85)}
+  .curated-grid.cur-variant-b .cur-slide.is-far{transform:perspective(900px) scale(.7);opacity:0;z-index:1;pointer-events:none}
+  .curated-grid.cur-variant-b .cur-slide:not(.is-c) .cur-act,.curated-grid.cur-variant-b .cur-slide:not(.is-c) .cur-heart{pointer-events:none}
+}
+@media (max-width:640px){
+  .curated-grid.cur-variant-b .cur-slide{min-width:0;flex:0 0 76%}
+  .curated-grid.cur-variant-b .cur-slide.is-p{transform:perspective(900px) rotateY(-32deg) scale(.84)}
+  .curated-grid.cur-variant-b .cur-slide.is-n{transform:perspective(900px) rotateY(32deg) scale(.84)}
+  .cur-vb .cur-btn{font-size:.66rem;letter-spacing:.05em}
+  .cur-vb .cur-name{font-size:1.3rem}
+  .cur-vb .cur-info{padding:12px 14px 14px}
+  .cur-vb .cur-heart{width:40px;height:40px}
+}
+@media (max-width:640px){
+  .curated-grid.cur-variant-b .cur-track{gap:0}
+  .curated-grid.cur-variant-b .cur-slide{margin-right:-52px}
+}
+@media (max-width:640px){
+  .curated-grid.cur-variant-b .cur-slide.is-p{transform:perspective(900px) rotateY(32deg) scale(.86)}
+  .curated-grid.cur-variant-b .cur-slide.is-n{transform:perspective(900px) rotateY(-32deg) scale(.86)}
+}
+/* Brides sits right above the reviews: both are burgundy, so a fine gold line separates them */
+.br2 + .wom-section{position:relative;border-top:0}
+.br2 + .wom-section:before{content:"";position:absolute;left:50%;top:0;transform:translateX(-50%);width:min(560px,78%);height:1px;background:linear-gradient(90deg,transparent,rgba(201,165,106,.7),transparent)}

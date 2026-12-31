@@ -3,7 +3,7 @@
   "slug": "how-we-source-our-sarees",
   "category": "behind-the-scenes",
   "live": true,
-  "indexable": false,
+  "indexable": true,
   "title": "How we choose every saree in Kancheepuram",
   "intro": "We buy directly from weavers, visit every few months and check each saree ourselves before it is shipped to Dubai. Here is how it works.",
   "author": "Saranya",
@@ -99,7 +99,7 @@
  },
  {
   "live": true,
-  "indexable": false,
+  "indexable": true,
   "author": "Saranya",
   "date": "December 2026",
   "showSarees": true,
@@ -195,7 +195,7 @@
  },
  {
   "live": true,
-  "indexable": false,
+  "indexable": true,
   "author": "Saranya",
   "date": "December 2026",
   "showSarees": true,
