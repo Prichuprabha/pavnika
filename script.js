@@ -1272,6 +1272,13 @@ function initCollectionsPage() {
 
     var mfClearBtn = document.getElementById('mf-clear');
     if (mfClearBtn) mfClearBtn.classList.toggle('is-off', !tags.length);
+    // A filter just became active (or the page opened with one): show the
+    // filter box open so what's applied is visible. They can still collapse it.
+    if (tags.length && !window.__mfHadTags) {
+      var mfBox = document.getElementById('filters-box');
+      if (mfBox) mfBox.classList.remove('collapsed');
+    }
+    window.__mfHadTags = tags.length > 0;
 
     if (!tags.length) {
       activeFiltersRow.style.display = 'none';
@@ -2091,6 +2098,11 @@ function initJewelleryAccessoriesPage() {
         }});
       }
 
+      if (jaTags.length && !window.__jaHadTags) {
+        var jaBoxEl = document.getElementById('ja-sidebar');
+        if (jaBoxEl) jaBoxEl.classList.remove('collapsed');
+      }
+      window.__jaHadTags = jaTags.length > 0;
       if (!jaTags.length) {
         jaActiveFiltersRow.style.display = 'none';
         jaActiveFiltersTagsEl.innerHTML = '';
@@ -4503,6 +4515,15 @@ function initReviewsMarquee() {
    each slide through to its "link" (or Collections by default).
    Slot assignment (which of the 5 has which image) is managed from
    the admin panel's Banners tab. */
+// Banner text-readability shade, chosen per slide in admin:
+// 'light' (cream, default), 'dark' (burgundy) or 'none'.
+function heroFadeMode(b) {
+  if (!b) return 'light';
+  if (b.fade === 'dark' || b.fade === 'none') return b.fade;
+  if (b.fade === false) return 'none';
+  return 'light';
+}
+
 function initHeroBannerCarousel() {
   var wrap = document.getElementById('hero-banner');
   if (!wrap) return;
@@ -4545,7 +4566,7 @@ function initHeroBannerCarousel() {
           ? '<source media="(max-width: 880px)" ' + (first ? 'srcset' : 'data-srcset') + '="' + FOLDER + b.mobileImage + '">'
           : '';
         return (
-          '<div class="hero-banner-slide' + (first ? ' is-active' : '') + ((!b.hideText && b.fade !== false && !/newyear/i.test(b.image || '')) ? ' has-fade' : '') + ((!b.hideText && /newyear/i.test(b.image || '')) ? ' has-dark' : '') + '">' +
+          '<div class="hero-banner-slide' + (first ? ' is-active' : '') + ((!b.hideText && heroFadeMode(b) === 'light') ? ' has-fade' : '') + ((!b.hideText && heroFadeMode(b) === 'dark') ? ' has-dark' : '') + '">' +
             '<picture>' + mobileSource +
               '<img ' + (first ? 'src="' + FOLDER + b.image + '" fetchpriority="high" decoding="async"' : 'data-src="' + FOLDER + b.image + '"') + imgClass + ' alt="Pavnika by Saranya featured banner">' +
             '</picture>' +
@@ -4640,7 +4661,7 @@ function initHeroBannerCarousel() {
         if (pinnedEl) {
           pinnedEl.classList.toggle('text-hidden', hide);
           pinnedEl.classList.toggle('text-ready', !hide);
-          pinnedEl.classList.toggle('tone-dark', !hide && /newyear/i.test((banners[i] && banners[i].image) || ''));
+          pinnedEl.classList.toggle('tone-dark', !hide && heroFadeMode(banners[i]) === 'dark');
         }
 
         var slot = banners[i] || {};

@@ -7277,3 +7277,19 @@ section.trust-strip{background:linear-gradient(180deg,#F6E7D6,#F9EEE2);border-to
 @media(max-width:880px){
   .hero-banner-slide.has-dark:after{background:linear-gradient(0deg,rgba(43,13,26,.92) 0%,rgba(43,13,26,.8) 22%,rgba(43,13,26,.45) 42%,rgba(43,13,26,0) 62%)}
 }
+
+/* ---- v348: consistent mobile filter row, slimmer Filters|Sort bar, no focus box on Sort, budget font ---- */
+#sort-select:focus,#ja-sort-select:focus,#sort-select:focus-visible,#ja-sort-select:focus-visible{outline:none;box-shadow:none}
+.bud-k{font-family:var(--body);font-weight:600;font-size:1.02rem;letter-spacing:.01em}
+@media(max-width:700px){.bud-k{font-size:.88rem}}
+@media(max-width:900px){
+  .collections-search-row,#ja-search-row{align-items:center}
+  .collections-search-row .hide-sold-toggle-mobile,#ja-search-row .hide-sold-toggle-mobile{height:40px;padding:0 14px;box-sizing:border-box}
+  .collections-search-row .search-input,#ja-search-row .search-input{height:40px;padding:0 18px;font-size:.8rem;box-sizing:border-box}
+  .mf-head .filters-box-head,#ja-sidebar .mf-head .ja-mobile-only{padding:14px 10px;font-size:.88rem}
+  .mf-head .filters-box-head svg:first-child,#ja-sidebar .mf-head .ja-mobile-only svg:first-child{width:17px;height:17px}
+  .mf-head #sort-select,.mf-head #ja-sort-select{padding:14px 28px 14px 36px;font-size:.88rem;background-size:17px 17px,13px 13px;background-position:left 12px center,right 11px center}
+  .mf-div{height:24px}
+  .filters-box,#ja-sidebar{border-radius:16px}
+}
+@media(max-width:900px){.collections-search-row .search-input,#ja-search-row .search-input{height:40px!important;min-height:0!important;padding-top:0!important;padding-bottom:0!important}}

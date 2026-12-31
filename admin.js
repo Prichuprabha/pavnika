@@ -3332,7 +3332,7 @@ function initBannersEditor(token) {
   initBannerCompressor();
   var listEl = document.getElementById('admin-banner-list');
   var statusMsg = document.getElementById('admin-banner-status-msg');
-  var SLOT_COUNT = 5;
+  var SLOT_COUNT = 6;
   var banners = [];
 
   // Values go into value="..." attributes, so a stray quote or angle
@@ -3351,7 +3351,7 @@ function initBannersEditor(token) {
   }
 
   function emptySlot() {
-    return { image: '', mobileImage: '', link: 'collections.html', hideText: false, eyebrow: '', heading: '', description: '', seconds: 5 };
+    return { image: '', mobileImage: '', link: 'collections.html', hideText: false, fade: 'light', eyebrow: '', heading: '', description: '', seconds: 5 };
   }
 
   function normalizeSlots(list) {
@@ -3361,6 +3361,8 @@ function initBannersEditor(token) {
         mobileImage: (b && b.mobileImage) || '',
         link: (b && b.link) || 'collections.html',
         hideText: !!(b && b.hideText),
+        // Text-readability shade: light cream (default), dark burgundy, or none.
+        fade: (b && (b.fade === 'dark' || b.fade === 'none')) ? b.fade : ((b && b.fade === false) ? 'none' : 'light'),
         // Per-slot banner copy. Blank means "use the default wording
         // already in home.html", so existing banners are unaffected
         // until someone actually types something here.
@@ -3416,6 +3418,13 @@ function initBannersEditor(token) {
           '<p style="font-size:0.68rem; opacity:0.55; margin:4px 0 0;">Leave blank for the default (3s on the first slot, 5s after).</p></div>' +
         '<div class="admin-field admin-field-check"><label style="display:flex; align-items:center; gap:8px; cursor:pointer;">' +
           '<input type="checkbox" data-role="hideText"' + (b.hideText ? ' checked' : '') + ' style="width:auto;"> Hide text &amp; buttons (full image clickable)</label></div>' +
+        '<div class="admin-field" data-role="fadeWrap"' + (b.hideText ? ' style="display:none;"' : '') + '><label>Fade behind the text</label>' +
+          '<select data-role="fade">' +
+            '<option value="light"' + (b.fade === 'light' || !b.fade ? ' selected' : '') + '>Light cream fade (dark text)</option>' +
+            '<option value="dark"' + (b.fade === 'dark' ? ' selected' : '') + '>Dark burgundy fade (light text)</option>' +
+            '<option value="none"' + (b.fade === 'none' ? ' selected' : '') + '>No fade</option>' +
+          '</select>' +
+          '<p style="font-size:0.68rem; opacity:0.55; margin:4px 0 0;">Pick light for bright photos, dark for dark photos. Only applies while the text is shown.</p></div>' +
         '<div class="admin-banner-controls">' +
           '<button type="button" data-action="up" title="Move up">&uarr;</button>' +
           '<button type="button" data-action="down" title="Move down">&darr;</button>' +
@@ -3433,6 +3442,7 @@ function initBannersEditor(token) {
         mobileImage: row.querySelector('[data-role="mobileImage"]').value.trim(),
         link: row.querySelector('[data-role="link"]').value.trim() || 'collections.html',
         hideText: row.querySelector('[data-role="hideText"]').checked,
+        fade: row.querySelector('[data-role="fade"]').value,
         eyebrow: row.querySelector('[data-role="eyebrow"]').value.trim(),
         heading: row.querySelector('[data-role="heading"]').value.trim(),
         description: row.querySelector('[data-role="description"]').value.trim(),
@@ -3450,6 +3460,15 @@ function initBannersEditor(token) {
       })
       .catch(function () { listEl.innerHTML = '<p>Could not load banners.</p>'; });
   }
+
+  // Show the fade choice only while the text is shown.
+  listEl.addEventListener('change', function (e) {
+    var t = e.target;
+    if (t && t.getAttribute && t.getAttribute('data-role') === 'hideText') {
+      var wrap = t.closest('.admin-banner-item').querySelector('[data-role="fadeWrap"]');
+      if (wrap) wrap.style.display = t.checked ? 'none' : '';
+    }
+  });
 
   listEl.addEventListener('click', function (e) {
     var btn = e.target.closest('button[data-action]');

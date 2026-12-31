@@ -7,7 +7,8 @@
     "eyebrow": "HAPPY NEW YEAR",
     "heading": "New beginnings, timeless elegance.",
     "description": "Celebrate the New Year with a flat 10% off our entire collection, for three days only.",
-    "seconds": 8
+    "seconds": 8,
+    "fade": "dark"
   },
   {
     "image": "banner-v3-1.jpg",
@@ -17,7 +18,8 @@
     "eyebrow": "PREMIUM KANCHEEPURAM SILK",
     "heading": "Authentic Kancheepuram silk sarees, now in Dubai.",
     "description": "Hand-selected in Kancheepuram, woven in real zari.",
-    "seconds": 8
+    "seconds": 8,
+    "fade": "light"
   },
   {
     "image": "banner-v2-4.jpg",
@@ -27,7 +29,8 @@
     "eyebrow": "KANJIVARAM SILK SAREES",
     "heading": "Handwoven Kanjivaram silk, for every occasion.",
     "description": "From everyday weaves to bridal Kanjivaram.",
-    "seconds": ""
+    "seconds": "",
+    "fade": "light"
   },
   {
     "image": "jewl_banner.jpg",
@@ -37,7 +40,8 @@
     "eyebrow": "JEWELLERY & ACCESSORIES",
     "heading": "The finishing touch, for every occasion.",
     "description": "Temple-inspired necklaces, earrings and long harams, picked to pair with every saree.",
-    "seconds": 5
+    "seconds": 5,
+    "fade": "light"
   },
   {
     "image": "banner-v2-3.jpg",
@@ -47,7 +51,8 @@
     "eyebrow": "KANCHEEPURAM — TO DUBAI",
     "heading": "Real zari. Genuine silk. Made to be treasured.",
     "description": "Premium Kancheepuram sarees, handwoven by artisans.",
-    "seconds": ""
+    "seconds": "",
+    "fade": "light"
   },
   {
     "image": "",
@@ -57,6 +62,7 @@
     "eyebrow": "",
     "heading": "",
     "description": "",
-    "seconds": 5
+    "seconds": 5,
+    "fade": "light"
   }
 ]

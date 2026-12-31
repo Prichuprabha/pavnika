@@ -89,6 +89,7 @@ exports.handler = async function (event) {
         mobileImage: String(b.mobileImage || '').trim(),
         link: b.link || 'collections.html',
         hideText: !!b.hideText,
+        fade: (b.fade === 'dark' || b.fade === 'none') ? b.fade : 'light',
         // Per-slot copy. Kept as empty strings rather than omitted, so
         // the shape of every slot stays consistent; the front end
         // treats blank as "use the default wording".
